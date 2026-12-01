@@ -383,6 +383,46 @@ class TestPolar5GEncoder:
 
         assert torch.equal(c_ref.float(), c_32)
 
+    @pytest.mark.parametrize(
+        "k,n,channel_type",
+        [
+            (24, 96, "uplink"),
+            (50, 192, "uplink"),
+            (100, 384, "uplink"),
+            (200, 768, "uplink"),
+            (112, 289, "uplink"),
+            (24, 100, "uplink"),
+            (40, 192, "downlink"),
+            (16, 97, "downlink"),
+            (120, 384, "downlink"),
+        ],
+    )
+    def test_puncturing_frozen_set(self, k, n, channel_type):
+        """Test that the frozen set for puncturing follows Sec. 5.4.1.1 in
+        38.212 (see GitHub issue #1207)."""
+        enc = Polar5GEncoder(k, n, channel_type=channel_type)
+        n_polar, k_polar = enc.n_polar, enc.k_polar
+        assert n < n_polar and 16 * k_polar <= 7 * n  # puncturing
+
+        # Sub-block interleaver J(n) for the mother code length n_polar
+        perm = [0, 1, 2, 4, 3, 5, 6, 7, 8, 16, 9, 17, 10, 18, 11, 19,
+                12, 20, 13, 21, 14, 22, 15, 23, 24, 25, 26, 28, 27, 29, 30, 31]
+        b = n_polar // 32
+        j = [perm[32 * i // n_polar] * b + i % b for i in range(n_polar)]
+
+        prefrozen = set(j[: n_polar - n])
+        if 4 * n >= 3 * n_polar:
+            t = -((2 * n - 3 * n_polar) // 4)  # ceil(3N/4 - E/2)
+        else:
+            t = -((4 * n - 9 * n_polar) // 16)  # ceil(9N/16 - E/4)
+        prefrozen |= set(range(t))
+
+        ranking, _ = generate_5g_ranking(0, n_polar, sort=False)
+        cand = [i for i in ranking if i not in prefrozen]
+        info_ref = np.sort(cand[-k_polar:])
+
+        assert np.array_equal(enc.info_pos, info_ref)
+
     @pytest.mark.parametrize("channel_type", ["uplink", "downlink"])
     def test_channel_types(self, device, channel_type):
         """Test that both uplink and downlink channel types work."""

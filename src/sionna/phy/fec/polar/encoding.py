@@ -606,15 +606,14 @@ class Polar5GEncoder(PolarEncoder):
                 # Puncturing
                 if self._verbose:
                     print("Using puncturing for rate-matching.")
-                n_int = 32 * np.ceil((n_polar - n_target) / 32)
-                int_pattern = self.subblock_interleaving(np.arange(n_int))
+                int_pattern = self.subblock_interleaving(np.arange(n_polar))
                 for i in range(n_polar - n_target):
                     # Freeze additional bits
                     prefrozen_pos.append(int(int_pattern[i]))
                 if n_target >= 3 * n_polar / 4:
-                    t = int(np.ceil(3 / 4 * n_polar - n_target / 2) - 1)
+                    t = int(np.ceil(3 / 4 * n_polar - n_target / 2))
                 else:
-                    t = int(np.ceil(9 / 16 * n_polar - n_target / 4) - 1)
+                    t = int(np.ceil(9 / 16 * n_polar - n_target / 4))
                 # Extra freezing
                 for i in range(t):
                     prefrozen_pos.append(i)

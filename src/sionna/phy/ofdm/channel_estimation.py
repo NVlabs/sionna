@@ -1014,7 +1014,7 @@ class NearestNeighborInterpolator(BaseChannelInterpolator):
     while the colored regions show which resource elements are assigned
     to the same measurement value.
 
-    .. image:: ../../figures/nearest_neighbor_interpolation.png
+    .. image:: /phy/figures/nearest_neighbor_interpolation.png
 
     :param pilot_pattern: Used pilot pattern.
     :param time_avg: If `True`, measurements will be averaged across OFDM
@@ -1232,7 +1232,7 @@ class LinearInterpolator(BaseChannelInterpolator):
     The interpolation is done first across sub-carriers and then
     across OFDM symbols.
 
-    .. image:: ../../figures/linear_interpolation.png
+    .. image:: /phy/figures/linear_interpolation.png
 
     :param pilot_pattern: Used pilot pattern
     :param time_avg: If `True`, measurements will be averaged across OFDM
