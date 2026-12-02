@@ -1,0 +1,1509 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sionna.bench.mimo_ofdm_chest.papers.fesl2024.tuning &#8212; Sionna 2.2.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../../../../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/custom.css?v=cffce40c" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/leaderboard/styles.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../../../../../_static/documentation_options.js?v=16656018"></script>
+    <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/sionna/bench/mimo_ofdm_chest/papers/fesl2024/tuning';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/sionna/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../../../_static/custom-icons.js?v=787b2cb3"></script>
+    <script type="module" src="../../../../../../_static/leaderboard/app.js"></script>
+    <link rel="canonical" href="/sionna/_modules/sionna/bench/mimo_ofdm_chest/papers/fesl2024/tuning.html" />
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.2.1" />
+  
+    
+    <script src="../../../../../../_static/searchtools.js"></script>
+    <script src="../../../../../../_static/language_data.js"></script>
+    <script src="../../../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Sionna</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../rt/index.html">
+    Ray Tracing (RT)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../phy/index.html">
+    Physical Layer (PHY)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../sys/index.html">
+    System Level (SYS)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../rk/index.html">
+    Research Kit (RK)
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../../../bench/index.html">
+    Bench
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../../../made_with_sionna.html">
+    “Made with Sionna”
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../../../citation.html">
+    Citation
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVlabs/sionna" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/sionna/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../rt/index.html">
+    Ray Tracing (RT)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../phy/index.html">
+    Physical Layer (PHY)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../sys/index.html">
+    System Level (SYS)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../rk/index.html">
+    Research Kit (RK)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../bench/index.html">
+    Bench
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../made_with_sionna.html">
+    “Made with Sionna”
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../../citation.html">
+    Citation
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVlabs/sionna" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/sionna/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">sionna.bench.mimo_ofdm_chest.papers.fesl2024.tuning</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for sionna.bench.mimo_ofdm_chest.papers.fesl2024.tuning</h1><div class="highlight"><pre>
+<span></span><span class="c1"># SPDX-FileCopyrightText: Copyright (c) 2026 Benedikt Fesl</span>
+<span class="c1"># SPDX-License-Identifier: Apache-2.0</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">resource</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statistics</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">version</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.ofdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">LSChannelEstimator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">ebnodb2no</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.bench.mimo_ofdm_chest.benchmarking</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">OFDMChannelEstimationSystem</span><span class="p">,</span>
+    <span class="n">build_resource_grid</span><span class="p">,</span>
+    <span class="n">build_cached_nmse_objective</span><span class="p">,</span>
+    <span class="n">build_cached_detector_scale_objective</span><span class="p">,</span>
+    <span class="n">evaluate_weighted_nmse_probe</span><span class="p">,</span>
+    <span class="n">set_random_seed</span><span class="p">,</span>
+    <span class="n">tune_channel_estimator</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.bench.mimo_ofdm_chest.benchmarking.result_store</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">resolve_callable_arguments</span><span class="p">,</span>
+    <span class="n">resolve_constructor_arguments</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.bench.mimo_ofdm_chest.configs</span><span class="w"> </span><span class="kn">import</span> <span class="n">SystemConfig</span><span class="p">,</span> <span class="n">umi_3gpp_config</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.bench.mimo_ofdm_chest.persistence</span><span class="w"> </span><span class="kn">import</span> <span class="n">sha256_file</span><span class="p">,</span> <span class="n">write_json_atomic</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.asset</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">_angular_batch</span><span class="p">,</span>
+    <span class="n">_runtime</span><span class="p">,</span>
+    <span class="n">generate_training_data</span><span class="p">,</span>
+    <span class="n">load_model</span><span class="p">,</span>
+    <span class="n">load_training_data</span><span class="p">,</span>
+    <span class="n">train_model</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.estimator</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DiffusionChannelEstimator</span><span class="p">,</span>
+    <span class="n">_DiffusionSchedule</span><span class="p">,</span>
+    <span class="n">_NoisePredictionCNN</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"run_tuning"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_inference_arguments</span><span class="p">(</span>
+    <span class="n">cfg</span><span class="p">:</span> <span class="n">SystemConfig</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">power</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"model_state"</span><span class="p">:</span> <span class="n">state</span><span class="p">,</span>
+        <span class="s2">"channel_power"</span><span class="p">:</span> <span class="n">power</span><span class="p">,</span>
+        <span class="s2">"receive_array_shape"</span><span class="p">:</span> <span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">bs_num_rows</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">bs_num_cols</span><span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_study_context</span><span class="p">(</span>
+    <span class="n">cfg</span><span class="p">:</span> <span class="n">SystemConfig</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">inputs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="n">runtime</span> <span class="o">=</span> <span class="n">_runtime</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"context_version"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="s2">"study"</span><span class="p">:</span> <span class="n">kind</span><span class="p">,</span>
+        <span class="s2">"completed_trial_target"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="s2">"config_fingerprint"</span><span class="p">:</span> <span class="n">cfg</span><span class="o">.</span><span class="n">config_fingerprint</span><span class="p">(),</span>
+        <span class="s2">"source_files_sha256"</span><span class="p">:</span> <span class="n">runtime</span><span class="p">[</span><span class="s2">"source_files_sha256"</span><span class="p">],</span>
+        <span class="s2">"dependencies"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="n">key</span><span class="p">:</span> <span class="n">runtime</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"python"</span><span class="p">,</span> <span class="s2">"torch"</span><span class="p">,</span> <span class="s2">"numpy"</span><span class="p">,</span> <span class="s2">"sionna"</span><span class="p">)</span>
+        <span class="p">}</span>
+        <span class="o">|</span> <span class="p">{</span><span class="s2">"optuna"</span><span class="p">:</span> <span class="n">version</span><span class="p">(</span><span class="s2">"optuna"</span><span class="p">),</span> <span class="s2">"scipy"</span><span class="p">:</span> <span class="n">version</span><span class="p">(</span><span class="s2">"scipy"</span><span class="p">)},</span>
+        <span class="s2">"inputs"</span><span class="p">:</span> <span class="n">inputs</span><span class="p">,</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_context</span><span class="p">(</span>
+    <span class="n">output</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">expected</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">create</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Bind resumed studies and paired validation to identical data/model/code."""</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">output</span> <span class="o">/</span> <span class="s2">"study_context.json"</span>
+    <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span> <span class="o">!=</span> <span class="n">expected</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Frozen study context changed (data, model, configuration or source)."</span>
+            <span class="p">)</span>
+    <span class="k">elif</span> <span class="n">create</span><span class="p">:</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">output</span> <span class="o">/</span> <span class="s2">"study.db"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Existing study database has no frozen context; refusing to adopt old trials."</span>
+            <span class="p">)</span>
+        <span class="n">write_json_atomic</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"Missing frozen study context; paired validation cannot infer it."</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bounded_study</span><span class="p">(</span>
+    <span class="n">output</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">timeout</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="n">max_failed_trials</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Use the shared lifecycle for ten total completed trials, including resumes.</span>
+
+<span class="sd">    Default failure budget is zero: a failed fit is reported and stops work.</span>
+<span class="sd">    Explicitly increasing it requires the separate full-study cost approval.</span>
+<span class="sd">    Timeout is a soft per-invocation Optuna limit, checked between fits; an</span>
+<span class="sd">    in-flight fit is never cancelled. It can overrun by that fit's duration.</span>
+<span class="sd">    A timeout leaves a partial study; it never triggers parameter selection.</span>
+<span class="sd">    Count/context restoration does not restore the shared TPE sampler RNG.</span>
+<span class="sd">    Exact reproducible continuation of a partial stochastic study is unsupported;</span>
+<span class="sd">    the reviewed detached experiments refuse partial-study restarts.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">optuna</span>
+
+    <span class="k">if</span> <span class="n">max_failed_trials</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"max_failed_trials must be nonnegative."</span><span class="p">)</span>
+    <span class="n">storage</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"sqlite:///</span><span class="si">{</span><span class="p">(</span><span class="n">output</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="s1">'study.db'</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"fesl2024-</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">deadline</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">timeout</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">+</span> <span class="n">timeout</span>
+    <span class="n">study</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">output</span> <span class="o">/</span> <span class="s2">"study.db"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">study</span> <span class="o">=</span> <span class="n">optuna</span><span class="o">.</span><span class="n">load_study</span><span class="p">(</span><span class="n">study_name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">storage</span><span class="o">=</span><span class="n">storage</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+                <span class="n">study</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">trials</span> <span class="o">=</span> <span class="p">[]</span> <span class="k">if</span> <span class="n">study</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">study</span><span class="o">.</span><span class="n">trials</span>
+        <span class="n">completed</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">state</span> <span class="o">==</span> <span class="n">optuna</span><span class="o">.</span><span class="n">trial</span><span class="o">.</span><span class="n">TrialState</span><span class="o">.</span><span class="n">COMPLETE</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">trials</span><span class="p">)</span>
+        <span class="n">failed</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">state</span> <span class="o">==</span> <span class="n">optuna</span><span class="o">.</span><span class="n">trial</span><span class="o">.</span><span class="n">TrialState</span><span class="o">.</span><span class="n">FAIL</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">trials</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">completed</span> <span class="o">&gt;</span> <span class="mi">10</span> <span class="ow">or</span> <span class="n">failed</span> <span class="o">&gt;</span> <span class="n">max_failed_trials</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">"Study exceeds its approved completed/failure budget; no automatic extra fits."</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">completed</span> <span class="o">==</span> <span class="mi">10</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">study</span>
+        <span class="n">remaining_time</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">deadline</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">deadline</span> <span class="o">-</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">remaining_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">remaining_time</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">study</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">study</span> <span class="o">=</span> <span class="n">tune_channel_estimator</span><span class="p">(</span>
+                <span class="n">output_dir</span><span class="o">=</span><span class="n">output</span><span class="p">,</span>
+                <span class="n">n_trials</span><span class="o">=</span><span class="mi">10</span> <span class="o">-</span> <span class="n">completed</span><span class="p">,</span>
+                <span class="n">study_name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">storage</span><span class="o">=</span><span class="n">storage</span><span class="p">,</span>
+                <span class="n">timeout</span><span class="o">=</span><span class="n">remaining_time</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">optuna</span><span class="o">.</span><span class="n">load_study</span><span class="p">(</span><span class="n">study_name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">storage</span><span class="o">=</span><span class="n">storage</span><span class="p">)</span>
+            <span class="n">new_failed</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+                <span class="n">t</span><span class="o">.</span><span class="n">state</span> <span class="o">==</span> <span class="n">optuna</span><span class="o">.</span><span class="n">trial</span><span class="o">.</span><span class="n">TrialState</span><span class="o">.</span><span class="n">FAIL</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">current</span><span class="o">.</span><span class="n">trials</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">new_failed</span> <span class="o">&lt;=</span> <span class="n">failed</span> <span class="ow">or</span> <span class="n">new_failed</span> <span class="o">&gt;</span> <span class="n">max_failed_trials</span><span class="p">:</span>
+                <span class="k">raise</span>
+            <span class="k">continue</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">state</span> <span class="o">==</span> <span class="n">optuna</span><span class="o">.</span><span class="n">trial</span><span class="o">.</span><span class="n">TrialState</span><span class="o">.</span><span class="n">COMPLETE</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">study</span><span class="o">.</span><span class="n">trials</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">count</span> <span class="o">==</span> <span class="mi">10</span> <span class="ow">or</span> <span class="p">(</span><span class="n">deadline</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="n">deadline</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">study</span>
+        <span class="k">if</span> <span class="n">count</span> <span class="o">==</span> <span class="n">completed</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">"Study made no completed-trial progress; stopped without another fit."</span>
+            <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_synchronize</span><span class="p">(</span><span class="n">device</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"cuda"</span><span class="p">):</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">synchronize</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_throughput</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">SystemConfig</span><span class="p">,</span> <span class="n">arrays</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">power</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+    <span class="n">records</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">bs_num_rows</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">bs_num_cols</span><span class="p">)</span>
+    <span class="n">examples</span> <span class="o">=</span> <span class="n">arrays</span><span class="p">[</span><span class="s2">"train"</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">num_rx_ant</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">batch_size</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">512</span><span class="p">,</span> <span class="mi">1024</span><span class="p">,</span> <span class="mi">2048</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">fork_rng</span><span class="p">(</span><span class="n">devices</span><span class="o">=</span><span class="p">[]):</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">24243000</span><span class="p">)</span>
+            <span class="n">model</span> <span class="o">=</span> <span class="n">_NoisePredictionCNN</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">schedule</span> <span class="o">=</span> <span class="n">_DiffusionSchedule</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">24244000</span><span class="p">)</span>
+        <span class="n">epsilon</span> <span class="o">=</span> <span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="o">*</span><span class="n">shape</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span>
+            <span class="n">cfg</span><span class="o">.</span><span class="n">device</span>
+        <span class="p">)</span>
+        <span class="n">steps</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="p">(</span><span class="n">batch_size</span><span class="p">,),</span> <span class="n">generator</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">durations</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">):</span>
+            <span class="n">offset</span> <span class="o">=</span> <span class="p">(</span><span class="n">step</span> <span class="o">*</span> <span class="n">batch_size</span><span class="p">)</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">examples</span><span class="p">)</span> <span class="o">-</span> <span class="n">batch_size</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">_synchronize</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+            <span class="n">started</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+            <span class="n">clean</span> <span class="o">=</span> <span class="n">_angular_batch</span><span class="p">(</span>
+                <span class="n">examples</span><span class="p">[</span><span class="n">offset</span> <span class="p">:</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">batch_size</span><span class="p">],</span> <span class="n">shape</span><span class="p">,</span> <span class="n">power</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">device</span>
+            <span class="p">)</span>
+            <span class="n">loss</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">functional</span><span class="o">.</span><span class="n">mse_loss</span><span class="p">(</span>
+                <span class="n">model</span><span class="p">(</span><span class="n">schedule</span><span class="o">.</span><span class="n">forward_noise</span><span class="p">(</span><span class="n">clean</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">,</span> <span class="n">steps</span><span class="p">),</span> <span class="n">steps</span><span class="p">),</span> <span class="n">epsilon</span>
+            <span class="p">)</span>
+            <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">(</span><span class="n">set_to_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+            <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+            <span class="n">_synchronize</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">step</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="n">durations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">started</span><span class="p">)</span>
+        <span class="n">validation_times</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+                <span class="n">_synchronize</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+                <span class="n">started</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+                <span class="n">model</span><span class="p">(</span><span class="n">schedule</span><span class="o">.</span><span class="n">forward_noise</span><span class="p">(</span><span class="n">clean</span><span class="p">,</span> <span class="n">epsilon</span><span class="p">,</span> <span class="n">steps</span><span class="p">),</span> <span class="n">steps</span><span class="p">)</span>
+                <span class="n">_synchronize</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+                <span class="n">validation_times</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">started</span><span class="p">)</span>
+        <span class="n">train_seconds</span> <span class="o">=</span> <span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">durations</span><span class="p">)</span>
+        <span class="n">validation_seconds</span> <span class="o">=</span> <span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">validation_times</span><span class="p">)</span>
+        <span class="n">epoch</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mi">7987200</span> <span class="o">/</span> <span class="n">batch_size</span><span class="p">)</span> <span class="o">*</span> <span class="n">train_seconds</span>
+            <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mi">319488</span> <span class="o">/</span> <span class="n">batch_size</span><span class="p">)</span> <span class="o">*</span> <span class="n">validation_seconds</span>
+        <span class="p">)</span>
+        <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"batch_size"</span><span class="p">:</span> <span class="n">batch_size</span><span class="p">,</span>
+                <span class="s2">"measured_batches"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+                <span class="s2">"train_step_seconds"</span><span class="p">:</span> <span class="n">train_seconds</span><span class="p">,</span>
+                <span class="s2">"validation_step_seconds"</span><span class="p">:</span> <span class="n">validation_seconds</span><span class="p">,</span>
+                <span class="s2">"examples_per_second"</span><span class="p">:</span> <span class="n">batch_size</span> <span class="o">/</span> <span class="n">train_seconds</span><span class="p">,</span>
+                <span class="s2">"extrapolated_full_epoch_seconds"</span><span class="p">:</span> <span class="n">epoch</span><span class="p">,</span>
+                <span class="s2">"eleven_fits_200_epochs_seconds"</span><span class="p">:</span> <span class="mi">11</span> <span class="o">*</span> <span class="mi">200</span> <span class="o">*</span> <span class="n">epoch</span><span class="p">,</span>
+                <span class="s2">"safety_factor_two_training_seconds"</span><span class="p">:</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">11</span> <span class="o">*</span> <span class="mi">200</span> <span class="o">*</span> <span class="n">epoch</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">records</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_development_probe</span><span class="p">(</span>
+    <span class="n">cfg</span><span class="p">:</span> <span class="n">SystemConfig</span><span class="p">,</span> <span class="n">arguments</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="n">rg</span> <span class="o">=</span> <span class="n">build_resource_grid</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+    <span class="n">models</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">DiffusionChannelEstimator</span><span class="p">(</span><span class="n">rg</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">precision</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">precision</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">kw</span> <span class="ow">in</span> <span class="n">arguments</span>
+    <span class="p">]</span>
+    <span class="n">references</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">LSChannelEstimator</span><span class="p">(</span>
+            <span class="n">rg</span><span class="p">,</span> <span class="n">interpolation_type</span><span class="o">=</span><span class="n">policy</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">precision</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">precision</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">policy</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"nn"</span><span class="p">,</span> <span class="s2">"lin_time_avg"</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="n">system</span> <span class="o">=</span> <span class="n">OFDMChannelEstimationSystem</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">rg</span><span class="p">)</span>
+    <span class="n">no</span> <span class="o">=</span> <span class="n">ebnodb2no</span><span class="p">(</span>
+        <span class="mf">10.0</span><span class="p">,</span>
+        <span class="n">cfg</span><span class="o">.</span><span class="n">num_bits_per_symbol</span><span class="p">,</span>
+        <span class="n">cfg</span><span class="o">.</span><span class="n">coderate</span><span class="p">,</span>
+        <span class="n">rg</span><span class="p">,</span>
+        <span class="n">device</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">,</span>
+        <span class="n">precision</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">precision</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">numerator</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">models</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">inference_times</span> <span class="o">=</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">models</span><span class="p">]</span>
+    <span class="n">denominator</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">generation_seconds</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+        <span class="n">set_random_seed</span><span class="p">(</span><span class="mi">24242000</span> <span class="o">+</span> <span class="n">batch</span><span class="p">)</span>
+        <span class="n">started</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">system</span><span class="o">.</span><span class="n">channel_source</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">transmitted</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">_tx_pipeline</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+        <span class="n">received</span><span class="p">,</span> <span class="n">truth</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">channel_source</span><span class="p">(</span><span class="n">transmitted</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+        <span class="n">_synchronize</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">generation_seconds</span> <span class="o">+=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">started</span>
+        <span class="n">denominator</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">(</span><span class="n">truth</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">square</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">estimator</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">models</span> <span class="o">+</span> <span class="n">references</span><span class="p">):</span>
+                <span class="n">_synchronize</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+                <span class="n">started</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+                <span class="n">estimate</span><span class="p">,</span> <span class="n">variance</span> <span class="o">=</span> <span class="n">estimator</span><span class="p">(</span><span class="n">received</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+                <span class="n">_synchronize</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+                <span class="k">if</span> <span class="p">(</span>
+                    <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">estimate</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
+                    <span class="ow">or</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">variance</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
+                    <span class="ow">or</span> <span class="nb">bool</span><span class="p">((</span><span class="n">variance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">())</span>
+                <span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">FloatingPointError</span><span class="p">(</span>
+                        <span class="s2">"Invalid development-probe estimator output."</span>
+                    <span class="p">)</span>
+                <span class="k">if</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">models</span><span class="p">):</span>
+                    <span class="n">inference_times</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">started</span><span class="p">)</span>
+                <span class="n">numerator</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">+=</span> <span class="nb">float</span><span class="p">((</span><span class="n">estimate</span> <span class="o">-</span> <span class="n">truth</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">square</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="n">detector_seconds</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+        <span class="n">estimate</span><span class="p">,</span> <span class="n">variance</span> <span class="o">=</span> <span class="n">models</span><span class="p">[</span><span class="mi">1</span><span class="p">](</span><span class="n">received</span><span class="p">,</span> <span class="n">no</span><span class="p">)</span>
+        <span class="n">_synchronize</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">started</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">decoded</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">_detect_and_decode</span><span class="p">(</span><span class="n">received</span><span class="p">,</span> <span class="n">estimate</span><span class="p">,</span> <span class="n">variance</span><span class="p">,</span> <span class="n">no</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+        <span class="n">_synchronize</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">detector_seconds</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">started</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"ebno_db"</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">,</span>
+        <span class="s2">"independent_channels"</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span>
+        <span class="s2">"seed_base"</span><span class="p">:</span> <span class="mi">24242000</span><span class="p">,</span>
+        <span class="s2">"nmse"</span><span class="p">:</span> <span class="p">(</span><span class="n">numerator</span> <span class="o">/</span> <span class="n">denominator</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+        <span class="s2">"nmse_order"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"lr1e-5-b128"</span><span class="p">,</span>
+            <span class="s2">"lr1e-4-b512"</span><span class="p">,</span>
+            <span class="s2">"lr1e-3-b2048"</span><span class="p">,</span>
+            <span class="s2">"ls-nn"</span><span class="p">,</span>
+            <span class="s2">"ls-lin-time-avg"</span><span class="p">,</span>
+        <span class="p">],</span>
+        <span class="s2">"inference_batch_seconds"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">times</span><span class="p">)</span> <span class="k">for</span> <span class="n">times</span> <span class="ow">in</span> <span class="n">inference_times</span>
+        <span class="p">],</span>
+        <span class="s2">"channel_tx_generation_seconds"</span><span class="p">:</span> <span class="n">generation_seconds</span><span class="p">,</span>
+        <span class="s2">"detector_decode_four_channel_seconds"</span><span class="p">:</span> <span class="n">detector_seconds</span><span class="p">,</span>
+        <span class="s2">"decoded_finite"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">decoded</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()),</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_feasibility</span><span class="p">(</span>
+    <span class="n">cfg</span><span class="p">:</span> <span class="n">SystemConfig</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">asset_root</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Run only the approved 64/16 development study and representative throughput."""</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
+    <span class="n">output</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">rg</span> <span class="o">=</span> <span class="n">build_resource_grid</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+    <span class="n">started</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">dataset_path</span> <span class="o">=</span> <span class="n">generate_training_data</span><span class="p">(</span>
+        <span class="n">rg</span><span class="p">,</span>
+        <span class="n">cfg</span><span class="p">,</span>
+        <span class="n">asset_root</span><span class="o">=</span><span class="n">asset_root</span><span class="p">,</span>
+        <span class="n">artifact_id</span><span class="o">=</span><span class="s2">"feasibility-data"</span><span class="p">,</span>
+        <span class="n">num_train_channels</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+        <span class="n">num_validation_channels</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+        <span class="n">generation_batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+        <span class="n">train_seed</span><span class="o">=</span><span class="mi">24240000</span><span class="p">,</span>
+        <span class="n">validation_seed</span><span class="o">=</span><span class="mi">24241000</span><span class="p">,</span>
+        <span class="n">purpose</span><span class="o">=</span><span class="s2">"feasibility"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">generation_seconds</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">started</span>
+    <span class="n">started</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">arrays</span><span class="p">,</span> <span class="n">power</span><span class="p">,</span> <span class="n">data_manifest</span> <span class="o">=</span> <span class="n">load_training_data</span><span class="p">(</span>
+        <span class="n">rg</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">manifest_path</span><span class="o">=</span><span class="n">dataset_path</span>
+    <span class="p">)</span>
+    <span class="n">loading_seconds</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">started</span>
+    <span class="n">records</span><span class="p">,</span> <span class="n">inference</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">lr</span><span class="p">,</span> <span class="n">batch</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(((</span><span class="mf">1e-5</span><span class="p">,</span> <span class="mi">128</span><span class="p">),</span> <span class="p">(</span><span class="mf">1e-4</span><span class="p">,</span> <span class="mi">512</span><span class="p">),</span> <span class="p">(</span><span class="mf">1e-3</span><span class="p">,</span> <span class="mi">2048</span><span class="p">))):</span>
+        <span class="n">state</span><span class="p">,</span> <span class="n">model_power</span><span class="p">,</span> <span class="n">path</span> <span class="o">=</span> <span class="n">train_model</span><span class="p">(</span>
+            <span class="n">rg</span><span class="p">,</span>
+            <span class="n">cfg</span><span class="p">,</span>
+            <span class="n">training_data_manifest</span><span class="o">=</span><span class="n">dataset_path</span><span class="p">,</span>
+            <span class="n">asset_root</span><span class="o">=</span><span class="n">asset_root</span><span class="p">,</span>
+            <span class="n">artifact_id</span><span class="o">=</span><span class="sa">f</span><span class="s2">"feasibility-</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">epochs</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+            <span class="n">optimizer_batch_size</span><span class="o">=</span><span class="n">batch</span><span class="p">,</span>
+            <span class="n">learning_rate</span><span class="o">=</span><span class="n">lr</span><span class="p">,</span>
+            <span class="n">patience_epochs</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="n">initialization_seed</span><span class="o">=</span><span class="mi">24245000</span><span class="p">,</span>
+            <span class="n">noise_seed</span><span class="o">=</span><span class="mi">24246000</span><span class="p">,</span>
+            <span class="n">validation_noise_seed</span><span class="o">=</span><span class="mi">24247000</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">manifest</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+        <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"learning_rate"</span><span class="p">:</span> <span class="n">lr</span><span class="p">,</span>
+                <span class="s2">"optimizer_batch_size"</span><span class="p">:</span> <span class="n">batch</span><span class="p">,</span>
+                <span class="s2">"manifest_path"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span>
+                <span class="s2">"manifest_sha256"</span><span class="p">:</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">path</span><span class="p">),</span>
+                <span class="s2">"training"</span><span class="p">:</span> <span class="n">manifest</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">],</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+        <span class="n">inference</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_inference_arguments</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">model_power</span><span class="p">))</span>
+        <span class="n">write_json_atomic</span><span class="p">(</span><span class="n">output</span> <span class="o">/</span> <span class="s2">"development_training.json"</span><span class="p">,</span> <span class="n">records</span><span class="p">)</span>
+    <span class="n">probe</span> <span class="o">=</span> <span class="n">_development_probe</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">inference</span><span class="p">)</span>
+    <span class="n">throughput</span> <span class="o">=</span> <span class="n">_throughput</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">arrays</span><span class="p">,</span> <span class="n">power</span><span class="p">)</span>
+    <span class="c1"># Unix reports bytes on macOS and KiB on Linux. This is cumulative process peak.</span>
+    <span class="n">peak</span> <span class="o">=</span> <span class="n">resource</span><span class="o">.</span><span class="n">getrusage</span><span class="p">(</span><span class="n">resource</span><span class="o">.</span><span class="n">RUSAGE_SELF</span><span class="p">)</span><span class="o">.</span><span class="n">ru_maxrss</span>
+    <span class="n">peak_bytes</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">peak</span> <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">"darwin"</span> <span class="k">else</span> <span class="n">peak</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">)</span>
+    <span class="n">report</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"purpose"</span><span class="p">:</span> <span class="s2">"development-only-not-canonical-selection"</span><span class="p">,</span>
+        <span class="s2">"runtime"</span><span class="p">:</span> <span class="n">_runtime</span><span class="p">(),</span>
+        <span class="s2">"dataset_manifest"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dataset_path</span><span class="p">),</span>
+        <span class="s2">"dataset_manifest_sha256"</span><span class="p">:</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">dataset_path</span><span class="p">),</span>
+        <span class="s2">"dataset"</span><span class="p">:</span> <span class="n">data_manifest</span><span class="p">,</span>
+        <span class="s2">"generation_wall_seconds"</span><span class="p">:</span> <span class="n">generation_seconds</span><span class="p">,</span>
+        <span class="s2">"strict_loading_seconds"</span><span class="p">:</span> <span class="n">loading_seconds</span><span class="p">,</span>
+        <span class="s2">"models"</span><span class="p">:</span> <span class="n">records</span><span class="p">,</span>
+        <span class="s2">"probe"</span><span class="p">:</span> <span class="n">probe</span><span class="p">,</span>
+        <span class="s2">"throughput"</span><span class="p">:</span> <span class="n">throughput</span><span class="p">,</span>
+        <span class="s2">"process_peak_rss_bytes"</span><span class="p">:</span> <span class="n">peak_bytes</span><span class="p">,</span>
+        <span class="s2">"full_dataset_payload_bytes"</span><span class="p">:</span> <span class="mi">1063256064</span><span class="p">,</span>
+        <span class="s2">"full_epoch_noise_bytes"</span><span class="p">:</span> <span class="mi">7987200</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">4</span><span class="p">,</span>
+        <span class="s2">"scope"</span><span class="p">:</span> <span class="s2">"No canonical bank, Optuna study, variance calibration or final benchmark executed."</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">write_json_atomic</span><span class="p">(</span><span class="n">output</span> <span class="o">/</span> <span class="s2">"feasibility.json"</span><span class="p">,</span> <span class="n">report</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">report</span>
+
+
+<div class="viewcode-block" id="run_tuning">
+<a class="viewcode-back" href="../../../../../../bench/benchmarks/mimo_ofdm_chest/estimators/neural_networks/sionna.bench.mimo_ofdm_chest.papers.fesl2024.DiffusionChannelEstimator.html#sionna.bench.mimo_ofdm_chest.papers.fesl2024.tuning.run_tuning">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_tuning</span><span class="p">(</span>
+    <span class="n">cfg</span><span class="p">:</span> <span class="n">SystemConfig</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">asset_root</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">study</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"training"</span><span class="p">,</span>
+    <span class="n">training_data_manifest</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">artifact_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"canonical"</span><span class="p">,</span>
+    <span class="n">timeout</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">max_failed_trials</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
+
+<span class="sd">    .. rubric:: Training Hyperparameter Tuning</span>
+
+<span class="sd">    The ``"training"`` study minimizes weighted NMSE at -10, -5, 0, 5, and</span>
+<span class="sd">    10 dB. It runs 10 seeded TPE trials, the first of which uses the training</span>
+<span class="sd">    defaults of ``train_model()``. Every trial trains one diffusion model that</span>
+<span class="sd">    serves all SNRs and evaluates three batches of four channels at each SNR.</span>
+
+<span class="sd">    All trials reuse the same training-data bank of 6,400 training and 256</span>
+<span class="sd">    validation channels, at most 200 epochs, patience of 20 epochs, and a</span>
+<span class="sd">    relative minimum validation improvement of 1e-4. The best checkpoint is</span>
+<span class="sd">    restored.</span>
+
+<span class="sd">    .. list-table::</span>
+<span class="sd">        :header-rows: 1</span>
+
+<span class="sd">        * - Parameter</span>
+<span class="sd">          - Search space</span>
+<span class="sd">        * - ``learning_rate``</span>
+<span class="sd">          - logarithmic from 1e-5 through 1e-3</span>
+<span class="sd">        * - ``optimizer_batch_size``</span>
+<span class="sd">          - categorical set {128, 256, 512, 1024, 2048}</span>
+
+<span class="sd">    ``validate_training_recipe()`` compares the rounded winner with the training</span>
+<span class="sd">    defaults using 63 batches of four channels at each SNR.</span>
+
+<span class="sd">    This study is the contributing authors' tooling. The canonical recipe was</span>
+<span class="sd">    selected by the authors in their own external study and was not reproduced</span>
+<span class="sd">    by the maintainers; see the paper README.</span>
+
+<span class="sd">    .. rubric:: Error-Variance Calibration</span>
+
+<span class="sd">    The ``"variance"`` study tunes ``err_var_scale`` logarithmically from</span>
+<span class="sd">    1e-3 through 1 using 10 TPE trials. Codeword BLER is evaluated at 10 dB</span>
+<span class="sd">    over 63 batches of four channels using the frozen canonical model.</span>
+<span class="sd">    ``validate_variance_scale()`` compares the rounded winner with the existing</span>
+<span class="sd">    scale.</span>
+
+<span class="sd">    :param cfg: System configuration of the canonical benchmark.</span>
+<span class="sd">    :param asset_root: External root containing the training data and receiving</span>
+<span class="sd">        the trial model assets.</span>
+<span class="sd">    :param output_dir: Directory for the Optuna study database, the frozen study</span>
+<span class="sd">        context, and the study summary.</span>
+<span class="sd">    :param study: Study to execute: ``"training"`` or ``"variance"``.</span>
+<span class="sd">    :param training_data_manifest: Manifest of the fixed training-data bank.</span>
+<span class="sd">        Required by the training study.</span>
+<span class="sd">    :param artifact_id: Identifier of the frozen model asset calibrated by the</span>
+<span class="sd">        variance study.</span>
+<span class="sd">    :param timeout: Soft time limit in seconds for this invocation, checked</span>
+<span class="sd">        between trials. A partial study is continued by calling again.</span>
+<span class="sd">    :param max_failed_trials: Number of failed trials tolerated before the study</span>
+<span class="sd">        stops. The default of zero stops at the first failure.</span>
+<span class="sd">    :returns: The completed Optuna study.</span>
+<span class="sd">    """</span>
+    <span class="n">rg</span> <span class="o">=</span> <span class="n">build_resource_grid</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">study</span> <span class="o">==</span> <span class="s2">"training"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">training_data_manifest</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Training study requires an explicit immutable training-data manifest."</span>
+            <span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">dataset</span> <span class="o">=</span> <span class="n">load_training_data</span><span class="p">(</span>
+            <span class="n">rg</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">manifest_path</span><span class="o">=</span><span class="n">training_data_manifest</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"generation_recipe"</span><span class="p">][</span><span class="s2">"purpose"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"canonical"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Full tuning refuses smoke/development data."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">dataset</span><span class="p">[</span><span class="s2">"generation_recipe"</span><span class="p">][</span><span class="s2">"num_train_channels"</span><span class="p">],</span>
+            <span class="n">dataset</span><span class="p">[</span><span class="s2">"generation_recipe"</span><span class="p">][</span><span class="s2">"num_validation_channels"</span><span class="p">],</span>
+        <span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">6400</span><span class="p">,</span> <span class="mi">256</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"The provisional full study requires exactly 6,400/256 system realizations."</span>
+            <span class="p">)</span>
+        <span class="n">_check_context</span><span class="p">(</span>
+            <span class="n">output</span><span class="p">,</span>
+            <span class="n">_study_context</span><span class="p">(</span>
+                <span class="n">cfg</span><span class="p">,</span>
+                <span class="s2">"training"</span><span class="p">,</span>
+                <span class="p">{</span>
+                    <span class="s2">"dataset_manifest_sha256"</span><span class="p">:</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">training_data_manifest</span><span class="p">),</span>
+                    <span class="s2">"dataset_files"</span><span class="p">:</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"files"</span><span class="p">],</span>
+                <span class="p">},</span>
+            <span class="p">),</span>
+            <span class="n">create</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">snrs</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">10.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">]</span>
+        <span class="n">objective</span> <span class="o">=</span> <span class="n">build_cached_nmse_objective</span><span class="p">(</span>
+            <span class="n">DiffusionChannelEstimator</span><span class="p">,</span>
+            <span class="n">cfg</span><span class="p">,</span>
+            <span class="n">ebno_dbs</span><span class="o">=</span><span class="n">snrs</span><span class="p">,</span>
+            <span class="n">resource_grid</span><span class="o">=</span><span class="n">rg</span><span class="p">,</span>
+            <span class="n">snr_weights</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span> <span class="o">**</span> <span class="p">(</span><span class="n">s</span> <span class="o">/</span> <span class="mi">10</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">snrs</span><span class="p">],</span>
+            <span class="n">num_mc_batches</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+            <span class="n">seed</span><span class="o">=</span><span class="mi">24310000</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">suggest</span><span class="p">(</span><span class="n">trial</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">grid</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+            <span class="n">lr</span> <span class="o">=</span> <span class="n">trial</span><span class="o">.</span><span class="n">suggest_float</span><span class="p">(</span><span class="s2">"learning_rate"</span><span class="p">,</span> <span class="mf">1e-5</span><span class="p">,</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">batch</span> <span class="o">=</span> <span class="n">trial</span><span class="o">.</span><span class="n">suggest_categorical</span><span class="p">(</span>
+                <span class="s2">"optimizer_batch_size"</span><span class="p">,</span> <span class="p">[</span><span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">512</span><span class="p">,</span> <span class="mi">1024</span><span class="p">,</span> <span class="mi">2048</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="n">state</span><span class="p">,</span> <span class="n">power</span><span class="p">,</span> <span class="n">manifest</span> <span class="o">=</span> <span class="n">train_model</span><span class="p">(</span>
+                <span class="n">grid</span><span class="p">,</span>
+                <span class="n">config</span><span class="p">,</span>
+                <span class="n">asset_root</span><span class="o">=</span><span class="n">asset_root</span><span class="p">,</span>
+                <span class="n">training_data_manifest</span><span class="o">=</span><span class="n">training_data_manifest</span><span class="p">,</span>
+                <span class="n">artifact_id</span><span class="o">=</span><span class="sa">f</span><span class="s2">"trial-</span><span class="si">{</span><span class="n">trial</span><span class="o">.</span><span class="n">number</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">learning_rate</span><span class="o">=</span><span class="n">lr</span><span class="p">,</span>
+                <span class="n">optimizer_batch_size</span><span class="o">=</span><span class="n">batch</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">trial</span><span class="o">.</span><span class="n">set_user_attr</span><span class="p">(</span><span class="s2">"model_manifest"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">manifest</span><span class="p">))</span>
+            <span class="n">trial</span><span class="o">.</span><span class="n">set_user_attr</span><span class="p">(</span><span class="s2">"model_manifest_sha256"</span><span class="p">,</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">manifest</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">_inference_arguments</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">power</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">_bounded_study</span><span class="p">(</span>
+            <span class="n">output</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="s2">"training"</span><span class="p">,</span>
+            <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span>
+            <span class="n">max_failed_trials</span><span class="o">=</span><span class="n">max_failed_trials</span><span class="p">,</span>
+            <span class="n">estimator_class</span><span class="o">=</span><span class="n">DiffusionChannelEstimator</span><span class="p">,</span>
+            <span class="n">cfg</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span>
+            <span class="n">suggest_estimator_kwargs</span><span class="o">=</span><span class="n">suggest</span><span class="p">,</span>
+            <span class="n">ebno_dbs</span><span class="o">=</span><span class="n">snrs</span><span class="p">,</span>
+            <span class="n">snr_weights</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span> <span class="o">**</span> <span class="p">(</span><span class="n">s</span> <span class="o">/</span> <span class="mi">10</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">snrs</span><span class="p">],</span>
+            <span class="n">num_mc_batches</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+            <span class="n">sampler_seed</span><span class="o">=</span><span class="mi">24300000</span><span class="p">,</span>
+            <span class="n">probe_seed</span><span class="o">=</span><span class="mi">24310000</span><span class="p">,</span>
+            <span class="n">enqueued_trials</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">resolve_callable_arguments</span><span class="p">(</span>
+                    <span class="n">train_model</span><span class="p">,</span> <span class="p">(</span><span class="s2">"learning_rate"</span><span class="p">,</span> <span class="s2">"optimizer_batch_size"</span><span class="p">)</span>
+                <span class="p">)</span>
+            <span class="p">],</span>
+            <span class="n">estimator_objective</span><span class="o">=</span><span class="n">objective</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">study</span> <span class="o">==</span> <span class="s2">"variance"</span><span class="p">:</span>
+        <span class="n">state</span><span class="p">,</span> <span class="n">power</span><span class="p">,</span> <span class="n">manifest</span> <span class="o">=</span> <span class="n">load_model</span><span class="p">(</span>
+            <span class="n">rg</span><span class="p">,</span>
+            <span class="n">cfg</span><span class="p">,</span>
+            <span class="n">asset_root</span><span class="o">=</span><span class="n">asset_root</span><span class="p">,</span>
+            <span class="n">artifact_id</span><span class="o">=</span><span class="n">artifact_id</span><span class="p">,</span>
+            <span class="n">expected_purpose</span><span class="o">=</span><span class="s2">"canonical"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">_check_context</span><span class="p">(</span>
+            <span class="n">output</span><span class="p">,</span>
+            <span class="n">_study_context</span><span class="p">(</span>
+                <span class="n">cfg</span><span class="p">,</span>
+                <span class="s2">"variance"</span><span class="p">,</span>
+                <span class="p">{</span>
+                    <span class="s2">"model_manifest"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">manifest</span><span class="o">.</span><span class="n">resolve</span><span class="p">()),</span>
+                    <span class="s2">"model_manifest_sha256"</span><span class="p">:</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">manifest</span><span class="p">),</span>
+                <span class="p">},</span>
+            <span class="p">),</span>
+            <span class="n">create</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">arguments</span> <span class="o">=</span> <span class="n">_inference_arguments</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">power</span><span class="p">)</span>
+        <span class="n">objective</span> <span class="o">=</span> <span class="n">build_cached_detector_scale_objective</span><span class="p">(</span>
+            <span class="n">DiffusionChannelEstimator</span><span class="p">,</span>
+            <span class="n">cfg</span><span class="p">,</span>
+            <span class="n">fixed_estimator_kwargs</span><span class="o">=</span><span class="n">arguments</span><span class="p">,</span>
+            <span class="n">scale_argument</span><span class="o">=</span><span class="s2">"err_var_scale"</span><span class="p">,</span>
+            <span class="n">ebno_dbs</span><span class="o">=</span><span class="p">[</span><span class="mf">10.0</span><span class="p">],</span>
+            <span class="n">num_mc_batches</span><span class="o">=</span><span class="mi">63</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+            <span class="n">seed</span><span class="o">=</span><span class="mi">24330000</span><span class="p">,</span>
+            <span class="n">detector_metric</span><span class="o">=</span><span class="s2">"bler"</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">suggest_scale</span><span class="p">(</span><span class="n">trial</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">grid</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="p">{</span>
+                <span class="s2">"err_var_scale"</span><span class="p">:</span> <span class="n">trial</span><span class="o">.</span><span class="n">suggest_float</span><span class="p">(</span>
+                    <span class="s2">"err_var_scale"</span><span class="p">,</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="kc">True</span>
+                <span class="p">)</span>
+            <span class="p">}</span>
+
+        <span class="k">return</span> <span class="n">_bounded_study</span><span class="p">(</span>
+            <span class="n">output</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="s2">"variance"</span><span class="p">,</span>
+            <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span>
+            <span class="n">max_failed_trials</span><span class="o">=</span><span class="n">max_failed_trials</span><span class="p">,</span>
+            <span class="n">estimator_class</span><span class="o">=</span><span class="n">DiffusionChannelEstimator</span><span class="p">,</span>
+            <span class="n">cfg</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span>
+            <span class="n">suggest_estimator_kwargs</span><span class="o">=</span><span class="n">suggest_scale</span><span class="p">,</span>
+            <span class="n">fixed_estimator_kwargs</span><span class="o">=</span><span class="n">arguments</span><span class="p">,</span>
+            <span class="n">ebno_dbs</span><span class="o">=</span><span class="p">[</span><span class="mf">10.0</span><span class="p">],</span>
+            <span class="n">objective_metric</span><span class="o">=</span><span class="s2">"detector"</span><span class="p">,</span>
+            <span class="n">detector_metric</span><span class="o">=</span><span class="s2">"bler"</span><span class="p">,</span>
+            <span class="n">num_mc_batches</span><span class="o">=</span><span class="mi">63</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+            <span class="n">sampler_seed</span><span class="o">=</span><span class="mi">24350000</span><span class="p">,</span>
+            <span class="n">probe_seed</span><span class="o">=</span><span class="mi">24330000</span><span class="p">,</span>
+            <span class="n">estimator_objective</span><span class="o">=</span><span class="n">objective</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+        <span class="s2">"study must be training or variance; feasibility has a separate entry point."</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_training_recipe</span><span class="p">(</span>
+    <span class="n">cfg</span><span class="p">:</span> <span class="n">SystemConfig</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">asset_root</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">training_data_manifest</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Fit the rounded winner and select its exact checkpoint by paired NMSE.</span>
+
+<span class="sd">    This is a full-quality training operation, separate from the inexpensive</span>
+<span class="sd">    feasibility command. It is not authorized merely by approving code/smoke.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">optuna</span>
+
+    <span class="n">output</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
+    <span class="n">summary</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">output</span> <span class="o">/</span> <span class="s2">"best_params.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+    <span class="n">rg</span> <span class="o">=</span> <span class="n">build_resource_grid</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">dataset</span> <span class="o">=</span> <span class="n">load_training_data</span><span class="p">(</span><span class="n">rg</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">manifest_path</span><span class="o">=</span><span class="n">training_data_manifest</span><span class="p">)</span>
+    <span class="n">dataset_hash</span> <span class="o">=</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">training_data_manifest</span><span class="p">)</span>
+    <span class="n">_check_context</span><span class="p">(</span>
+        <span class="n">output</span><span class="p">,</span>
+        <span class="n">_study_context</span><span class="p">(</span>
+            <span class="n">cfg</span><span class="p">,</span>
+            <span class="s2">"training"</span><span class="p">,</span>
+            <span class="p">{</span>
+                <span class="s2">"dataset_manifest_sha256"</span><span class="p">:</span> <span class="n">dataset_hash</span><span class="p">,</span>
+                <span class="s2">"dataset_files"</span><span class="p">:</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"files"</span><span class="p">],</span>
+            <span class="p">},</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">study</span> <span class="o">=</span> <span class="n">optuna</span><span class="o">.</span><span class="n">load_study</span><span class="p">(</span>
+        <span class="n">study_name</span><span class="o">=</span><span class="n">summary</span><span class="p">[</span><span class="s2">"study_name"</span><span class="p">],</span> <span class="n">storage</span><span class="o">=</span><span class="n">summary</span><span class="p">[</span><span class="s2">"storage"</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="n">completed</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">trial</span>
+        <span class="k">for</span> <span class="n">trial</span> <span class="ow">in</span> <span class="n">study</span><span class="o">.</span><span class="n">trials</span>
+        <span class="k">if</span> <span class="n">trial</span><span class="o">.</span><span class="n">state</span> <span class="o">==</span> <span class="n">optuna</span><span class="o">.</span><span class="n">trial</span><span class="o">.</span><span class="n">TrialState</span><span class="o">.</span><span class="n">COMPLETE</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">completed</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">10</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"Paired selection requires exactly ten successful training trials."</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">trial</span> <span class="ow">in</span> <span class="n">completed</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">trial</span><span class="o">.</span><span class="n">user_attrs</span><span class="p">[</span><span class="s2">"model_manifest"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">!=</span> <span class="n">trial</span><span class="o">.</span><span class="n">user_attrs</span><span class="p">[</span><span class="s2">"model_manifest_sha256"</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Trial checkpoint manifest changed after its evaluation."</span><span class="p">)</span>
+        <span class="n">recipe</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">())[</span><span class="s2">"generation_recipe"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">recipe</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dataset_manifest_sha256"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">dataset_hash</span>
+            <span class="ow">or</span> <span class="n">recipe</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dataset_files"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"files"</span><span class="p">]</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Trial checkpoints do not share the supplied immutable training dataset."</span>
+            <span class="p">)</span>
+    <span class="n">reference_recipe</span> <span class="o">=</span> <span class="n">resolve_callable_arguments</span><span class="p">(</span>
+        <span class="n">train_model</span><span class="p">,</span> <span class="p">(</span><span class="s2">"learning_rate"</span><span class="p">,</span> <span class="s2">"optimizer_batch_size"</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">reference</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+        <span class="n">trial</span> <span class="k">for</span> <span class="n">trial</span> <span class="ow">in</span> <span class="n">completed</span> <span class="k">if</span> <span class="n">trial</span><span class="o">.</span><span class="n">params</span> <span class="o">==</span> <span class="n">reference_recipe</span>
+    <span class="p">)</span>
+    <span class="n">rounded</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"learning_rate"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">study</span><span class="o">.</span><span class="n">best_params</span><span class="p">[</span><span class="s1">'learning_rate'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+        <span class="s2">"optimizer_batch_size"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">study</span><span class="o">.</span><span class="n">best_params</span><span class="p">[</span><span class="s2">"optimizer_batch_size"</span><span class="p">]),</span>
+    <span class="p">}</span>
+    <span class="n">ref_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">reference</span><span class="o">.</span><span class="n">user_attrs</span><span class="p">[</span><span class="s2">"model_manifest"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">ref_path</span><span class="p">)</span> <span class="o">!=</span> <span class="n">reference</span><span class="o">.</span><span class="n">user_attrs</span><span class="p">[</span><span class="s2">"model_manifest_sha256"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Reference checkpoint manifest changed after its trial."</span><span class="p">)</span>
+    <span class="n">ref_state</span><span class="p">,</span> <span class="n">ref_power</span><span class="p">,</span> <span class="n">loaded_ref</span> <span class="o">=</span> <span class="n">load_model</span><span class="p">(</span>
+        <span class="n">rg</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">asset_root</span><span class="o">=</span><span class="n">asset_root</span><span class="p">,</span> <span class="n">artifact_id</span><span class="o">=</span><span class="n">ref_path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">name</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">loaded_ref</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="o">!=</span> <span class="n">ref_path</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+        <span class="ow">or</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">loaded_ref</span><span class="p">)</span> <span class="o">!=</span> <span class="n">reference</span><span class="o">.</span><span class="n">user_attrs</span><span class="p">[</span><span class="s2">"model_manifest_sha256"</span><span class="p">]</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"Loaded reference asset differs from the exact trial manifest."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">rounded</span> <span class="o">==</span> <span class="n">study</span><span class="o">.</span><span class="n">best_params</span><span class="p">:</span>
+        <span class="n">candidate_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">study</span><span class="o">.</span><span class="n">best_trial</span><span class="o">.</span><span class="n">user_attrs</span><span class="p">[</span><span class="s2">"model_manifest"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">sha256_file</span><span class="p">(</span><span class="n">candidate_path</span><span class="p">)</span>
+            <span class="o">!=</span> <span class="n">study</span><span class="o">.</span><span class="n">best_trial</span><span class="o">.</span><span class="n">user_attrs</span><span class="p">[</span><span class="s2">"model_manifest_sha256"</span><span class="p">]</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Winning checkpoint manifest changed after its trial."</span><span class="p">)</span>
+        <span class="n">state</span><span class="p">,</span> <span class="n">power</span><span class="p">,</span> <span class="n">loaded_candidate</span> <span class="o">=</span> <span class="n">load_model</span><span class="p">(</span>
+            <span class="n">rg</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">asset_root</span><span class="o">=</span><span class="n">asset_root</span><span class="p">,</span> <span class="n">artifact_id</span><span class="o">=</span><span class="n">candidate_path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">name</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">loaded_candidate</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="o">!=</span> <span class="n">candidate_path</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+            <span class="ow">or</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">loaded_candidate</span><span class="p">)</span>
+            <span class="o">!=</span> <span class="n">study</span><span class="o">.</span><span class="n">best_trial</span><span class="o">.</span><span class="n">user_attrs</span><span class="p">[</span><span class="s2">"model_manifest_sha256"</span><span class="p">]</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Loaded candidate asset differs from the exact trial manifest."</span>
+            <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">state</span><span class="p">,</span> <span class="n">power</span><span class="p">,</span> <span class="n">candidate_path</span> <span class="o">=</span> <span class="n">train_model</span><span class="p">(</span>
+            <span class="n">rg</span><span class="p">,</span>
+            <span class="n">cfg</span><span class="p">,</span>
+            <span class="n">asset_root</span><span class="o">=</span><span class="n">asset_root</span><span class="p">,</span>
+            <span class="n">training_data_manifest</span><span class="o">=</span><span class="n">training_data_manifest</span><span class="p">,</span>
+            <span class="n">artifact_id</span><span class="o">=</span><span class="s2">"rounded-candidate"</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">rounded</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">snrs</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">10.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">]</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">weights</span><span class="p">,</span> <span class="n">normalization</span> <span class="ow">in</span> <span class="p">((</span><span class="n">ref_state</span><span class="p">,</span> <span class="n">ref_power</span><span class="p">),</span> <span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">power</span><span class="p">)):</span>
+        <span class="n">scores</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">evaluate_weighted_nmse_probe</span><span class="p">(</span>
+                <span class="n">DiffusionChannelEstimator</span><span class="p">,</span>
+                <span class="n">cfg</span><span class="p">,</span>
+                <span class="n">_inference_arguments</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">normalization</span><span class="p">),</span>
+                <span class="n">ebno_dbs</span><span class="o">=</span><span class="n">snrs</span><span class="p">,</span>
+                <span class="n">snr_weights</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span> <span class="o">**</span> <span class="p">(</span><span class="n">s</span> <span class="o">/</span> <span class="mi">10</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">snrs</span><span class="p">],</span>
+                <span class="n">num_mc_batches</span><span class="o">=</span><span class="mi">63</span><span class="p">,</span>
+                <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+                <span class="n">resource_grid</span><span class="o">=</span><span class="n">rg</span><span class="p">,</span>
+                <span class="n">seed</span><span class="o">=</span><span class="mi">24320000</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">selected</span> <span class="o">=</span> <span class="n">candidate_path</span> <span class="k">if</span> <span class="n">scores</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">scores</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">else</span> <span class="n">ref_path</span>
+    <span class="n">record</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"raw_winner"</span><span class="p">:</span> <span class="n">study</span><span class="o">.</span><span class="n">best_params</span><span class="p">,</span>
+        <span class="s2">"rounded_candidate"</span><span class="p">:</span> <span class="n">rounded</span><span class="p">,</span>
+        <span class="s2">"reference_nmse"</span><span class="p">:</span> <span class="n">scores</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="s2">"rounded_nmse"</span><span class="p">:</span> <span class="n">scores</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="s2">"paired_seed"</span><span class="p">:</span> <span class="mi">24320000</span><span class="p">,</span>
+        <span class="s2">"channels_per_snr"</span><span class="p">:</span> <span class="mi">252</span><span class="p">,</span>
+        <span class="s2">"selected_manifest"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">selected</span><span class="p">),</span>
+        <span class="s2">"selected_manifest_sha256"</span><span class="p">:</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">selected</span><span class="p">),</span>
+        <span class="s2">"reference_manifest"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">ref_path</span><span class="p">),</span>
+        <span class="s2">"candidate_manifest"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">candidate_path</span><span class="p">),</span>
+        <span class="s2">"dataset_manifest_sha256"</span><span class="p">:</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">training_data_manifest</span><span class="p">),</span>
+        <span class="s2">"runtime"</span><span class="p">:</span> <span class="n">_runtime</span><span class="p">(),</span>
+        <span class="s2">"policy"</span><span class="p">:</span> <span class="s2">"strict-improvement-otherwise-reference-no-retraining"</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">write_json_atomic</span><span class="p">(</span><span class="n">output</span> <span class="o">/</span> <span class="s2">"paired_selection.json"</span><span class="p">,</span> <span class="n">record</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">record</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_variance_scale</span><span class="p">(</span>
+    <span class="n">cfg</span><span class="p">:</span> <span class="n">SystemConfig</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">asset_root</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">artifact_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Validate a rounded scale against the constructor default on paired data.</span>
+
+<span class="sd">    The frozen canonical model is loaded strictly. A completed study is bound</span>
+<span class="sd">    to its original source context, so old records must be inspected with their</span>
+<span class="sd">    frozen source snapshot after the selected constructor default is adopted.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">optuna</span>
+
+    <span class="n">output</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
+    <span class="n">summary</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">output</span> <span class="o">/</span> <span class="s2">"best_params.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+    <span class="n">study</span> <span class="o">=</span> <span class="n">optuna</span><span class="o">.</span><span class="n">load_study</span><span class="p">(</span>
+        <span class="n">study_name</span><span class="o">=</span><span class="n">summary</span><span class="p">[</span><span class="s2">"study_name"</span><span class="p">],</span> <span class="n">storage</span><span class="o">=</span><span class="n">summary</span><span class="p">[</span><span class="s2">"storage"</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">state</span> <span class="o">==</span> <span class="n">optuna</span><span class="o">.</span><span class="n">trial</span><span class="o">.</span><span class="n">TrialState</span><span class="o">.</span><span class="n">COMPLETE</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">study</span><span class="o">.</span><span class="n">trials</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">10</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"Variance validation requires exactly ten completed calibration trials."</span>
+        <span class="p">)</span>
+    <span class="c1"># SQLite study state is authoritative if a summary write was interrupted.</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">study</span><span class="o">.</span><span class="n">best_params</span><span class="p">[</span><span class="s2">"err_var_scale"</span><span class="p">])</span>
+    <span class="n">rounded</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">raw</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">incumbent</span> <span class="o">=</span> <span class="n">resolve_constructor_arguments</span><span class="p">(</span>
+        <span class="n">DiffusionChannelEstimator</span><span class="p">,</span> <span class="p">(</span><span class="s2">"err_var_scale"</span><span class="p">,)</span>
+    <span class="p">)[</span><span class="s2">"err_var_scale"</span><span class="p">]</span>
+    <span class="n">rg</span> <span class="o">=</span> <span class="n">build_resource_grid</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+    <span class="n">state</span><span class="p">,</span> <span class="n">power</span><span class="p">,</span> <span class="n">manifest</span> <span class="o">=</span> <span class="n">load_model</span><span class="p">(</span>
+        <span class="n">rg</span><span class="p">,</span>
+        <span class="n">cfg</span><span class="p">,</span>
+        <span class="n">asset_root</span><span class="o">=</span><span class="n">asset_root</span><span class="p">,</span>
+        <span class="n">artifact_id</span><span class="o">=</span><span class="n">artifact_id</span><span class="p">,</span>
+        <span class="n">expected_purpose</span><span class="o">=</span><span class="s2">"canonical"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">_check_context</span><span class="p">(</span>
+        <span class="n">output</span><span class="p">,</span>
+        <span class="n">_study_context</span><span class="p">(</span>
+            <span class="n">cfg</span><span class="p">,</span>
+            <span class="s2">"variance"</span><span class="p">,</span>
+            <span class="p">{</span>
+                <span class="s2">"model_manifest"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">manifest</span><span class="o">.</span><span class="n">resolve</span><span class="p">()),</span>
+                <span class="s2">"model_manifest_sha256"</span><span class="p">:</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">manifest</span><span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">arguments</span> <span class="o">=</span> <span class="n">_inference_arguments</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">power</span><span class="p">)</span>
+    <span class="n">objective</span> <span class="o">=</span> <span class="n">build_cached_detector_scale_objective</span><span class="p">(</span>
+        <span class="n">DiffusionChannelEstimator</span><span class="p">,</span>
+        <span class="n">cfg</span><span class="p">,</span>
+        <span class="n">fixed_estimator_kwargs</span><span class="o">=</span><span class="n">arguments</span><span class="p">,</span>
+        <span class="n">ebno_dbs</span><span class="o">=</span><span class="p">[</span><span class="mf">10.0</span><span class="p">],</span>
+        <span class="n">num_mc_batches</span><span class="o">=</span><span class="mi">63</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+        <span class="n">seed</span><span class="o">=</span><span class="mi">24340000</span><span class="p">,</span>
+        <span class="n">detector_metric</span><span class="o">=</span><span class="s2">"bler"</span><span class="p">,</span>
+        <span class="n">resource_grid</span><span class="o">=</span><span class="n">rg</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">reference_bler</span> <span class="o">=</span> <span class="n">objective</span><span class="p">({</span><span class="o">**</span><span class="n">arguments</span><span class="p">,</span> <span class="s2">"err_var_scale"</span><span class="p">:</span> <span class="n">incumbent</span><span class="p">})</span>
+    <span class="n">rounded_bler</span> <span class="o">=</span> <span class="n">objective</span><span class="p">({</span><span class="o">**</span><span class="n">arguments</span><span class="p">,</span> <span class="s2">"err_var_scale"</span><span class="p">:</span> <span class="n">rounded</span><span class="p">})</span>
+    <span class="n">selected</span> <span class="o">=</span> <span class="n">rounded</span> <span class="k">if</span> <span class="n">rounded_bler</span> <span class="o">&lt;</span> <span class="n">reference_bler</span> <span class="k">else</span> <span class="n">incumbent</span>
+    <span class="n">record</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"raw_winner"</span><span class="p">:</span> <span class="n">raw</span><span class="p">,</span>
+        <span class="s2">"rounded_candidate"</span><span class="p">:</span> <span class="n">rounded</span><span class="p">,</span>
+        <span class="s2">"incumbent"</span><span class="p">:</span> <span class="n">incumbent</span><span class="p">,</span>
+        <span class="s2">"incumbent_bler"</span><span class="p">:</span> <span class="n">reference_bler</span><span class="p">,</span>
+        <span class="s2">"rounded_bler"</span><span class="p">:</span> <span class="n">rounded_bler</span><span class="p">,</span>
+        <span class="s2">"selected_scale"</span><span class="p">:</span> <span class="n">selected</span><span class="p">,</span>
+        <span class="s2">"paired_seed"</span><span class="p">:</span> <span class="mi">24340000</span><span class="p">,</span>
+        <span class="s2">"independent_channels"</span><span class="p">:</span> <span class="mi">252</span><span class="p">,</span>
+        <span class="s2">"model_manifest"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">manifest</span><span class="p">),</span>
+        <span class="s2">"model_manifest_sha256"</span><span class="p">:</span> <span class="n">sha256_file</span><span class="p">(</span><span class="n">manifest</span><span class="p">),</span>
+        <span class="s2">"runtime"</span><span class="p">:</span> <span class="n">_runtime</span><span class="p">(),</span>
+    <span class="p">}</span>
+    <span class="n">write_json_atomic</span><span class="p">(</span><span class="n">output</span> <span class="o">/</span> <span class="s2">"paired_variance_validation.json"</span><span class="p">,</span> <span class="n">record</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">record</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="vm">__doc__</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--study"</span><span class="p">,</span>
+        <span class="n">choices</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"feasibility"</span><span class="p">,</span>
+            <span class="s2">"training"</span><span class="p">,</span>
+            <span class="s2">"training-validation"</span><span class="p">,</span>
+            <span class="s2">"variance"</span><span class="p">,</span>
+            <span class="s2">"variance-validation"</span><span class="p">,</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--prepare-training-data"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--training-data-manifest"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--asset-root"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--output-dir"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--artifact-id"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"canonical"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--device"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--torch-threads"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--timeout"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--max-failed-trials"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">torch_threads</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">set_num_threads</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">torch_threads</span><span class="p">)</span>
+    <span class="n">cfg</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">umi_3gpp_config</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">prepare_training_data</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">study</span><span class="p">:</span>
+            <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Data preparation and study execution are separate commands."</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="n">generate_training_data</span><span class="p">(</span>
+                <span class="n">build_resource_grid</span><span class="p">(</span><span class="n">cfg</span><span class="p">),</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">asset_root</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">asset_root</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">study</span> <span class="o">==</span> <span class="s2">"feasibility"</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="n">run_feasibility</span><span class="p">(</span>
+                <span class="n">cfg</span><span class="p">,</span> <span class="n">asset_root</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">asset_root</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">output_dir</span>
+            <span class="p">)[</span><span class="s2">"scope"</span><span class="p">]</span>
+        <span class="p">)</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">study</span> <span class="o">==</span> <span class="s2">"training-validation"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">training_data_manifest</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"training-validation requires --training-data-manifest"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="n">validate_training_recipe</span><span class="p">(</span>
+                <span class="n">cfg</span><span class="p">,</span>
+                <span class="n">asset_root</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">asset_root</span><span class="p">,</span>
+                <span class="n">output_dir</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">output_dir</span><span class="p">,</span>
+                <span class="n">training_data_manifest</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">training_data_manifest</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">study</span> <span class="o">==</span> <span class="s2">"variance-validation"</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="n">validate_variance_scale</span><span class="p">(</span>
+                <span class="n">cfg</span><span class="p">,</span>
+                <span class="n">asset_root</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">asset_root</span><span class="p">,</span>
+                <span class="n">output_dir</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">output_dir</span><span class="p">,</span>
+                <span class="n">artifact_id</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">artifact_id</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">study</span><span class="p">:</span>
+        <span class="n">run_tuning</span><span class="p">(</span>
+            <span class="n">cfg</span><span class="p">,</span>
+            <span class="n">asset_root</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">asset_root</span><span class="p">,</span>
+            <span class="n">output_dir</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">output_dir</span><span class="p">,</span>
+            <span class="n">study</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">study</span><span class="p">,</span>
+            <span class="n">training_data_manifest</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">training_data_manifest</span><span class="p">,</span>
+            <span class="n">artifact_id</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">artifact_id</span><span class="p">,</span>
+            <span class="n">timeout</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">timeout</span><span class="p">,</span>
+            <span class="n">max_failed_trials</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">max_failed_trials</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Choose --prepare-training-data or --study."</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021-2026 NVIDIA CORPORATION.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

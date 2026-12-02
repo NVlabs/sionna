@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Paths &#8212; Sionna 2.2.0</title>
+    <title>Paths &#8212; Sionna 2.2.1</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../../_static/documentation_options.js?v=b21de401"></script>
+    <script src="../../_static/documentation_options.js?v=16656018"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/sionna/versions.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
     <link rel="prev" title="Cameras" href="camera.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.2.0" />
+  <meta name="docsearch:version" content="2.2.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -646,8 +646,11 @@ and <a class="reference external" href="https://pytorch.org">PyTorch</a> (“tor
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Real and imaginary components of the channel frequency
-response <span class="math notranslate nohighlight">\(\widehat{h}(f, t)\)</span></p>
+<dd class="field-even"><p>Channel frequency response <span class="math notranslate nohighlight">\(\widehat{h}(f, t)\)</span>.
+When <code class="docutils literal notranslate"><span class="pre">out_type</span></code> is set to <code class="docutils literal notranslate"><span class="pre">&quot;drjit&quot;</span></code>, the real and imaginary
+parts are returned as separate tensors
+(<code class="docutils literal notranslate"><span class="pre">Tuple[mi.TensorXf,</span> <span class="pre">mi.TensorXf]</span></code>). For other values of
+<code class="docutils literal notranslate"><span class="pre">out_type</span></code>, a single complex-valued tensor is returned.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -691,7 +694,11 @@ and <a class="reference external" href="https://pytorch.org">PyTorch</a> (“tor
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Real and imaginary components of the baseband equivalent channel
-coefficients <span class="math notranslate nohighlight">\(a^{\text{b}}_{i}\)</span></p>
+coefficients <span class="math notranslate nohighlight">\(a^{\text{b}}_{i}\)</span>.
+When <code class="docutils literal notranslate"><span class="pre">out_type</span></code> is set to <code class="docutils literal notranslate"><span class="pre">&quot;drjit&quot;</span></code>, the real and imaginary
+parts are returned as separate tensors
+(<code class="docutils literal notranslate"><span class="pre">Tuple[mi.TensorXf,</span> <span class="pre">mi.TensorXf]</span></code>). For other values of
+<code class="docutils literal notranslate"><span class="pre">out_type</span></code>, a single complex-valued tensor is returned.</p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Paths delays <span class="math notranslate nohighlight">\(\tau_{i}\)</span> [s]</p>
@@ -769,7 +776,11 @@ and <a class="reference external" href="https://pytorch.org">PyTorch</a> (“tor
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Channel tap coefficients</p>
+<dd class="field-even"><p>Channel tap coefficients.
+When <code class="docutils literal notranslate"><span class="pre">out_type</span></code> is set to <code class="docutils literal notranslate"><span class="pre">&quot;drjit&quot;</span></code>, the real and imaginary
+parts are returned as separate tensors
+(<code class="docutils literal notranslate"><span class="pre">Tuple[mi.TensorXf,</span> <span class="pre">mi.TensorXf]</span></code>). For other values of
+<code class="docutils literal notranslate"><span class="pre">out_type</span></code>, a single complex-valued tensor is returned.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1016,7 +1027,7 @@ responses for each individual antenna of the arrays are then computed
 <dd><p>Flags indicating valid paths</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">mi.TensorXb</span> <span class="pre">[num_rx,</span> <span class="pre">num_rx_ant,</span> <span class="pre">num_tx,</span> <span class="pre">num_tx_ant,</span> <span class="pre">num_paths]</span></code></p>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">mi.TensorXb</span> <span class="pre">[num_rx,</span> <span class="pre">num_rx_ant,</span> <span class="pre">num_tx,</span> <span class="pre">num_tx_ant,</span> <span class="pre">num_paths]</span> <span class="pre">or</span> <span class="pre">[num_rx,</span> <span class="pre">num_tx,</span> <span class="pre">num_paths]</span></code></p>
 </dd>
 </dl>
 </dd></dl>

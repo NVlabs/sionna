@@ -1,0 +1,1443 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Hexagonal Grid Topology &#8212; Sionna 2.2.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=cffce40c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/leaderboard/styles.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../../_static/documentation_options.js?v=16656018"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"chtml": {"matchFontHeight": false}, "tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'sys/tutorials/notebooks/HexagonalGrid';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/sionna/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/custom-icons.js?v=787b2cb3"></script>
+    <script type="module" src="../../../_static/leaderboard/app.js"></script>
+    <link rel="canonical" href="/sionna/sys/tutorials/notebooks/HexagonalGrid.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Power Control" href="Power_Control.html" />
+    <link rel="prev" title="Proportional Fairness Scheduler" href="Scheduling.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.2.1" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Sionna</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../rt/index.html">
+    Ray Tracing (RT)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../phy/index.html">
+    Physical Layer (PHY)
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    System Level (SYS)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../rk/index.html">
+    Research Kit (RK)
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../bench/index.html">
+    Bench
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../made_with_sionna.html">
+    “Made with Sionna”
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../citation.html">
+    Citation
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVlabs/sionna" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/sionna/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../rt/index.html">
+    Ray Tracing (RT)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../phy/index.html">
+    Physical Layer (PHY)
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    System Level (SYS)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../rk/index.html">
+    Research Kit (RK)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../bench/index.html">
+    Bench
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../made_with_sionna.html">
+    “Made with Sionna”
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../citation.html">
+    Citation
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVlabs/sionna" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/sionna/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Tutorials</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../beginners.html">Beginners</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="PHY_Abstraction.html">Physical Layer Abstraction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="LinkAdaptation.html">Link Adaptation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Scheduling.html">Proportional Fairness Scheduler</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Hexagonal Grid Topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Power_Control.html">Power Control</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../experts.html">Experts</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="SYS_Meets_RT.html">Sionna SYS meets Sionna RT</a></li>
+<li class="toctree-l3"><a class="reference internal" href="End-to-End_Example.html">System-Level Simulations</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/sys.html">API Documentation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/abstraction.html">PHY Abstraction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.EffectiveSINR.html">EffectiveSINR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.EESM.html">EESM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.PHYAbstraction.html">PHYAbstraction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/link_adaptation.html">Link Adaptation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.InnerLoopLinkAdaptation.html">InnerLoopLinkAdaptation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.OuterLoopLinkAdaptation.html">OuterLoopLinkAdaptation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/power_control.html">Power Control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.open_loop_uplink_power_control.html">open_loop_uplink_power_control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.downlink_fair_power_control.html">downlink_fair_power_control</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/scheduling.html">Scheduling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.PFSchedulerSUMIMO.html">PFSchedulerSUMIMO</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/topology.html">Multicell Topology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.Hexagon.html">Hexagon</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.HexGrid.html">HexGrid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.IndoorFactoryTopology.html">IndoorFactoryTopology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.gen_hexgrid_topology.html">gen_hexgrid_topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.gen_tr38901_multicell_topology.html">gen_tr38901_multicell_topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.gen_tr38901_indoor_office_topology.html">gen_tr38901_indoor_office_topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.gen_tr38901_indoor_factory_topology.html">gen_tr38901_indoor_factory_topology</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.get_num_hex_in_grid.html">get_num_hex_in_grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.convert_hex_coord.html">convert_hex_coord</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/utils.html">Utils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.is_scheduled_in_slot.html">is_scheduled_in_slot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.get_pathloss.html">get_pathloss</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.spread_across_subcarriers.html">spread_across_subcarriers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.coupling_loss_db.html">coupling_loss_db</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.received_power_dbm.html">received_power_dbm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.serving_indices.html">serving_indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.geometry_sir_db.html">geometry_sir_db</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.geometry_sinr_db.html">geometry_sinr_db</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/sionna.sys.wideband_sir_db.html">wideband_sir_db</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">System Level (SYS)</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Tutorials</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../beginners.html" class="nav-link">Beginners</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Hexagonal Grid Topology</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div style="margin-bottom:15px; display:flex; flex-wrap:wrap; align-items:center; gap:28px; background:transparent;">
+    <a href="https://colab.research.google.com/github/NVlabs/sionna/blob/v2.2.1/tutorials/sys/HexagonalGrid.ipynb" style="vertical-align:text-bottom; display:inline-flex; align-items:center; gap:6px; text-decoration:none !important; border-bottom:none !important; color:inherit;">
+        <img alt="Colab logo" src="../../../_static/colab_logo.svg" style="width:18px; height:18px; background:transparent;">
+        <span>Run in Google Colab</span>
+    </a>
+    <a href="https://github.com/NVlabs/sionna/blob/v2.2.1/tutorials/sys/HexagonalGrid.ipynb" style="vertical-align:text-bottom; display:inline-flex; align-items:center; gap:6px; text-decoration:none !important; border-bottom:none !important; color:inherit;">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+        <span>View on GitHub</span>
+    </a>
+    <a href="HexagonalGrid.ipynb" download target="_blank" style="vertical-align:text-bottom; display:inline-flex; align-items:center; gap:6px; text-decoration:none !important; border-bottom:none !important; color:inherit;">
+        <span aria-hidden="true">⬇</span>
+        <span>Download notebook</span>
+    </a>
+</div><section id="Hexagonal-Grid-Topology">
+<h1>Hexagonal Grid Topology<a class="headerlink" href="#Hexagonal-Grid-Topology" title="Link to this heading">#</a></h1>
+<p>In this notebook, we illustrate how to build a multicell topology for system-level simulation purposes and compute the SINR distribution across the users.</p>
+<p>More specifically, we show how to:</p>
+<ul class="simple">
+<li><p>Place base stations on a hexagonal grid under the wraparound principle to reduce boundary effects;</p></li>
+<li><p>Ensure that the topology generation is 3GPP compliant;</p></li>
+<li><p>Drop users uniformly in each sector;</p></li>
+<li><p>Compute post-equalization signal-to-interference-plus-noise ratio (SINR) for a given set of channel matrices.</p></li>
+</ul>
+<section id="Imports">
+<h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading">#</a></h2>
+<p>We start by importing Sionna and the relevant external libraries:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Import Sionna</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">sionna</span>
+<span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+    <span class="k">if</span> <span class="s1">'google.colab'</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+       <span class="c1"># Install Sionna in Google Colab</span>
+       <span class="nb">print</span><span class="p">(</span><span class="s2">"Installing Sionna and restarting the runtime. Please run the cell again."</span><span class="p">)</span>
+       <span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s2">"pip install sionna"</span><span class="p">)</span>
+       <span class="n">os</span><span class="o">.</span><span class="n">kill</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">(),</span> <span class="mi">5</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+       <span class="k">raise</span> <span class="n">e</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Additional external libraries</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># Sionna components</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">flatten_dims</span><span class="p">,</span> <span class="n">sample_bernoulli</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">dbm_to_watt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">BOLTZMANN_CONSTANT</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.channel</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenerateOFDMChannel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.ofdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResourceGrid</span><span class="p">,</span> <span class="n">RZFPrecodedChannel</span><span class="p">,</span> <span class="n">EyePrecodedChannel</span><span class="p">,</span> <span class="n">LMMSEPostEqualizationSINR</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.channel.tr38901</span><span class="w"> </span><span class="kn">import</span> <span class="n">UMi</span><span class="p">,</span> <span class="n">UMa</span><span class="p">,</span> <span class="n">RMa</span><span class="p">,</span> <span class="n">PanelArray</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.phy.mimo</span><span class="w"> </span><span class="kn">import</span> <span class="n">StreamManagement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.sys</span><span class="w"> </span><span class="kn">import</span> <span class="n">HexGrid</span><span class="p">,</span> <span class="n">gen_hexgrid_topology</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.sys.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">spread_across_subcarriers</span>
+
+<span class="c1"># Internal computational precision</span>
+<span class="n">sionna</span><span class="o">.</span><span class="n">phy</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">precision</span> <span class="o">=</span> <span class="s1">'single'</span>  <span class="c1"># 'single' or 'double'</span>
+
+<span class="c1"># Set random seed for reproducibility</span>
+<span class="n">sionna</span><span class="o">.</span><span class="n">phy</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">seed</span> <span class="o">=</span> <span class="mi">45</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Generate-a-multicell-topology">
+<h2>Generate a multicell topology<a class="headerlink" href="#Generate-a-multicell-topology" title="Link to this heading">#</a></h2>
+<p>In system-level simulations with 3GPP channel modeling, it is customary to place cells uniformly in space on a so-called <a class="reference external" href="https://nvlabs.github.io/sionna/sys/api/sionna.sys.HexGrid.html">spiral hexagonal grid</a>.</p>
+<p>The main parameters defining the hexagonal grid are:</p>
+<ul class="simple">
+<li><p>Inter-site distance, determining the distance between any two adjacent hexagonal cell centers;</p></li>
+<li><p>Number of rings of the grid, typically 1 or 2 (corresponding to 7 and 19 hexagons, respectively).</p></li>
+</ul>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Inter-site distance, i.e.,</span>
+<span class="c1"># distance between the centers of two adjacent hexagons</span>
+<span class="n">isd</span> <span class="o">=</span> <span class="mi">100</span>  <span class="c1"># [m]</span>
+
+<span class="c1"># Number of rings (typically, 1 or 2)</span>
+<span class="n">num_rings</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="c1"># Cell height</span>
+<span class="n">cell_height</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># [m]</span>
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">HexGrid</span><span class="p">(</span><span class="n">isd</span><span class="o">=</span><span class="n">isd</span><span class="p">,</span>
+               <span class="n">num_rings</span><span class="o">=</span><span class="n">num_rings</span><span class="p">,</span>
+               <span class="n">cell_height</span><span class="o">=</span><span class="n">cell_height</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Cell center locations (X,Y,Z) [m]:</span><span class="se">\n</span><span class="si">{</span><span class="n">grid</span><span class="o">.</span><span class="n">cell_loc</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">show_sectors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Cell center locations (X,Y,Z) [m]:
+[[   0.         0.        10.     ]
+ [ -86.60254   50.        10.     ]
+ [   0.       100.        10.     ]
+ [  86.60254   50.        10.     ]
+ [  86.60254  -50.        10.     ]
+ [   0.      -100.        10.     ]
+ [ -86.60254  -50.        10.     ]]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../../build/doctrees/nbsphinx/sys_tutorials_notebooks_HexagonalGrid_5_1.png" src="../../../_images/sys_tutorials_notebooks_HexagonalGrid_5_1.png" />
+</div>
+</div>
+<div class="line-block">
+<div class="line">Each hexagonal cell is divided into three sectors, as indicated in the figure.</div>
+<div class="line">When we will place base stations, each of them will serve a specific sector.</div>
+</div>
+</section>
+<section id="Drop-users">
+<h2>Drop users<a class="headerlink" href="#Drop-users" title="Link to this heading">#</a></h2>
+<p>After defining the hexagonal grid, we distribute users uniformly at random within each sector.</p>
+<p>We can control the number of users per sector, their minimum and maximum distance from the nearest cell center, and their height.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">batch_size</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="c1"># N. users per sector</span>
+<span class="n">num_ut_per_sector</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="c1"># Min/max distance between a user and the nearest cell center</span>
+<span class="n">min_bs_ut_dist</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">max_bs_ut_dist</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># If None, users can be anywhere in the sector</span>
+
+<span class="c1"># Min/max user height</span>
+<span class="n">min_ut_height</span> <span class="o">=</span> <span class="mf">1.5</span>
+<span class="n">max_ut_height</span> <span class="o">=</span> <span class="mi">2</span>
+
+<span class="c1"># Drop users uniformly within each sector</span>
+<span class="n">ut_loc</span><span class="p">,</span> <span class="n">mirrors_per_ut_loc</span><span class="p">,</span> <span class="n">wraparound_dist</span> <span class="o">=</span> \
+    <span class="n">grid</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span>
+         <span class="n">num_ut_per_sector</span><span class="p">,</span>
+         <span class="n">min_bs_ut_dist</span><span class="p">,</span>
+         <span class="n">max_bs_ut_dist</span><span class="o">=</span><span class="n">max_bs_ut_dist</span><span class="p">,</span>
+         <span class="n">min_ut_height</span><span class="o">=</span><span class="n">min_ut_height</span><span class="p">,</span>
+         <span class="n">max_ut_height</span><span class="o">=</span><span class="n">max_ut_height</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ut_loc</span><span class="o">.</span><span class="n">shape</span><span class="w"> </span><span class="si">= }</span><span class="s1">'</span><span class="p">)</span>
+<span class="c1"># [batch_size, num_cells, num_sectors=3, num_ut_per_sector, 3]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">mirrors_per_ut_loc</span><span class="o">.</span><span class="n">shape</span><span class="w"> </span><span class="si">= }</span><span class="s1">'</span><span class="p">)</span>
+<span class="c1"># [batch_size, num_cells, num_sectors=3, num_ut_per_sector, num_cells, 3]</span>
+
+<span class="n">ut_loc</span> <span class="o">=</span> <span class="n">flatten_dims</span><span class="p">(</span><span class="n">ut_loc</span><span class="p">,</span> <span class="n">num_dims</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">get_axes</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ut_loc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">cpu</span><span class="p">(),</span> <span class="n">ut_loc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">cpu</span><span class="p">(),</span> <span class="s1">'xk'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'UT'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+ut_loc.shape = torch.Size([1, 7, 3, 5, 3])
+mirrors_per_ut_loc.shape = torch.Size([1, 7, 3, 5, 7, 3])
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../../build/doctrees/nbsphinx/sys_tutorials_notebooks_HexagonalGrid_8_1.png" src="../../../_images/sys_tutorials_notebooks_HexagonalGrid_8_1.png" />
+</div>
+</div>
+<section id="Wraparound-distance">
+<h3>Wraparound distance<a class="headerlink" href="#Wraparound-distance" title="Link to this heading">#</a></h3>
+<p>Regardless of the grid size, the users at the edge of the grid experience reduced interference.</p>
+<p>To eliminate border effects, the <em>wraparound</em> technique is commonly used. It involves:</p>
+<ul class="simple">
+<li><p>Creating 6 virtual copies of the “base” grid, called “mirrors”, around the base grid;</p></li>
+<li><p>Artificially translating, for each user, the position of a cell to the closest corresponding “mirror” image in a neighboring hexagon.</p></li>
+</ul>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">show_mirrors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">ut</span> <span class="o">=</span> <span class="mi">30</span>
+
+<span class="c1"># Plot mirror cells</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">ut_loc</span><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">ut</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">cpu</span><span class="p">(),</span> <span class="s1">'xk'</span><span class="p">,</span>
+        <span class="n">markersize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'user'</span><span class="p">)</span>
+
+<span class="n">mirrors_per_ut_loc</span> <span class="o">=</span> <span class="n">flatten_dims</span><span class="p">(</span><span class="n">mirrors_per_ut_loc</span><span class="p">,</span> <span class="n">num_dims</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">mirrors_per_ut_xy_loc</span> <span class="o">=</span> <span class="n">mirrors_per_ut_loc</span><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">ut</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">mirrors_per_ut_xy_loc</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+    <span class="c1"># Show the cell ID</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">*</span><span class="n">mirrors_per_ut_xy_loc</span><span class="p">[</span><span class="n">cell</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="nb">str</span><span class="p">(</span><span class="n">cell</span><span class="p">))</span>
+
+    <span class="c1"># Show the translation (if any) from base to mirror cell</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">cell_loc</span><span class="p">[</span><span class="n">cell</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span> <span class="o">-</span> <span class="n">mirrors_per_ut_xy_loc</span><span class="p">[</span><span class="n">cell</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mf">.1</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">arrow</span><span class="p">(</span><span class="o">*</span><span class="n">grid</span><span class="o">.</span><span class="n">cell_loc</span><span class="p">[</span><span class="n">cell</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">cpu</span><span class="p">(),</span>
+                 <span class="o">*</span><span class="p">(</span><span class="n">mirrors_per_ut_xy_loc</span><span class="p">[</span><span class="n">cell</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">grid</span><span class="o">.</span><span class="n">cell_loc</span><span class="p">[</span><span class="n">cell</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">cpu</span><span class="p">()),</span>
+                 <span class="n">head_length</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+                 <span class="n">head_width</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+                 <span class="n">length_includes_head</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                 <span class="n">fc</span><span class="o">=</span><span class="s1">'black'</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Wraparound principle'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../../build/doctrees/nbsphinx/sys_tutorials_notebooks_HexagonalGrid_10_0.png" src="../../../_images/sys_tutorials_notebooks_HexagonalGrid_10_0.png" />
+</div>
+</div>
+<p>In the figure above, the arrows denote the translation (if any) of “base” cells to the artificial, “mirror” ones.</p>
+<p>One can modify the user index <code class="docutils literal notranslate"><span class="pre">ut</span></code> to assess how different user positions correspond to different wraparound configurations.</p>
+</section>
+</section>
+<section id="Set-up-a-3GPP-multicell-scenario">
+<h2>Set up a 3GPP multicell scenario<a class="headerlink" href="#Set-up-a-3GPP-multicell-scenario" title="Link to this heading">#</a></h2>
+<div class="line-block">
+<div class="line">We can use the function <a class="reference external" href="https://nvlabs.github.io/sionna/sys/api/sionna.sys.gen_hexgrid_topology.html">gen_hexgrid_topology</a> to place three base stations at the center of each hexagon, each serving a sector that covers a 120-degree angle, and drop users across all sectors.</div>
+<div class="line">The inter-site distance, as well as user parameters such as position, orientation, velocity, and indoor state are set according to a 3GPP-compliant scenario.</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">scenario</span> <span class="o">=</span> <span class="s1">'umi'</span>  <span class="c1"># 'umi, 'uma', or 'rma'</span>
+
+<span class="c1"># Generate the spiral hexagonal grid topology</span>
+<span class="n">topology</span> <span class="o">=</span> <span class="n">gen_hexgrid_topology</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span>
+                                <span class="n">num_rings</span><span class="o">=</span><span class="n">num_rings</span><span class="p">,</span>
+                                <span class="n">num_ut_per_sector</span><span class="o">=</span><span class="n">num_ut_per_sector</span><span class="p">,</span>
+                                <span class="n">min_bs_ut_dist</span><span class="o">=</span><span class="n">min_bs_ut_dist</span><span class="p">,</span>
+                                <span class="n">max_bs_ut_dist</span><span class="o">=</span><span class="n">max_bs_ut_dist</span><span class="p">,</span>
+                                <span class="n">scenario</span><span class="o">=</span><span class="n">scenario</span><span class="p">,</span>
+                                <span class="n">los</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">ut_loc</span><span class="p">,</span> <span class="n">bs_loc</span><span class="p">,</span> <span class="n">ut_orientations</span><span class="p">,</span> <span class="n">bs_orientations</span><span class="p">,</span> \
+    <span class="n">ut_velocities</span><span class="p">,</span> <span class="n">in_state</span><span class="p">,</span> <span class="n">los</span><span class="p">,</span> <span class="n">bs_virtual_loc</span> <span class="o">=</span> <span class="n">topology</span>
+
+<span class="n">num_bs</span> <span class="o">=</span> <span class="n">bs_loc</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">num_ut</span> <span class="o">=</span> <span class="n">ut_loc</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Per-stream-SINR-computation">
+<h2>Per-stream SINR computation<a class="headerlink" href="#Per-stream-SINR-computation" title="Link to this heading">#</a></h2>
+<p>We next illustrate the functionality enabling the computation of the per-stream, <a class="reference external" href="https://nvlabs.github.io/sionna/phy/api/ofdm/sionna.phy.ofdm.PostEqualizationSINR.html">post-equalization signal-to-interference-plus-noise ratio (SINR)</a>.</p>
+<p>It is assumed that</p>
+<ul class="simple">
+<li><p>Linear precoding is used at the transmitter;</p></li>
+<li><p>Linear equalization is used at the receiver;</p></li>
+<li><p>The receiver (but not necessarily the transmitter) has perfect knowledge of the equalized channel.</p></li>
+</ul>
+<p>The knowledge of the SINR is useful for two main reasons:</p>
+<ul class="simple">
+<li><p>SINR enables the computation of Shannon capacity, for a rapid evaluation of the network’s performance;</p></li>
+<li><p>SINR is used by the PHY abstraction module to bypass physical layer computations, as we will see later on.</p></li>
+</ul>
+<p>We will compute the SINR in a multi-cell MIMO scenario with 3GPP-compliant stochastic channel models and OFDM waveforms.</p>
+<section id="Simulation-parameters">
+<h3>Simulation parameters<a class="headerlink" href="#Simulation-parameters" title="Link to this heading">#</a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">carrier_frequency</span> <span class="o">=</span> <span class="mf">3.5e9</span>  <span class="c1"># [Hz]</span>
+
+<span class="c1"># Time/frequency resource grid</span>
+<span class="c1"># N. OFDM symbols in a slot</span>
+<span class="n">num_ofdm_sym</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">sampling_frequency</span> <span class="o">=</span> <span class="mf">1e-3</span> <span class="o">/</span> <span class="n">num_ofdm_sym</span>
+<span class="n">num_subcarriers</span> <span class="o">=</span> <span class="mi">32</span>
+<span class="n">subcarrier_spacing</span> <span class="o">=</span> <span class="mf">15e3</span>  <span class="c1"># [Hz]</span>
+
+<span class="c1"># Base station and user terminal transmit power</span>
+<span class="n">bs_power_dbm</span> <span class="o">=</span> <span class="mi">56</span>  <span class="c1"># [dBm]</span>
+<span class="n">ut_power_dbm</span> <span class="o">=</span> <span class="mi">13</span>  <span class="c1"># [dBm]</span>
+
+<span class="n">direction</span> <span class="o">=</span> <span class="s1">'uplink'</span>  <span class="c1"># 'downlink' or 'uplink'</span>
+
+<span class="c1"># Environment temperature</span>
+<span class="n">temperature</span> <span class="o">=</span> <span class="mi">294</span>  <span class="c1"># [K]</span>
+
+<span class="c1"># 3GPP scenario parameters</span>
+<span class="c1"># Outdoor-to-indoor pathloss model</span>
+<span class="n">o2i_model</span> <span class="o">=</span> <span class="s1">'low'</span>  <span class="c1"># 'low' or 'high'</span>
+<span class="c1"># Parameters pnly relevant for RMa</span>
+<span class="n">average_street_width</span> <span class="o">=</span> <span class="mf">20.</span>
+<span class="n">average_building_height</span> <span class="o">=</span> <span class="mf">10.</span>
+
+<span class="k">assert</span> <span class="n">direction</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'uplink'</span><span class="p">,</span> <span class="s1">'downlink'</span><span class="p">]</span>
+<span class="k">assert</span> <span class="n">o2i_model</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'low'</span><span class="p">,</span> <span class="s1">'high'</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="s1">'downlink'</span><span class="p">:</span>
+    <span class="n">num_rx</span><span class="p">,</span> <span class="n">num_tx</span> <span class="o">=</span> <span class="n">num_ut</span><span class="p">,</span> <span class="n">num_bs</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">num_rx</span><span class="p">,</span> <span class="n">num_tx</span> <span class="o">=</span> <span class="n">num_bs</span><span class="p">,</span> <span class="n">num_ut</span>
+
+<span class="c1"># Convert power to W</span>
+<span class="n">ut_power</span> <span class="o">=</span> <span class="n">dbm_to_watt</span><span class="p">(</span><span class="n">ut_power_dbm</span><span class="p">)</span>  <span class="c1"># [W]</span>
+<span class="n">bs_power</span> <span class="o">=</span> <span class="n">dbm_to_watt</span><span class="p">(</span><span class="n">bs_power_dbm</span><span class="p">)</span>  <span class="c1"># [W]</span>
+
+<span class="c1"># Noise power per subcarrier</span>
+<span class="n">no</span> <span class="o">=</span> <span class="n">BOLTZMANN_CONSTANT</span> <span class="o">*</span> <span class="n">temperature</span> <span class="o">*</span> <span class="n">subcarrier_spacing</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Set-the-antenna-patterns">
+<h3>Set the antenna patterns<a class="headerlink" href="#Set-the-antenna-patterns" title="Link to this heading">#</a></h3>
+<p>We set the antenna patterns for base stations and user terminals.</p>
+<p>Note that the base stations must have a sufficient number of antennas to serve all connected users simultaneously.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create antenna arrays</span>
+<span class="n">bs_array</span> <span class="o">=</span> <span class="n">PanelArray</span><span class="p">(</span><span class="n">num_rows_per_panel</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+                      <span class="n">num_cols_per_panel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                      <span class="n">polarization</span><span class="o">=</span><span class="s1">'dual'</span><span class="p">,</span>
+                      <span class="n">polarization_type</span><span class="o">=</span><span class="s1">'VH'</span><span class="p">,</span>
+                      <span class="n">antenna_pattern</span><span class="o">=</span><span class="s1">'38.901'</span><span class="p">,</span>
+                      <span class="n">carrier_frequency</span><span class="o">=</span><span class="n">carrier_frequency</span><span class="p">)</span>
+
+<span class="n">ut_array</span> <span class="o">=</span> <span class="n">PanelArray</span><span class="p">(</span><span class="n">num_rows_per_panel</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                      <span class="n">num_cols_per_panel</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                      <span class="n">polarization</span><span class="o">=</span><span class="s1">'dual'</span><span class="p">,</span>
+                      <span class="n">polarization_type</span><span class="o">=</span><span class="s1">'VH'</span><span class="p">,</span>
+                      <span class="n">antenna_pattern</span><span class="o">=</span><span class="s1">'omni'</span><span class="p">,</span>
+                      <span class="n">carrier_frequency</span><span class="o">=</span><span class="n">carrier_frequency</span><span class="p">)</span>
+
+<span class="n">num_ut_ant</span> <span class="o">=</span> <span class="n">ut_array</span><span class="o">.</span><span class="n">num_ant</span>
+<span class="n">num_bs_ant</span> <span class="o">=</span> <span class="n">bs_array</span><span class="o">.</span><span class="n">num_ant</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Create-a-3GPP-channel-model">
+<h3>Create a 3GPP channel model<a class="headerlink" href="#Create-a-3GPP-channel-model" title="Link to this heading">#</a></h3>
+<div class="line-block">
+<div class="line">Creating a 3GPP-compliant channel model can be done easily via <a class="reference external" href="https://nvlabs.github.io/sionna/phy/api/channel/wireless/3gpp.html">Sionna PHY’s integrated models</a>.</div>
+<div class="line">We can choose from Urban Micro-cell (UMi), Urban Macro-cell (UMa), and Rural Macro-cell (RMa).</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create channel model</span>
+<span class="k">if</span> <span class="n">scenario</span> <span class="o">==</span> <span class="s1">'umi'</span><span class="p">:</span>    <span class="c1"># Urban micro-cell</span>
+    <span class="n">channel_model</span> <span class="o">=</span> <span class="n">UMi</span><span class="p">(</span><span class="n">carrier_frequency</span><span class="o">=</span><span class="n">carrier_frequency</span><span class="p">,</span>
+                        <span class="n">o2i_model</span><span class="o">=</span><span class="n">o2i_model</span><span class="p">,</span>
+                        <span class="n">ut_array</span><span class="o">=</span><span class="n">ut_array</span><span class="p">,</span>
+                        <span class="n">bs_array</span><span class="o">=</span><span class="n">bs_array</span><span class="p">,</span>
+                        <span class="n">direction</span><span class="o">=</span><span class="n">direction</span><span class="p">,</span>
+                        <span class="n">enable_pathloss</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                        <span class="n">enable_shadow_fading</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">scenario</span> <span class="o">==</span> <span class="s1">'uma'</span><span class="p">:</span>  <span class="c1"># Urban macro-cell</span>
+    <span class="n">channel_model</span> <span class="o">=</span> <span class="n">UMa</span><span class="p">(</span><span class="n">carrier_frequency</span><span class="o">=</span><span class="n">carrier_frequency</span><span class="p">,</span>
+                        <span class="n">o2i_model</span><span class="o">=</span><span class="n">o2i_model</span><span class="p">,</span>
+                        <span class="n">ut_array</span><span class="o">=</span><span class="n">ut_array</span><span class="p">,</span>
+                        <span class="n">bs_array</span><span class="o">=</span><span class="n">bs_array</span><span class="p">,</span>
+                        <span class="n">direction</span><span class="o">=</span><span class="n">direction</span><span class="p">,</span>
+                        <span class="n">enable_pathloss</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                        <span class="n">enable_shadow_fading</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">scenario</span> <span class="o">==</span> <span class="s1">'rma'</span><span class="p">:</span>  <span class="c1"># Rural macro-cell</span>
+    <span class="n">channel_model</span> <span class="o">=</span> <span class="n">RMa</span><span class="p">(</span><span class="n">carrier_frequency</span><span class="o">=</span><span class="n">carrier_frequency</span><span class="p">,</span>
+                        <span class="n">ut_array</span><span class="o">=</span><span class="n">ut_array</span><span class="p">,</span>
+                        <span class="n">bs_array</span><span class="o">=</span><span class="n">bs_array</span><span class="p">,</span>
+                        <span class="n">direction</span><span class="o">=</span><span class="n">direction</span><span class="p">,</span>
+                        <span class="n">average_street_width</span><span class="o">=</span><span class="n">average_street_width</span><span class="p">,</span>
+                        <span class="n">average_building_height</span><span class="o">=</span><span class="n">average_building_height</span><span class="p">,</span>
+                        <span class="n">enable_pathloss</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                        <span class="n">enable_shadow_fading</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>We now apply the multicell topology to the specified channel model.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">channel_model</span><span class="o">.</span><span class="n">set_topology</span><span class="p">(</span><span class="o">*</span><span class="n">topology</span><span class="p">)</span>
+<span class="n">channel_model</span><span class="o">.</span><span class="n">show_topology</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../../build/doctrees/nbsphinx/sys_tutorials_notebooks_HexagonalGrid_23_0.png" src="../../../_images/sys_tutorials_notebooks_HexagonalGrid_23_0.png" />
+</div>
+</div>
+</section>
+<section id="Generate-OFDM-channel-matrices">
+<h3>Generate OFDM channel matrices<a class="headerlink" href="#Generate-OFDM-channel-matrices" title="Link to this heading">#</a></h3>
+<p>After creating the channel model, we will</p>
+<ul class="simple">
+<li><p>Generate the channel impulse response (CIR) for each pair of transmit and receive antennas;</p></li>
+<li><p>Convert the CIRs to OFDM channel matrices, for each transmitter/receiver pair.</p></li>
+</ul>
+<p>These two steps are handled by the <a class="reference external" href="https://nvlabs.github.io/sionna/phy/api/channel/wireless/sionna.phy.channel.GenerateOFDMChannel.html">GenerateOFDMChannel</a> object.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set n. streams per user = n. antennas</span>
+<span class="n">num_streams_per_ut</span> <span class="o">=</span> <span class="n">num_ut_ant</span>
+
+<span class="c1"># Set up the OFDM resource grid</span>
+<span class="n">resource_grid</span> <span class="o">=</span> <span class="n">ResourceGrid</span><span class="p">(</span><span class="n">num_ofdm_symbols</span><span class="o">=</span><span class="n">num_ofdm_sym</span><span class="p">,</span>
+                             <span class="n">fft_size</span><span class="o">=</span><span class="n">num_subcarriers</span><span class="p">,</span>
+                             <span class="n">subcarrier_spacing</span><span class="o">=</span><span class="n">subcarrier_spacing</span><span class="p">,</span>
+                             <span class="n">num_tx</span><span class="o">=</span><span class="n">num_ut_per_sector</span><span class="p">,</span>
+                             <span class="n">num_streams_per_tx</span><span class="o">=</span><span class="n">num_streams_per_ut</span><span class="p">)</span>
+
+<span class="c1"># Instantiate the OFDM channel generator</span>
+<span class="n">ofdm_channel</span> <span class="o">=</span> <span class="n">GenerateOFDMChannel</span><span class="p">(</span><span class="n">channel_model</span><span class="p">,</span> <span class="n">resource_grid</span><span class="p">)</span>
+
+<span class="c1"># Generate the OFDM channel matrix</span>
+<span class="c1"># [batch_size, num_rx, num_rx_ant, num_tx, num_tx_ant, num_ofdm_symbols, num_subcarriers]</span>
+<span class="n">h_freq</span> <span class="o">=</span> <span class="n">ofdm_channel</span><span class="p">(</span><span class="n">batch_size</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">num_streams_per_ut</span> <span class="o">&lt;=</span> <span class="n">num_ut_ant</span><span class="p">,</span> \
+    <span class="s2">"The # of streams per user must not exceed the # of its antennas"</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Stream-management">
+<h3>Stream management<a class="headerlink" href="#Stream-management" title="Link to this heading">#</a></h3>
+<p>We now associate each receiver to the corresponding serving transmitter, via a <a class="reference external" href="https://nvlabs.github.io/sionna/phy/api/mimo/stream_management.html">StreamManagement</a> object.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># For simplicity, each user is served by its closest base station</span>
+<span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="s1">'downlink'</span><span class="p">:</span>
+    <span class="n">num_streams_per_tx</span> <span class="o">=</span> <span class="n">num_streams_per_ut</span> <span class="o">*</span> <span class="n">num_ut_per_sector</span>
+    <span class="c1"># RX-TX association matrix</span>
+    <span class="n">rx_tx_association</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">num_rx</span><span class="p">,</span> <span class="n">num_tx</span><span class="p">])</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">i1</span><span class="p">,</span> <span class="n">i2</span><span class="p">]</span> <span class="k">for</span> <span class="n">i2</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_tx</span><span class="p">)</span> <span class="k">for</span> <span class="n">i1</span> <span class="ow">in</span>
+                    <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">i2</span><span class="o">*</span><span class="n">num_ut_per_sector</span><span class="p">,</span> <span class="p">(</span><span class="n">i2</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">num_ut_per_sector</span><span class="p">)])</span>
+    <span class="n">rx_tx_association</span><span class="p">[</span><span class="n">idx</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">idx</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">num_streams_per_tx</span> <span class="o">=</span> <span class="n">num_streams_per_ut</span>
+    <span class="c1"># RX-TX association matrix</span>
+    <span class="n">rx_tx_association</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="n">num_rx</span><span class="p">,</span> <span class="n">num_tx</span><span class="p">])</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">i1</span><span class="p">,</span> <span class="n">i2</span><span class="p">]</span> <span class="k">for</span> <span class="n">i1</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_rx</span><span class="p">)</span> <span class="k">for</span> <span class="n">i2</span> <span class="ow">in</span>
+                    <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">i1</span><span class="o">*</span><span class="n">num_ut_per_sector</span><span class="p">,</span> <span class="p">(</span><span class="n">i1</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">num_ut_per_sector</span><span class="p">)])</span>
+    <span class="n">rx_tx_association</span><span class="p">[</span><span class="n">idx</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">idx</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="c1"># Instantiate a Stream Management object</span>
+<span class="n">stream_management</span> <span class="o">=</span> <span class="n">StreamManagement</span><span class="p">(</span><span class="n">rx_tx_association</span><span class="p">,</span> <span class="n">num_streams_per_tx</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Compute-SINR">
+<h3>Compute SINR<a class="headerlink" href="#Compute-SINR" title="Link to this heading">#</a></h3>
+<p>We are finally ready to compute the post-equalization SINR on a per-stream basis.</p>
+<div class="line-block">
+<div class="line">Note that the transmitter must allocate powers across streams, a task handled by the scheduler and power control.</div>
+<div class="line">Since these modules are not the focus of this notebook, we assume a simplified model with uniform power allocation across randomly selected streams.</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># User streams are allocated randomly across subcarriers</span>
+<span class="c1"># Uniform power allocation</span>
+<span class="c1"># [batch_size, num_ofdm_sym, num_subcarriers, num_tx, num_streams_per_tx]</span>
+<span class="n">is_scheduled</span> <span class="o">=</span> <span class="n">sample_bernoulli</span><span class="p">([</span><span class="n">batch_size</span><span class="p">,</span>
+                                 <span class="n">num_ofdm_sym</span><span class="p">,</span>
+                                 <span class="n">num_subcarriers</span><span class="p">,</span>
+                                 <span class="n">num_ut</span><span class="p">,</span>
+                                 <span class="n">num_streams_per_ut</span><span class="p">],</span>
+                                <span class="n">p</span><span class="o">=</span><span class="mf">.3</span><span class="p">)</span>
+
+<span class="n">tx_power_per_ut</span> <span class="o">=</span> <span class="n">ut_power</span> <span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="s1">'uplink'</span> <span class="k">else</span> <span class="n">bs_power</span> <span class="o">/</span> <span class="n">num_ut_per_sector</span>
+<span class="n">tx_power_per_ut</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">full</span><span class="p">([</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">num_ofdm_sym</span><span class="p">,</span> <span class="n">num_ut</span><span class="p">],</span> <span class="n">tx_power_per_ut</span><span class="p">,</span>
+                             <span class="n">device</span><span class="o">=</span><span class="n">sionna</span><span class="o">.</span><span class="n">phy</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+
+<span class="c1"># [batch_size, num_tx, num_streams_per_tx, num_ofdm_sym, num_subcarriers]</span>
+<span class="n">tx_power</span> <span class="o">=</span> <span class="n">spread_across_subcarriers</span><span class="p">(</span><span class="n">tx_power_per_ut</span><span class="p">,</span>
+                                     <span class="n">is_scheduled</span><span class="p">,</span>
+                                     <span class="n">num_tx</span><span class="o">=</span><span class="n">num_tx</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="s1">'downlink'</span><span class="p">:</span>
+    <span class="n">precoded_channel</span> <span class="o">=</span> <span class="n">RZFPrecodedChannel</span><span class="p">(</span><span class="n">resource_grid</span><span class="o">=</span><span class="n">resource_grid</span><span class="p">,</span>
+                                          <span class="n">stream_management</span><span class="o">=</span><span class="n">stream_management</span><span class="p">)</span>
+    <span class="n">h_eff</span> <span class="o">=</span> <span class="n">precoded_channel</span><span class="p">(</span><span class="n">h_freq</span><span class="p">,</span> <span class="n">tx_power</span><span class="o">=</span><span class="n">tx_power</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">no</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="c1"># No precoding in the uplink</span>
+    <span class="n">precoded_channel</span> <span class="o">=</span> <span class="n">EyePrecodedChannel</span><span class="p">(</span><span class="n">resource_grid</span><span class="o">=</span><span class="n">resource_grid</span><span class="p">,</span>
+                                          <span class="n">stream_management</span><span class="o">=</span><span class="n">stream_management</span><span class="p">)</span>
+    <span class="n">h_eff</span> <span class="o">=</span> <span class="n">precoded_channel</span><span class="p">(</span><span class="n">h_freq</span><span class="p">,</span> <span class="n">tx_power</span><span class="o">=</span><span class="n">tx_power</span><span class="p">)</span>
+
+<span class="n">lmmse_posteq_sinr</span> <span class="o">=</span> <span class="n">LMMSEPostEqualizationSINR</span><span class="p">(</span><span class="n">resource_grid</span><span class="o">=</span><span class="n">resource_grid</span><span class="p">,</span>
+                                              <span class="n">stream_management</span><span class="o">=</span><span class="n">stream_management</span><span class="p">)</span>
+
+<span class="c1"># [batch_size, num_ofdm_symbols, num_subcarriers, num_rx, num_streams_per_rx]</span>
+<span class="n">sinr</span> <span class="o">=</span> <span class="n">lmmse_posteq_sinr</span><span class="p">(</span><span class="n">h_eff</span><span class="p">,</span> <span class="n">no</span><span class="o">=</span><span class="n">no</span><span class="p">,</span> <span class="n">interference_whitening</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># [batch_size, num_ofdm_symbols, num_subcarriers, num_ut, num_streams_per_ut]</span>
+<span class="n">sinr</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">sinr</span><span class="p">,</span>
+                  <span class="n">sinr</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">num_bs</span><span class="o">*</span><span class="n">num_ut_per_sector</span><span class="p">,</span> <span class="n">num_streams_per_ut</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">sinr</span><span class="o">.</span><span class="n">shape</span><span class="w"> </span><span class="si">= }</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+sinr.shape = torch.Size([1, 10, 32, 105, 2])
+</pre></div></div>
+</div>
+<p>It is immediate to compute the associated Shannon capacity.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compute maximum achievable spectral efficiency (SE) per resource element</span>
+<span class="c1"># [batch_size, num_ofdm_sym, num_subcarriers, num_ut]</span>
+<span class="n">se_shannon</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">sinr</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># Average across resource elements for each user</span>
+<span class="c1"># [batch_size, num_ut]</span>
+<span class="n">se_shannon</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">se_shannon</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<p>We now visualize the produced SINR and the spectral efficiency distribution across users.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_cdf</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Computes the Cumulative Distribution Function (CDF) of the input vector</span>
+<span class="sd">    """</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">sorted_val</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">cumulative_prob</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="k">return</span> <span class="n">sorted_val</span><span class="p">,</span> <span class="n">cumulative_prob</span>
+
+<span class="c1"># Plot SINR</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">get_cdf</span><span class="p">(</span><span class="mi">10</span><span class="o">*</span><span class="n">torch</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">sinr</span><span class="p">[</span><span class="n">sinr</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">])))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'SINR [dB]'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Cumulative density function'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'SINR across Users and Resource Elements'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+
+<span class="c1"># Plot SE</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">*</span><span class="n">get_cdf</span><span class="p">(</span><span class="n">se_shannon</span><span class="p">))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Shannon spectral efficiency '</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Cumulative density function'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Spectral Efficiency [bps/Hz]'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../../../build/doctrees/nbsphinx/sys_tutorials_notebooks_HexagonalGrid_33_0.png" src="../../../_images/sys_tutorials_notebooks_HexagonalGrid_33_0.png" />
+</div>
+</div>
+</section>
+<section id="Differentiability">
+<h3>Differentiability<a class="headerlink" href="#Differentiability" title="Link to this heading">#</a></h3>
+<div class="line-block">
+<div class="line">We finally show that the per-user Shannon capacity is differentiable with respect to the transmit power.</div>
+<div class="line">In fact, this holds for any differentiable function of the SINR.</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Transmit power value at which the gradient is computed</span>
+<span class="n">tx_power_re</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">([</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">num_tx</span><span class="p">,</span> <span class="n">num_streams_per_tx</span><span class="p">,</span> <span class="n">num_ofdm_sym</span><span class="p">,</span> <span class="n">num_subcarriers</span><span class="p">],</span>
+                         <span class="n">device</span><span class="o">=</span><span class="n">sionna</span><span class="o">.</span><span class="n">phy</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Forward pass with gradient tracking</span>
+<span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="s1">'downlink'</span><span class="p">:</span>
+    <span class="n">precoded_channel</span> <span class="o">=</span> <span class="n">RZFPrecodedChannel</span><span class="p">(</span><span class="n">resource_grid</span><span class="o">=</span><span class="n">resource_grid</span><span class="p">,</span>
+                                          <span class="n">stream_management</span><span class="o">=</span><span class="n">stream_management</span><span class="p">)</span>
+    <span class="n">h_eff</span> <span class="o">=</span> <span class="n">precoded_channel</span><span class="p">(</span><span class="n">h_freq</span><span class="p">,</span> <span class="n">tx_power</span><span class="o">=</span><span class="n">tx_power_re</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">no</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">precoded_channel</span> <span class="o">=</span> <span class="n">EyePrecodedChannel</span><span class="p">(</span><span class="n">resource_grid</span><span class="o">=</span><span class="n">resource_grid</span><span class="p">,</span>
+                                          <span class="n">stream_management</span><span class="o">=</span><span class="n">stream_management</span><span class="p">)</span>
+    <span class="n">h_eff</span> <span class="o">=</span> <span class="n">precoded_channel</span><span class="p">(</span><span class="n">h_freq</span><span class="p">,</span> <span class="n">tx_power</span><span class="o">=</span><span class="n">tx_power_re</span><span class="p">)</span>
+
+<span class="n">lmmse_posteq_sinr</span> <span class="o">=</span> <span class="n">LMMSEPostEqualizationSINR</span><span class="p">(</span><span class="n">resource_grid</span><span class="o">=</span><span class="n">resource_grid</span><span class="p">,</span>
+                                              <span class="n">stream_management</span><span class="o">=</span><span class="n">stream_management</span><span class="p">)</span>
+
+<span class="c1"># [batch_size, num_ofdm_symbols, num_effective_subcarriers, num_rx, num_streams_per_rx]</span>
+<span class="n">sinr</span> <span class="o">=</span> <span class="n">lmmse_posteq_sinr</span><span class="p">(</span><span class="n">h_eff</span><span class="p">,</span> <span class="n">no</span><span class="o">=</span><span class="n">no</span><span class="p">,</span> <span class="n">interference_whitening</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Per-stream Shannon capacity</span>
+<span class="n">capacity_re</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">sinr</span><span class="p">)</span>
+
+<span class="c1"># Average capacity across users and resources</span>
+<span class="n">capacity_re_avg</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">capacity_re</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">tx_power_re</span><span class="o">.</span><span class="n">shape</span><span class="w"> </span><span class="si">= }</span><span class="s1">'</span><span class="p">)</span>
+<span class="c1"># [batch_size, num_tx, num_streams_per_tx, num_ofdm_sym, num_subcarriers]</span>
+
+<span class="c1"># Compute Gradient d(capacity_re_avg)/d(tx_power_i), for all i</span>
+<span class="n">capacity_re_avg</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+<span class="n">d_capacity_d_tx_power</span> <span class="o">=</span> <span class="n">tx_power_re</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">d_capacity_d_tx_power</span><span class="o">.</span><span class="n">shape</span><span class="w"> </span><span class="si">= }</span><span class="s1">'</span><span class="p">)</span>
+<span class="c1"># [batch_size, num_tx, num_streams_per_tx, num_ofdm_sym, num_subcarriers]</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+tx_power_re.shape = torch.Size([1, 105, 2, 10, 32])
+d_capacity_d_tx_power.shape = (1, 105, 2, 10, 32)
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Conclusions">
+<h2>Conclusions<a class="headerlink" href="#Conclusions" title="Link to this heading">#</a></h2>
+<div class="line-block">
+<div class="line">The <a class="reference external" href="https://nvlabs.github.io/sionna/sys/api/sionna.sys.gen_hexgrid_topology.html">gen_hexgrid_topology</a> function enables the creation of a 3GPP-compliant multicell scenario with hexagonal cells arranged on a spiral grid.</div>
+<div class="line">To eliminate border effects at the network edge, the wraparound technique is applied by assigning each user a set of “mirror” base station position.</div>
+</div>
+<p>Once users are placed in the network, the SINR and the associated Shannon capacity can be computed, providing an upper bound for the achievable spectral efficiency.</p>
+<p>Evaluating the <em>actual</em> spectral efficiency would ideally require simulating the entire physical layer (PHY) chain, including modulation, coding, demodulation, and decoding.</p>
+<p>As a computationally cheaper alternative, one can bypass the PHY chain via the <a class="reference external" href="https://nvlabs.github.io/sionna/sys/api/abstraction.html">PHYAbstraction</a> functionality, as shown in the <a class="reference external" href="https://nvlabs.github.io/sionna/sys/tutorials/notebooks/PHY_Abstraction.html">physical layer abstraction notebook</a>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Scheduling.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Proportional Fairness Scheduler</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Power_Control.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Power Control</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Generate-a-multicell-topology">Generate a multicell topology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Drop-users">Drop users</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Wraparound-distance">Wraparound distance</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Set-up-a-3GPP-multicell-scenario">Set up a 3GPP multicell scenario</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Per-stream-SINR-computation">Per-stream SINR computation</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Simulation-parameters">Simulation parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Set-the-antenna-patterns">Set the antenna patterns</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Create-a-3GPP-channel-model">Create a 3GPP channel model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Generate-OFDM-channel-matrices">Generate OFDM channel matrices</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Stream-management">Stream management</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Compute-SINR">Compute SINR</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Differentiability">Differentiability</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Conclusions">Conclusions</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../../_sources/sys/tutorials/notebooks/HexagonalGrid.ipynb.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021-2026 NVIDIA CORPORATION.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

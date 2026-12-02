@@ -13,7 +13,11 @@ cross-polarization matrix (CPM), both implemented as callables that are evaluate
 pair of incident and scattered directions. The RCS gives the cross-section
 :math:`\sigma` [:math:`\text{m}^2`] of the point scatters, whereas the CPM gives
 the complex :math:`2 \times 2` matrix :math:`\mathbf{W}` describing how the
-point transforms the polarization of the incident field. Together, they define
+point transforms the polarization of the incident field. Both callables are
+given the directions in the local coordinate system of the scattering point,
+and :math:`\mathbf{W}` is expressed in the spherical basis of these local
+directions, so that the response of a scattering point turns along with its
+sensing target. Together, they define
 the Jones matrix :math:`\mathbf{J} = \sqrt{\sigma}\mathbf{W}` of the transfer
 function, so both are required for every scattering point. 
 

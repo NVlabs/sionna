@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Radio Materials &#8212; Sionna 2.2.0</title>
+    <title>Radio Materials &#8212; Sionna 2.2.1</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../../_static/documentation_options.js?v=b21de401"></script>
+    <script src="../../_static/documentation_options.js?v=16656018"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/sionna/versions.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
     <link rel="prev" title="Radio Map Solvers" href="radio_map_solvers.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.2.0" />
+  <meta name="docsearch:version" content="2.2.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -609,7 +609,7 @@ material named <cite>“itu-brick”</cite> is done as follows:</p>
 <a class="reference external" href="../em_primer.html">Primer on Electromagnetics</a>. Following this model, a radio material consists of the
 real-valued relative permittivity <span class="math notranslate nohighlight">\(\varepsilon_r\)</span>, the conductivity <span class="math notranslate nohighlight">\(\sigma\)</span>,
 and the relative  permeability <span class="math notranslate nohighlight">\(\mu_r\)</span>.
-For more details, see <a class="reference internal" href="../em_primer.html#equation-epsilon">(7)</a>, <code class="xref eq docutils literal notranslate"><span class="pre">mu</span></code>, <a class="reference internal" href="../em_primer.html#equation-eta">(8)</a>.
+For more details, see <a class="reference internal" href="../em_primer.html#equation-epsilon">(7)</a> and <a class="reference internal" href="../em_primer.html#equation-eta">(8)</a>.
 These quantities can possibly depend on the frequency of the incident radio
 wave. Note that this model only allows non-magnetic materials with <span class="math notranslate nohighlight">\(\mu_r=1\)</span>.</p>
 <p>A radio material has also a thickness <span class="math notranslate nohighlight">\(d\)</span> associated with it which impacts the computation of
@@ -618,7 +618,7 @@ is modeled in Sionna RT as a planar surface whose radio material describes the
 desired thickness.</p>
 <p>Additionally, a <a class="reference internal" href="#sionna.rt.RadioMaterial" title="sionna.rt.RadioMaterial"><code class="xref py py-class docutils literal notranslate"><span class="pre">RadioMaterial</span></code></a> can have an effective roughness (ER)
 associated with it, leading to diffuse reflections (see, e.g., <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../references.html#id7" title="V. Degli-Esposti and others. Analysis and modeling on co- and cross-polarized urban radio propagation for dual-polarized MIMO wireless systems. IEEE Trans. Antennas Propag., 59(11):4247–4256, November 2011. URL: https://ieeexplore.ieee.org/abstract/document/5979177.">Degli-Esposti11</a>]</span>).
-The ER model requires a scattering coefficient <span class="math notranslate nohighlight">\(S\in[0,1]\)</span> <code class="xref eq docutils literal notranslate"><span class="pre">scattering_coefficient</span></code>,
+The ER model requires a scattering coefficient <span class="math notranslate nohighlight">\(S\in[0,1]\)</span> <a class="reference internal" href="../em_primer.html#equation-r">(40)</a>,
 a cross-polarization discrimination coefficient <span class="math notranslate nohighlight">\(K_x\)</span> <a class="reference internal" href="../em_primer.html#equation-xpd">(42)</a>, as well as a scattering pattern
 <span class="math notranslate nohighlight">\(f_\text{s}(\hat{\mathbf{k}}_\text{i}, \hat{\mathbf{k}}_\text{s})\)</span> <a class="reference internal" href="../em_primer.html#equation-lambertian-model">(43)</a>–<a class="reference internal" href="../em_primer.html#equation-backscattering-model">(45)</a>, such as the
 <a class="reference internal" href="#sionna.rt.LambertianPattern" title="sionna.rt.LambertianPattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">LambertianPattern</span></code></a> or <a class="reference internal" href="#sionna.rt.DirectivePattern" title="sionna.rt.DirectivePattern"><code class="xref py py-class docutils literal notranslate"><span class="pre">DirectivePattern</span></code></a>. The meaning of
@@ -1153,7 +1153,7 @@ from that scene.</p>
 <p>A radio material is defined by its relative permittivity
 <span class="math notranslate nohighlight">\(\varepsilon_r\)</span> and conductivity <span class="math notranslate nohighlight">\(\sigma\)</span> (see <a class="reference internal" href="../em_primer.html#equation-eta">(8)</a>), its
 thickness <span class="math notranslate nohighlight">\(d\)</span> (see <a class="reference internal" href="../em_primer.html#equation-q-fresnel-slab">(35)</a>),
-as well as optional parameters related to diffuse reflection (see <a href="#id12"><span class="problematic" id="id13">`Scattering`_</span></a>), such as the
+as well as optional parameters related to diffuse reflection (see <a class="reference internal" href="../em_primer.html#em-primer-scattering"><span class="std std-ref">Diffuse Reflection</span></a>), such as the
 scattering coefficient <span class="math notranslate nohighlight">\(S\)</span>, cross-polarization discrimination
 coefficient <span class="math notranslate nohighlight">\(K_x\)</span>, and scattering pattern <span class="math notranslate nohighlight">\(f_\text{s}(\hat{\mathbf{k}}_\text{i}, \hat{\mathbf{k}}_\text{s})\)</span>.</p>
 <p>We assume non-ionized and non-magnetic materials, and therefore the
@@ -1190,7 +1190,7 @@ Ignored if <code class="docutils literal notranslate"><span class="pre">props</s
 default material thickness is used. Ignored if <code class="docutils literal notranslate"><span class="pre">props</span></code> is provided.</p></li>
 <li><p><strong>relative_permittivity</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><a class="reference external" href="https://drjit.readthedocs.io/en/stable/type_ref.html#drjit.cuda.ad.Float" title="(in drjit)"><em>drjit.cuda.ad.Float</em></a>) – Relative permittivity of the material. Must be larger or equal to 1. Ignored if <code class="docutils literal notranslate"><span class="pre">frequency_update_callback</span></code> or <code class="docutils literal notranslate"><span class="pre">props</span></code> is provided.</p></li>
 <li><p><strong>conductivity</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><a class="reference external" href="https://drjit.readthedocs.io/en/stable/type_ref.html#drjit.cuda.ad.Float" title="(in drjit)"><em>drjit.cuda.ad.Float</em></a>) – Conductivity of the material [S/m].  Must be non-negative. Ignored if <code class="docutils literal notranslate"><span class="pre">frequency_update_callback</span></code> or <code class="docutils literal notranslate"><span class="pre">props</span></code> is provided.</p></li>
-<li><p><strong>scattering_coefficient</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><a class="reference external" href="https://drjit.readthedocs.io/en/stable/type_ref.html#drjit.cuda.ad.Float" title="(in drjit)"><em>drjit.cuda.ad.Float</em></a>) – Scattering coefficient <span class="math notranslate nohighlight">\(S\in[0,1]\)</span> as defined in <code class="xref eq docutils literal notranslate"><span class="pre">scattering_coefficient</span></code>. Ignored if <code class="docutils literal notranslate"><span class="pre">props</span></code> is provided.</p></li>
+<li><p><strong>scattering_coefficient</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><a class="reference external" href="https://drjit.readthedocs.io/en/stable/type_ref.html#drjit.cuda.ad.Float" title="(in drjit)"><em>drjit.cuda.ad.Float</em></a>) – Scattering coefficient <span class="math notranslate nohighlight">\(S\in[0,1]\)</span> as defined in <a class="reference internal" href="../em_primer.html#equation-r">(40)</a>. Ignored if <code class="docutils literal notranslate"><span class="pre">props</span></code> is provided.</p></li>
 <li><p><strong>xpd_coefficient</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><a class="reference external" href="https://drjit.readthedocs.io/en/stable/type_ref.html#drjit.cuda.ad.Float" title="(in drjit)"><em>drjit.cuda.ad.Float</em></a>) – Cross-polarization discrimination coefficient <span class="math notranslate nohighlight">\(K_x\in[0,1]\)</span> as defined in <a class="reference internal" href="../em_primer.html#equation-xpd">(42)</a>. Only relevant if <code class="docutils literal notranslate"><span class="pre">scattering_coefficient</span></code> is not equal to zero. Ignored if <code class="docutils literal notranslate"><span class="pre">props</span></code> is provided.</p></li>
 <li><p><strong>scattering_pattern</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Name of a registered scattering pattern for
 diffuse reflections
@@ -1256,7 +1256,7 @@ more details.</p>
 <dt class="sig sig-object py" id="sionna.rt.RadioMaterial.scattering_coefficient">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">scattering_coefficient</span></span><a class="headerlink" href="#sionna.rt.RadioMaterial.scattering_coefficient" title="Link to this definition">#</a></dt>
 <dd><p>Get/set the scattering coefficient <span class="math notranslate nohighlight">\(S\in[0,1]\)</span>
-<code class="xref eq docutils literal notranslate"><span class="pre">scattering_coefficient</span></code></p>
+<a class="reference internal" href="../em_primer.html#equation-r">(40)</a></p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://mitsuba.readthedocs.io/en/stable/src/api_reference.html#mitsuba.Float"><code class="xref py py-class docutils literal notranslate"><span class="pre">mi.Float</span></code></a></p>
@@ -1333,7 +1333,7 @@ provided. The available materials are listed in
 Ignored if <code class="docutils literal notranslate"><span class="pre">props</span></code> is provided.</p></li>
 <li><p><strong>thickness</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><a class="reference external" href="https://drjit.readthedocs.io/en/stable/type_ref.html#drjit.cuda.ad.Float" title="(in drjit)"><em>drjit.cuda.ad.Float</em></a><em> | </em><em>None</em>) – Thickness of the material [m]. If <code class="xref py py-class docutils literal notranslate"><span class="pre">None</span></code>, the
 default material thickness is used. Ignored if <code class="docutils literal notranslate"><span class="pre">props</span></code> is provided.</p></li>
-<li><p><strong>scattering_coefficient</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><a class="reference external" href="https://drjit.readthedocs.io/en/stable/type_ref.html#drjit.cuda.ad.Float" title="(in drjit)"><em>drjit.cuda.ad.Float</em></a>) – Scattering coefficient <span class="math notranslate nohighlight">\(S\in[0,1]\)</span> as defined in <code class="xref eq docutils literal notranslate"><span class="pre">scattering_coefficient</span></code>. Ignored if <code class="docutils literal notranslate"><span class="pre">props</span></code> is provided.</p></li>
+<li><p><strong>scattering_coefficient</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><a class="reference external" href="https://drjit.readthedocs.io/en/stable/type_ref.html#drjit.cuda.ad.Float" title="(in drjit)"><em>drjit.cuda.ad.Float</em></a>) – Scattering coefficient <span class="math notranslate nohighlight">\(S\in[0,1]\)</span> as defined in <a class="reference internal" href="../em_primer.html#equation-r">(40)</a>. Ignored if <code class="docutils literal notranslate"><span class="pre">props</span></code> is provided.</p></li>
 <li><p><strong>xpd_coefficient</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><a class="reference external" href="https://drjit.readthedocs.io/en/stable/type_ref.html#drjit.cuda.ad.Float" title="(in drjit)"><em>drjit.cuda.ad.Float</em></a>) – Cross-polarization discrimination coefficient <span class="math notranslate nohighlight">\(K_x\in[0,1]\)</span> as defined in <a class="reference internal" href="../em_primer.html#equation-xpd">(42)</a>. Only relevant if <code class="docutils literal notranslate"><span class="pre">scattering_coefficient</span></code> is not equal to zero. Ignored if <code class="docutils literal notranslate"><span class="pre">props</span></code> is provided.</p></li>
 <li><p><strong>scattering_pattern</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Name of a registered scattering pattern for
 diffuse reflections

@@ -1,0 +1,927 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sionna.rt.path_solvers.path_solver &#8212; Sionna 2.2.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=cffce40c" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/leaderboard/styles.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../../../_static/documentation_options.js?v=16656018"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/sionna/rt/path_solvers/path_solver';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/sionna/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/custom-icons.js?v=787b2cb3"></script>
+    <script type="module" src="../../../../_static/leaderboard/app.js"></script>
+    <link rel="canonical" href="/sionna/_modules/sionna/rt/path_solvers/path_solver.html" />
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.2.1" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Sionna</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../rt/index.html">
+    Ray Tracing (RT)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../phy/index.html">
+    Physical Layer (PHY)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../sys/index.html">
+    System Level (SYS)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../rk/index.html">
+    Research Kit (RK)
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../bench/index.html">
+    Bench
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../made_with_sionna.html">
+    “Made with Sionna”
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../citation.html">
+    Citation
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVlabs/sionna" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/sionna/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../rt/index.html">
+    Ray Tracing (RT)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../phy/index.html">
+    Physical Layer (PHY)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../sys/index.html">
+    System Level (SYS)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../rk/index.html">
+    Research Kit (RK)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../bench/index.html">
+    Bench
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../made_with_sionna.html">
+    “Made with Sionna”
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../citation.html">
+    Citation
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVlabs/sionna" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/sionna/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">sionna.rt.path_solvers.path_solver</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for sionna.rt.path_solvers.path_solver</h1><div class="highlight"><pre>
+<span></span><span class="c1">#</span>
+<span class="c1"># SPDX-FileCopyrightText: Copyright (c) 2021-2026 NVIDIA CORPORATION &amp; AFFILIATES. All rights reserved.</span>
+<span class="c1"># SPDX-License-Identifier: Apache-2.0</span>
+<span class="c1">#</span>
+<span class="sd">"""Paths solver: Compute propagation paths"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Integral</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">drjit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dr</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.sb_candidate_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">SBCandidateGenerator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.sb_deterministic</span><span class="w"> </span><span class="kn">import</span> <span class="n">SBDeterministicCandidateGenerator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.image_method</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageMethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.field_calculator</span><span class="w"> </span><span class="kn">import</span> <span class="n">FieldCalculator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.paths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Paths</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.rt</span><span class="w"> </span><span class="kn">import</span> <span class="n">Scene</span>
+
+
+<div class="viewcode-block" id="PathSolver">
+<a class="viewcode-back" href="../../../../rt/api/paths_solvers.html#sionna.rt.PathSolver">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PathSolver</span><span class="p">:</span>
+    <span class="c1"># pylint: disable=line-too-long</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
+<span class="sd">    Class implementing a path solver</span>
+
+<span class="sd">    A path solver computes propagation paths between the antennas of</span>
+<span class="sd">    all transmitters and receivers in a scene.</span>
+<span class="sd">    For each propagation path :math:`i`, the corresponding channel coefficient</span>
+<span class="sd">    :math:`a_i` and delay :math:`\tau_i`, the</span>
+<span class="sd">    angles of departure :math:`(\theta_{\text{T},i}, \varphi_{\text{T},i})`</span>
+<span class="sd">    and arrival :math:`(\theta_{\text{R},i}, \varphi_{\text{R},i})`, as</span>
+<span class="sd">    well as the Doppler shifts :math:`f_{\Delta, i}` are computed.</span>
+<span class="sd">    For more detail, see :eq:`H_final`.</span>
+<span class="sd">    This path solver currently supports line-of-sight, specular and diffuse</span>
+<span class="sd">    reflection, refraction, and diffraction. Paths can consist of any of these</span>
+<span class="sd">    interaction types, in any order. Diffraction is currently limited to</span>
+<span class="sd">    first-order edge and wedge interactions. Diffraction in the lit region can</span>
+<span class="sd">    be enabled or disabled via ``diffraction_lit_region``.</span>
+<span class="sd">    Different propagation phenomena can be individually enabled/disabled.</span>
+
+<span class="sd">    This solver assumes that materials are thin enough that their effect on</span>
+<span class="sd">    transmitted rays (i.e., rays that traverse the materials through double</span>
+<span class="sd">    refraction) is negligible. Rays are traced without angular deflection, and</span>
+<span class="sd">    objects like walls should be modeled as single flat surfaces having an</span>
+<span class="sd">    attached radio material that accounts for their</span>
+<span class="sd">    :attr:`~sionna.rt.RadioMaterial.thickness`.</span>
+<span class="sd">    This approach may be inaccurate for very thick objects.</span>
+<span class="sd">    The figure below illustrates this model, where :math:`E_i` is the</span>
+<span class="sd">    incident electric field, :math:`E_r` is the reflected field and :math:`E_t` is</span>
+<span class="sd">    the transmitted field. The Jones matrices, :math:`\mathbf{R}(d)` and</span>
+<span class="sd">    :math:`\mathbf{T}(d)`, represent the effects of reflection and transmission,</span>
+<span class="sd">    respectively, and depend on the slab thickness, :math:`d`.</span>
+
+<span class="sd">    .. figure:: ../figures/transmission_model.png</span>
+<span class="sd">        :width: 80%</span>
+<span class="sd">        :align: center</span>
+
+<span class="sd">    If synthetic arrays are used (``synthetic_array`` is `True`), transmitters</span>
+<span class="sd">    and receivers are modelled as if they had a single antenna located at their</span>
+<span class="sd">    :attr:`~sionna.rt.RadioDevice.position`. The channel responses for each</span>
+<span class="sd">    individual antenna of the arrays are then computed "synthetically" by applying</span>
+<span class="sd">    appropriate phase shifts. This reduces the complexity significantly</span>
+<span class="sd">    for large arrays. Time evolution of the channel coefficients can be simulated</span>
+<span class="sd">    using :meth:`~sionna.rt.Paths.cir` and :meth:`~sionna.rt.Paths.cfr` methods of the returned</span>
+<span class="sd">    :class:`~sionna.rt.Paths` object.</span>
+
+<span class="sd">    By default, this solver does not guarantee deterministic results, even</span>
+<span class="sd">    when the ``seed`` parameter is fixed. Only when setting the</span>
+<span class="sd">    ``deterministic`` argument to ``True`` are results deterministic.</span>
+
+<span class="sd">    Example</span>
+<span class="sd">    -------</span>
+<span class="sd">    .. code-block:: python</span>
+
+<span class="sd">        import sionna</span>
+<span class="sd">        from sionna.rt import load_scene, Transmitter, Receiver, PlanarArray, PathSolver</span>
+<span class="sd">        import mitsuba as mi</span>
+
+<span class="sd">        # Load example scene</span>
+<span class="sd">        scene = load_scene(sionna.rt.scene.munich)</span>
+
+<span class="sd">        # Configure antenna array for all transmitters</span>
+<span class="sd">        scene.tx_array = PlanarArray(num_rows=8,</span>
+<span class="sd">                                    num_cols=2,</span>
+<span class="sd">                                    vertical_spacing=0.7,</span>
+<span class="sd">                                    horizontal_spacing=0.5,</span>
+<span class="sd">                                    pattern="tr38901",</span>
+<span class="sd">                                    polarization="VH")</span>
+
+<span class="sd">        # Configure antenna array for all receivers</span>
+<span class="sd">        scene.rx_array = PlanarArray(num_rows=1,</span>
+<span class="sd">                                    num_cols=1,</span>
+<span class="sd">                                    vertical_spacing=0.5,</span>
+<span class="sd">                                    horizontal_spacing=0.5,</span>
+<span class="sd">                                    pattern="dipole",</span>
+<span class="sd">                                    polarization="cross")</span>
+
+<span class="sd">        # Create transmitter</span>
+<span class="sd">        tx = Transmitter(name="tx",</span>
+<span class="sd">                        position=mi.Point3f(8.5,21,27),</span>
+<span class="sd">                        orientation=mi.Point3f(0,0,0))</span>
+<span class="sd">        scene.add(tx)</span>
+
+<span class="sd">        # Create a receiver</span>
+<span class="sd">        rx = Receiver(name="rx",</span>
+<span class="sd">                    position=mi.Point3f(45,90,1.5),</span>
+<span class="sd">                    orientation=mi.Point3f(0,0,0))</span>
+<span class="sd">        scene.add(rx)</span>
+
+<span class="sd">        # TX points towards RX</span>
+<span class="sd">        tx.look_at(rx)</span>
+
+<span class="sd">        # Compute paths</span>
+<span class="sd">        solver = PathSolver()</span>
+<span class="sd">        paths = solver(scene)</span>
+
+<span class="sd">        # Open preview showing paths</span>
+<span class="sd">        scene.preview(paths=paths, resolution=[1000,600], clip_at=15.)</span>
+
+<span class="sd">    .. figure:: ../figures/paths_preview.png</span>
+<span class="sd">        :align: center</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">deterministic</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Instantiates the path solver.</span>
+
+<span class="sd">        :param deterministic: Enable deterministic path generation. There should</span>
+<span class="sd">                              be little to no effect on latency, however memory</span>
+<span class="sd">                              usage will be increased.</span>
+<span class="sd">        """</span>
+
+        <span class="c1"># Instantiate the Candidate Generator</span>
+        <span class="k">if</span> <span class="n">deterministic</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_generator</span> <span class="o">=</span> <span class="n">SBDeterministicCandidateGenerator</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_generator</span> <span class="o">=</span> <span class="n">SBCandidateGenerator</span><span class="p">()</span>
+        <span class="c1"># Instantiate the Image Method solver</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_image_method</span> <span class="o">=</span> <span class="n">ImageMethod</span><span class="p">()</span>
+        <span class="c1"># Instantiate the Field Calculator</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_field_calculator</span> <span class="o">=</span> <span class="n">FieldCalculator</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">loop_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># pylint: disable=line-too-long</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Get/set the Dr.Jit mode used to evaluate the loops that implement</span>
+<span class="sd">        the solver. Should be one of "evaluated" or "symbolic". Symbolic mode</span>
+<span class="sd">        (default) is the fastest one but does not support automatic</span>
+<span class="sd">        differentiation.</span>
+<span class="sd">        For more details, see the `corresponding Dr.Jit documentation &lt;https://drjit.readthedocs.io/en/latest/cflow.html#sym-eval&gt;`_.</span>
+
+<span class="sd">        :type: "evaluated" | "symbolic"</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_field_calculator</span><span class="o">.</span><span class="n">loop_mode</span>
+
+    <span class="nd">@loop_mode</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">loop_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mode</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"evaluated"</span><span class="p">,</span> <span class="s2">"symbolic"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Invalid loop mode. Must be either 'evaluated'"</span> <span class="s2">" or 'symbolic'"</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_image_method</span><span class="o">.</span><span class="n">loop_mode</span> <span class="o">=</span> <span class="n">mode</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_field_calculator</span><span class="o">.</span><span class="n">loop_mode</span> <span class="o">=</span> <span class="n">mode</span>
+
+<div class="viewcode-block" id="PathSolver.__call__">
+<a class="viewcode-back" href="../../../../rt/api/paths_solvers.html#sionna.rt.PathSolver.__call__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">scene</span><span class="p">:</span> <span class="n">Scene</span><span class="p">,</span>
+        <span class="n">max_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="n">max_num_paths_per_src</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000000</span><span class="p">,</span>
+        <span class="n">samples_per_src</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000000</span><span class="p">,</span>
+        <span class="n">synthetic_array</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">los</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">specular_reflection</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">diffuse_reflection</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">refraction</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">diffraction</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">edge_diffraction</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">diffraction_lit_region</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Paths</span><span class="p">:</span>
+        <span class="c1"># pylint: disable=line-too-long</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
+<span class="sd">        Executes the solver</span>
+
+<span class="sd">        :param scene: Scene for which to compute paths</span>
+<span class="sd">        :param max_depth: Maximum depth (``&gt;= 0``). A value of ``0`` disables</span>
+<span class="sd">            multi-bounce candidate generation (LoS only).</span>
+<span class="sd">        :param max_num_paths_per_src: Maximum number of paths per source (``&gt;= 1``)</span>
+<span class="sd">        :param samples_per_src: Number of samples per source (``&gt;= 1``)</span>
+<span class="sd">        :param synthetic_array: If set to `True` (default), then the antenna arrays are applied synthetically</span>
+<span class="sd">        :param los: Enable line-of-sight paths</span>
+<span class="sd">        :param specular_reflection: Enables specular reflection</span>
+<span class="sd">        :param diffuse_reflection: Enables diffuse reflection</span>
+<span class="sd">        :param refraction: Enables refraction</span>
+<span class="sd">        :param diffraction: Enables diffraction</span>
+<span class="sd">        :param edge_diffraction: Enables diffraction on free floating edges</span>
+<span class="sd">        :param diffraction_lit_region: Enables diffraction in the lit region</span>
+<span class="sd">        :param seed: Non-negative seed. A fixed seed does not guarantee</span>
+<span class="sd">                     deterministic results unless the solver is constructed with</span>
+<span class="sd">                     ``deterministic=True``.</span>
+
+<span class="sd">        :return: Computed paths, as an instance of :class:`~sionna.rt.Paths`</span>
+<span class="sd">        """</span>
+
+        <span class="c1"># Validate public arguments before any allocation or sampling</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scene</span><span class="p">,</span> <span class="n">Scene</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"`scene` must be an instance of Scene"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_depth</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_depth</span><span class="p">,</span> <span class="n">Integral</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"`max_depth` must be an integer"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">max_depth</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"`max_depth` must be greater than or equal to zero"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">max_num_paths_per_src</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_num_paths_per_src</span><span class="p">,</span> <span class="n">Integral</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"`max_num_paths_per_src` must be an integer"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">max_num_paths_per_src</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"`max_num_paths_per_src` must be greater than or equal to one"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">samples_per_src</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">samples_per_src</span><span class="p">,</span> <span class="n">Integral</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"`samples_per_src` must be an integer"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">samples_per_src</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"`samples_per_src` must be greater than or equal to one"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">synthetic_array</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"`synthetic_array` must be a bool"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">los</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"`los` must be a bool"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">specular_reflection</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"`specular_reflection` must be a bool"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">diffuse_reflection</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"`diffuse_reflection` must be a bool"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">refraction</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"`refraction` must be a bool"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">diffraction</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"`diffraction` must be a bool"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">edge_diffraction</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"`edge_diffraction` must be a bool"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">diffraction_lit_region</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"`diffraction_lit_region` must be a bool"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">seed</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">seed</span><span class="p">,</span> <span class="n">Integral</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"`seed` must be an integer"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">seed</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"`seed` must be greater than or equal to zero"</span><span class="p">)</span>
+
+        <span class="c1"># Check that the scene is all set for simulations</span>
+        <span class="n">scene</span><span class="o">.</span><span class="n">all_set</span><span class="p">(</span><span class="n">radio_map</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+        <span class="c1"># Generates sources positions and orientations</span>
+        <span class="n">src_positions</span><span class="p">,</span> <span class="n">src_orientations</span><span class="p">,</span> <span class="n">rel_ant_positions_tx</span><span class="p">,</span> <span class="n">tx_velocities</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">scene</span><span class="o">.</span><span class="n">sources</span><span class="p">(</span><span class="n">synthetic_array</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">tgt_positions</span><span class="p">,</span> <span class="n">tgt_orientations</span><span class="p">,</span> <span class="n">rel_ant_positions_rx</span><span class="p">,</span> <span class="n">rx_velocities</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">scene</span><span class="o">.</span><span class="n">targets</span><span class="p">(</span><span class="n">synthetic_array</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Trace paths and compute channel impulse responses</span>
+        <span class="n">src_antenna_patterns</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">tx_array</span><span class="o">.</span><span class="n">antenna_pattern</span><span class="o">.</span><span class="n">patterns</span>
+        <span class="n">tgt_antenna_patterns</span> <span class="o">=</span> <span class="n">scene</span><span class="o">.</span><span class="n">rx_array</span><span class="o">.</span><span class="n">antenna_pattern</span><span class="o">.</span><span class="n">patterns</span>
+        <span class="n">dr</span><span class="o">.</span><span class="n">make_opaque</span><span class="p">(</span><span class="n">src_positions</span><span class="p">,</span> <span class="n">tgt_positions</span><span class="p">,</span> <span class="n">src_orientations</span><span class="p">,</span> <span class="n">tgt_orientations</span><span class="p">)</span>
+
+        <span class="c1"># Generate candidates</span>
+        <span class="n">paths_buffer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_candidate_generator</span><span class="p">(</span>
+            <span class="n">mi_scene</span><span class="o">=</span><span class="n">scene</span><span class="o">.</span><span class="n">mi_scene</span><span class="p">,</span>
+            <span class="n">src_positions</span><span class="o">=</span><span class="n">src_positions</span><span class="p">,</span>
+            <span class="n">tgt_positions</span><span class="o">=</span><span class="n">tgt_positions</span><span class="p">,</span>
+            <span class="n">samples_per_src</span><span class="o">=</span><span class="n">samples_per_src</span><span class="p">,</span>
+            <span class="n">max_num_paths_per_src</span><span class="o">=</span><span class="n">max_num_paths_per_src</span><span class="p">,</span>
+            <span class="n">max_depth</span><span class="o">=</span><span class="n">max_depth</span><span class="p">,</span>
+            <span class="n">los</span><span class="o">=</span><span class="n">los</span><span class="p">,</span>
+            <span class="n">specular_reflection</span><span class="o">=</span><span class="n">specular_reflection</span><span class="p">,</span>
+            <span class="n">diffuse_reflection</span><span class="o">=</span><span class="n">diffuse_reflection</span><span class="p">,</span>
+            <span class="n">refraction</span><span class="o">=</span><span class="n">refraction</span><span class="p">,</span>
+            <span class="n">diffraction</span><span class="o">=</span><span class="n">diffraction</span><span class="p">,</span>
+            <span class="n">edge_diffraction</span><span class="o">=</span><span class="n">edge_diffraction</span><span class="p">,</span>
+            <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">paths_buffer</span><span class="o">.</span><span class="n">schedule</span><span class="p">()</span>
+        <span class="n">dr</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+
+        <span class="c1"># Shrink the paths buffer to fit the number of paths effectively found</span>
+        <span class="n">paths_buffer</span><span class="o">.</span><span class="n">shrink</span><span class="p">()</span>
+
+        <span class="c1"># Detach the paths geometry to avoid differentiation through the</span>
+        <span class="c1"># candidate generator</span>
+        <span class="n">paths_buffer</span><span class="o">.</span><span class="n">detach_geometry</span><span class="p">()</span>
+
+        <span class="c1"># Solve specular chains and suffixes</span>
+        <span class="n">paths_buffer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_image_method</span><span class="p">(</span>
+            <span class="n">scene</span><span class="o">=</span><span class="n">scene</span><span class="o">.</span><span class="n">mi_scene</span><span class="p">,</span>
+            <span class="n">paths</span><span class="o">=</span><span class="n">paths_buffer</span><span class="p">,</span>
+            <span class="n">src_positions</span><span class="o">=</span><span class="n">src_positions</span><span class="p">,</span>
+            <span class="n">tgt_positions</span><span class="o">=</span><span class="n">tgt_positions</span><span class="p">,</span>
+            <span class="n">diffraction</span><span class="o">=</span><span class="n">diffraction</span><span class="p">,</span>
+            <span class="n">diffraction_lit_region</span><span class="o">=</span><span class="n">diffraction_lit_region</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Compute channel coefficients and delays</span>
+        <span class="n">paths_buffer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_field_calculator</span><span class="p">(</span>
+            <span class="n">wavelength</span><span class="o">=</span><span class="n">scene</span><span class="o">.</span><span class="n">wavelength</span><span class="p">,</span>
+            <span class="n">paths</span><span class="o">=</span><span class="n">paths_buffer</span><span class="p">,</span>
+            <span class="n">samples_per_src</span><span class="o">=</span><span class="n">samples_per_src</span><span class="p">,</span>
+            <span class="n">diffraction</span><span class="o">=</span><span class="n">diffraction</span><span class="p">,</span>
+            <span class="n">src_positions</span><span class="o">=</span><span class="n">src_positions</span><span class="p">,</span>
+            <span class="n">tgt_positions</span><span class="o">=</span><span class="n">tgt_positions</span><span class="p">,</span>
+            <span class="n">src_orientations</span><span class="o">=</span><span class="n">src_orientations</span><span class="p">,</span>
+            <span class="n">tgt_orientations</span><span class="o">=</span><span class="n">tgt_orientations</span><span class="p">,</span>
+            <span class="n">src_antenna_patterns</span><span class="o">=</span><span class="n">src_antenna_patterns</span><span class="p">,</span>
+            <span class="n">tgt_antenna_patterns</span><span class="o">=</span><span class="n">tgt_antenna_patterns</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Discard invalid paths</span>
+        <span class="n">paths_buffer</span><span class="o">.</span><span class="n">discard_invalid</span><span class="p">()</span>
+
+        <span class="c1"># Build the path object</span>
+        <span class="n">paths</span> <span class="o">=</span> <span class="n">Paths</span><span class="p">(</span>
+            <span class="n">scene</span><span class="p">,</span>
+            <span class="n">src_positions</span><span class="p">,</span>
+            <span class="n">tgt_positions</span><span class="p">,</span>
+            <span class="n">tx_velocities</span><span class="p">,</span>
+            <span class="n">rx_velocities</span><span class="p">,</span>
+            <span class="n">synthetic_array</span><span class="p">,</span>
+            <span class="n">paths_buffer</span><span class="p">,</span>
+            <span class="n">rel_ant_positions_tx</span><span class="p">,</span>
+            <span class="n">rel_ant_positions_rx</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">paths</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021-2026 NVIDIA CORPORATION.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sionna.phy.fec.polar.encoding &#8212; Sionna 2.2.0</title>
+    <title>sionna.phy.fec.polar.encoding &#8212; Sionna 2.2.1</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../../../../../_static/documentation_options.js?v=b21de401"></script>
+    <script src="../../../../../_static/documentation_options.js?v=16656018"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,7 +50,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/sionna/versions.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,7 +62,7 @@
     <link rel="search" title="Search" href="../../../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.2.0" />
+  <meta name="docsearch:version" content="2.2.1" />
   
     
     <script src="../../../../../_static/searchtools.js"></script>
@@ -1141,15 +1141,14 @@
                 <span class="c1"># Puncturing</span>
                 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_verbose</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span><span class="s2">"Using puncturing for rate-matching."</span><span class="p">)</span>
-                <span class="n">n_int</span> <span class="o">=</span> <span class="mi">32</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">((</span><span class="n">n_polar</span> <span class="o">-</span> <span class="n">n_target</span><span class="p">)</span> <span class="o">/</span> <span class="mi">32</span><span class="p">)</span>
-                <span class="n">int_pattern</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">subblock_interleaving</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_int</span><span class="p">))</span>
+                <span class="n">int_pattern</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">subblock_interleaving</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_polar</span><span class="p">))</span>
                 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_polar</span> <span class="o">-</span> <span class="n">n_target</span><span class="p">):</span>
                     <span class="c1"># Freeze additional bits</span>
                     <span class="n">prefrozen_pos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">int_pattern</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
                 <span class="k">if</span> <span class="n">n_target</span> <span class="o">&gt;=</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">n_polar</span> <span class="o">/</span> <span class="mi">4</span><span class="p">:</span>
-                    <span class="n">t</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mi">3</span> <span class="o">/</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">n_polar</span> <span class="o">-</span> <span class="n">n_target</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+                    <span class="n">t</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mi">3</span> <span class="o">/</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">n_polar</span> <span class="o">-</span> <span class="n">n_target</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">t</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mi">9</span> <span class="o">/</span> <span class="mi">16</span> <span class="o">*</span> <span class="n">n_polar</span> <span class="o">-</span> <span class="n">n_target</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+                    <span class="n">t</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mi">9</span> <span class="o">/</span> <span class="mi">16</span> <span class="o">*</span> <span class="n">n_polar</span> <span class="o">-</span> <span class="n">n_target</span> <span class="o">/</span> <span class="mi">4</span><span class="p">))</span>
                 <span class="c1"># Extra freezing</span>
                 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
                     <span class="n">prefrozen_pos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>

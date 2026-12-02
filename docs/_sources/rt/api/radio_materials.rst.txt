@@ -29,7 +29,7 @@ The class :class:`~sionna.rt.RadioMaterial` implements the model described in th
 `Primer on Electromagnetics <../em_primer.html>`_. Following this model, a radio material consists of the
 real-valued relative permittivity :math:`\varepsilon_r`, the conductivity :math:`\sigma`,
 and the relative  permeability :math:`\mu_r`.
-For more details, see :eq:`epsilon`, :eq:`mu`, :eq:`eta`.
+For more details, see :eq:`epsilon` and :eq:`eta`.
 These quantities can possibly depend on the frequency of the incident radio
 wave. Note that this model only allows non-magnetic materials with :math:`\mu_r=1`.
 
@@ -40,7 +40,7 @@ desired thickness.
 
 Additionally, a :class:`~sionna.rt.RadioMaterial` can have an effective roughness (ER)
 associated with it, leading to diffuse reflections (see, e.g., :cite:p:`Degli-Esposti11`).
-The ER model requires a scattering coefficient :math:`S\in[0,1]` :eq:`scattering_coefficient`,
+The ER model requires a scattering coefficient :math:`S\in[0,1]` :eq:`R`,
 a cross-polarization discrimination coefficient :math:`K_x` :eq:`xpd`, as well as a scattering pattern
 :math:`f_\text{s}(\hat{\mathbf{k}}_\text{i}, \hat{\mathbf{k}}_\text{s})` :eq:`lambertian_model`--:eq:`backscattering_model`, such as the
 :class:`~sionna.rt.LambertianPattern` or :class:`~sionna.rt.DirectivePattern`. The meaning of

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Radar Cross-Section (RCS) &#8212; Sionna 2.2.0</title>
+    <title>Radar Cross-Section (RCS) &#8212; Sionna 2.2.1</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../../_static/documentation_options.js?v=b21de401"></script>
+    <script src="../../_static/documentation_options.js?v=16656018"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/sionna/versions.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
     <link rel="prev" title="Radio Materials" href="radio_materials.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.2.0" />
+  <meta name="docsearch:version" content="2.2.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -598,7 +598,11 @@ cross-polarization matrix (CPM), both implemented as callables that are evaluate
 pair of incident and scattered directions. The RCS gives the cross-section
 <span class="math notranslate nohighlight">\(\sigma\)</span> [<span class="math notranslate nohighlight">\(\text{m}^2\)</span>] of the point scatters, whereas the CPM gives
 the complex <span class="math notranslate nohighlight">\(2 \times 2\)</span> matrix <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> describing how the
-point transforms the polarization of the incident field. Together, they define
+point transforms the polarization of the incident field. Both callables are
+given the directions in the local coordinate system of the scattering point,
+and <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> is expressed in the spherical basis of these local
+directions, so that the response of a scattering point turns along with its
+sensing target. Together, they define
 the Jones matrix <span class="math notranslate nohighlight">\(\mathbf{J} = \sqrt{\sigma}\mathbf{W}\)</span> of the transfer
 function, so both are required for every scattering point.</p>
 <p>Custom RCS and CPM callables can be used directly, or registered under a name with
@@ -1310,7 +1314,24 @@ are appended in the order in which they are given.</p>
 associated with</p>
 <p>As with <a class="reference internal" href="#sionna.rt.rcs.ScatteringPoints.eval_rcs" title="sionna.rt.rcs.ScatteringPoints.eval_rcs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">eval_rcs()</span></code></a>, the
 directions are given in the GCS and are rotated to the local frame of
-the scattering point before the CPM is evaluated.</p>
+the scattering point before the CPM is evaluated. The CPM callable
+hence returns a matrix <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> expressed in the implicit
+basis (<a class="reference internal" href="utils.html#sionna.rt.utils.implicit_basis_vector" title="sionna.rt.utils.implicit_basis_vector"><code class="xref py py-func docutils literal notranslate"><span class="pre">implicit_basis_vector()</span></code></a>) of the local
+directions <span class="math notranslate nohighlight">\(\mathbf{k}_i'\)</span> and <span class="math notranslate nohighlight">\(\mathbf{k}_s'\)</span>, which is
+changed to the implicit basis of the directions in the GCS:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{W}_{\text{GCS}} = \mathbf{R}_s \mathbf{W}
+                          \mathbf{R}_i^{\textsf{T}}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{R}_i\)</span> (<span class="math notranslate nohighlight">\(\mathbf{R}_s\)</span>) is the
+change-of-basis matrix from the implicit basis of
+<span class="math notranslate nohighlight">\(\mathbf{k}_i'\)</span> (<span class="math notranslate nohighlight">\(\mathbf{k}_s'\)</span>) to the one of
+<span class="math notranslate nohighlight">\(\mathbf{k}_i\)</span> (<span class="math notranslate nohighlight">\(\mathbf{k}_s\)</span>), computed with
+<a class="reference internal" href="utils.html#sionna.rt.utils.to_world_jones_rotator" title="sionna.rt.utils.to_world_jones_rotator"><code class="xref py py-func docutils literal notranslate"><span class="pre">to_world_jones_rotator()</span></code></a>. The returned matrix
+therefore operates on Jones vectors represented in the implicit basis
+of <code class="docutils literal notranslate"><span class="pre">k_i</span></code>, and yields Jones vectors represented in the implicit basis
+of <code class="docutils literal notranslate"><span class="pre">k_s</span></code>. If the scattering point is only rotated about the z-axis,
+both bases are unchanged and so is the matrix, except for directions
+along the z-axis.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1327,10 +1348,12 @@ random components use to draw them</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Real part of the cross-polarization matrix of each sample</p>
+<dd class="field-even"><p>Real part of the cross-polarization matrix of each sample,
+in the implicit basis of the directions in the GCS</p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Imaginary part of the cross-polarization matrix of each sample</p>
+<dd class="field-odd"><p>Imaginary part of the cross-polarization matrix of each
+sample, in the implicit basis of the directions in the GCS</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1350,6 +1373,16 @@ combines its RCS <span class="math notranslate nohighlight">\(\sigma\)</span> an
 <a class="reference internal" href="#sionna.rt.rcs.ScatteringPoints.eval_rcs" title="sionna.rt.rcs.ScatteringPoints.eval_rcs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">eval_rcs()</span></code></a>, the directions are
 given in the GCS and are rotated to the local frame of the scattering
 point before the RCS and the CPM are evaluated.</p>
+<p>The CPM is changed from the implicit basis of the local directions to
+the one of the directions in the GCS as described in
+<a class="reference internal" href="#sionna.rt.rcs.ScatteringPoints.eval_cpm" title="sionna.rt.rcs.ScatteringPoints.eval_cpm"><code class="xref py py-meth docutils literal notranslate"><span class="pre">eval_cpm()</span></code></a>, i.e.,</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{J} = \sqrt{\sigma}\,\mathbf{R}_s \mathbf{W}
+             \mathbf{R}_i^{\textsf{T}}\]</div>
+<p>so that <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> operates on the incident field represented
+in the implicit basis of <code class="docutils literal notranslate"><span class="pre">k_i</span></code>, and yields the scattered field
+represented in the implicit basis of <code class="docutils literal notranslate"><span class="pre">k_s</span></code>, as
+<a class="reference internal" href="#sionna.rt.rcs.RCSSolver" title="sionna.rt.rcs.RCSSolver"><code class="xref py py-class docutils literal notranslate"><span class="pre">RCSSolver</span></code></a> expects.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1366,10 +1399,12 @@ with random components use to draw them</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Real part of the Jones matrix of each sample</p>
+<dd class="field-even"><p>Real part of the Jones matrix of each sample, in the
+implicit basis of the directions in the GCS</p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Imaginary part of the Jones matrix of each sample</p>
+<dd class="field-odd"><p>Imaginary part of the Jones matrix of each sample, in the
+implicit basis of the directions in the GCS</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1562,7 +1597,7 @@ scattering point completely through the Jones matrix</p>
 <p>Following <a class="reference internal" href="../em_primer.html#equation-scattered-field">(41)</a>, a scattering point illuminated by an
 incident field <span class="math notranslate nohighlight">\(\mathbf{E}_i\)</span> scatters the field</p>
 <div class="math notranslate nohighlight">
-\[\mathbf{E}_s = \frac{1}{r}\mathbf{J}\mathbf{E}_i\]</div>
+\[\mathbf{E}_s = \frac{e^{-jk_0r}}{\sqrt{4\pi}r}\mathbf{J}\mathbf{E}_i\]</div>
 <p>at a distance <span class="math notranslate nohighlight">\(r\)</span> from the point, the <span class="math notranslate nohighlight">\(1/r\)</span> and the spreading
 of the scattered power over the sphere being supplied by the propagation
 of the scattered field. The entries of <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> therefore have
@@ -1680,10 +1715,12 @@ coordinate system of the scattering point</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Real part of the cross-polarization matrix</p>
+<dd class="field-even"><p>Real part of the cross-polarization matrix, in the implicit
+basis of the local directions</p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Imaginary part of the cross-polarization matrix</p>
+<dd class="field-odd"><p>Imaginary part of the cross-polarization matrix, in the
+implicit basis of the local directions</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2368,10 +2405,12 @@ neither <code class="docutils literal notranslate"><span class="pre">random_xpr<
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Real part of the cross-polarization matrix</p>
+<dd class="field-even"><p>Real part of the cross-polarization matrix, in the implicit
+basis of the local directions</p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Imaginary part of the cross-polarization matrix</p>
+<dd class="field-odd"><p>Imaginary part of the cross-polarization matrix, in the
+implicit basis of the local directions</p>
 </dd>
 </dl>
 </dd></dl>

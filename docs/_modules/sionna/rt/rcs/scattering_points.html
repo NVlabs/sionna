@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sionna.rt.rcs.scattering_points &#8212; Sionna 2.2.0</title>
+    <title>sionna.rt.rcs.scattering_points &#8212; Sionna 2.2.1</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../../../../_static/documentation_options.js?v=b21de401"></script>
+    <script src="../../../../_static/documentation_options.js?v=16656018"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,7 +50,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/sionna/versions.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,7 +62,7 @@
     <link rel="search" title="Search" href="../../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.2.0" />
+  <meta name="docsearch:version" content="2.2.1" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -531,7 +531,8 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">drjit</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dr</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">mitsuba</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mi</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.rt.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">concat_points</span><span class="p">,</span> <span class="n">rotation_matrix</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sionna.rt.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">concat_points</span><span class="p">,</span> <span class="n">rotation_matrix</span><span class="p">,</span> \
+    <span class="n">to_world_jones_rotator</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.cpm</span><span class="w"> </span><span class="kn">import</span> <span class="n">CPMCallable</span><span class="p">,</span> <span class="n">_resolve_cpm</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.rcs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RCSCallable</span><span class="p">,</span> <span class="n">_resolve_rcs</span>
@@ -770,10 +771,10 @@
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rcs_callables</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">dr</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">mi</span><span class="o">.</span><span class="n">Float</span><span class="p">)</span>
 
-        <span class="n">k_i_local</span><span class="p">,</span> <span class="n">k_s_local</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_directions</span><span class="p">(</span><span class="n">k_i</span><span class="p">,</span> <span class="n">k_s</span><span class="p">,</span>
-                                                      <span class="n">st_orientations</span><span class="p">,</span>
-                                                      <span class="n">st_indices</span><span class="p">,</span>
-                                                      <span class="n">spst_indices</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">k_i_local</span><span class="p">,</span> <span class="n">k_s_local</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_frame</span><span class="p">(</span><span class="n">k_i</span><span class="p">,</span> <span class="n">k_s</span><span class="p">,</span>
+                                                    <span class="n">st_orientations</span><span class="p">,</span>
+                                                    <span class="n">st_indices</span><span class="p">,</span>
+                                                    <span class="n">spst_indices</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">_eval_callables</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rcs_callables</span><span class="p">,</span> <span class="n">spst_indices</span><span class="p">,</span>
                                <span class="n">k_i_local</span><span class="p">,</span> <span class="n">k_s_local</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span></div>
 
@@ -792,7 +793,26 @@
 
 <span class="sd">        As with :meth:`~sionna.rt.rcs.ScatteringPoints.eval_rcs`, the</span>
 <span class="sd">        directions are given in the GCS and are rotated to the local frame of</span>
-<span class="sd">        the scattering point before the CPM is evaluated.</span>
+<span class="sd">        the scattering point before the CPM is evaluated. The CPM callable</span>
+<span class="sd">        hence returns a matrix :math:`\mathbf{W}` expressed in the implicit</span>
+<span class="sd">        basis (:func:`~sionna.rt.utils.implicit_basis_vector`) of the local</span>
+<span class="sd">        directions :math:`\mathbf{k}_i'` and :math:`\mathbf{k}_s'`, which is</span>
+<span class="sd">        changed to the implicit basis of the directions in the GCS:</span>
+
+<span class="sd">        .. math::</span>
+<span class="sd">            \mathbf{W}_{\text{GCS}} = \mathbf{R}_s \mathbf{W}</span>
+<span class="sd">                                      \mathbf{R}_i^{\textsf{T}}</span>
+
+<span class="sd">        where :math:`\mathbf{R}_i` (:math:`\mathbf{R}_s`) is the</span>
+<span class="sd">        change-of-basis matrix from the implicit basis of</span>
+<span class="sd">        :math:`\mathbf{k}_i'` (:math:`\mathbf{k}_s'`) to the one of</span>
+<span class="sd">        :math:`\mathbf{k}_i` (:math:`\mathbf{k}_s`), computed with</span>
+<span class="sd">        :func:`~sionna.rt.utils.to_world_jones_rotator`. The returned matrix</span>
+<span class="sd">        therefore operates on Jones vectors represented in the implicit basis</span>
+<span class="sd">        of ``k_i``, and yields Jones vectors represented in the implicit basis</span>
+<span class="sd">        of ``k_s``. If the scattering point is only rotated about the z-axis,</span>
+<span class="sd">        both bases are unchanged and so is the matrix, except for directions</span>
+<span class="sd">        along the z-axis.</span>
 
 <span class="sd">        :param k_i: Incident directions in the GCS</span>
 <span class="sd">        :param k_s: Scattered directions in the GCS</span>
@@ -804,18 +824,22 @@
 <span class="sd">            this collection</span>
 <span class="sd">        :param seed: Seed given to the CPM callables, which the ones with</span>
 <span class="sd">            random components use to draw them</span>
-<span class="sd">        :return: Real part of the cross-polarization matrix of each sample</span>
-<span class="sd">        :return: Imaginary part of the cross-polarization matrix of each sample</span>
+<span class="sd">        :return: Real part of the cross-polarization matrix of each sample,</span>
+<span class="sd">            in the implicit basis of the directions in the GCS</span>
+<span class="sd">        :return: Imaginary part of the cross-polarization matrix of each</span>
+<span class="sd">            sample, in the implicit basis of the directions in the GCS</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cpm_callables</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">dr</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">mi</span><span class="o">.</span><span class="n">Matrix2f</span><span class="p">),</span> <span class="n">dr</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">mi</span><span class="o">.</span><span class="n">Matrix2f</span><span class="p">)</span>
 
-        <span class="n">k_i_local</span><span class="p">,</span> <span class="n">k_s_local</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_directions</span><span class="p">(</span><span class="n">k_i</span><span class="p">,</span> <span class="n">k_s</span><span class="p">,</span>
-                                                      <span class="n">st_orientations</span><span class="p">,</span>
-                                                      <span class="n">st_indices</span><span class="p">,</span>
-                                                      <span class="n">spst_indices</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">_eval_callables</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cpm_callables</span><span class="p">,</span> <span class="n">spst_indices</span><span class="p">,</span>
-                               <span class="n">k_i_local</span><span class="p">,</span> <span class="n">k_s_local</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span></div>
+        <span class="n">to_world</span><span class="p">,</span> <span class="n">k_i_local</span><span class="p">,</span> <span class="n">k_s_local</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_frame</span><span class="p">(</span><span class="n">k_i</span><span class="p">,</span> <span class="n">k_s</span><span class="p">,</span>
+                                                           <span class="n">st_orientations</span><span class="p">,</span>
+                                                           <span class="n">st_indices</span><span class="p">,</span>
+                                                           <span class="n">spst_indices</span><span class="p">)</span>
+        <span class="n">cpm_real</span><span class="p">,</span> <span class="n">cpm_imag</span> <span class="o">=</span> <span class="n">_eval_callables</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cpm_callables</span><span class="p">,</span> <span class="n">spst_indices</span><span class="p">,</span>
+                                             <span class="n">k_i_local</span><span class="p">,</span> <span class="n">k_s_local</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_cpm_to_world_implicit</span><span class="p">(</span><span class="n">cpm_real</span><span class="p">,</span> <span class="n">cpm_imag</span><span class="p">,</span> <span class="n">to_world</span><span class="p">,</span>
+                                      <span class="n">k_i_local</span><span class="p">,</span> <span class="n">k_s_local</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ScatteringPoints.eval_jones_matrix">
@@ -845,6 +869,19 @@
 <span class="sd">        given in the GCS and are rotated to the local frame of the scattering</span>
 <span class="sd">        point before the RCS and the CPM are evaluated.</span>
 
+<span class="sd">        The CPM is changed from the implicit basis of the local directions to</span>
+<span class="sd">        the one of the directions in the GCS as described in</span>
+<span class="sd">        :meth:`~sionna.rt.rcs.ScatteringPoints.eval_cpm`, i.e.,</span>
+
+<span class="sd">        .. math::</span>
+<span class="sd">            \mathbf{J} = \sqrt{\sigma}\,\mathbf{R}_s \mathbf{W}</span>
+<span class="sd">                         \mathbf{R}_i^{\textsf{T}}</span>
+
+<span class="sd">        so that :math:`\mathbf{J}` operates on the incident field represented</span>
+<span class="sd">        in the implicit basis of ``k_i``, and yields the scattered field</span>
+<span class="sd">        represented in the implicit basis of ``k_s``, as</span>
+<span class="sd">        :class:`~sionna.rt.rcs.RCSSolver` expects.</span>
+
 <span class="sd">        :param k_i: Incident directions in the GCS</span>
 <span class="sd">        :param k_s: Scattered directions in the GCS</span>
 <span class="sd">        :param st_orientations: Orientations of the sensing targets in the GCS,</span>
@@ -855,35 +892,40 @@
 <span class="sd">            this collection</span>
 <span class="sd">        :param seed: Seed given to the RCS and CPM callables, which the ones</span>
 <span class="sd">            with random components use to draw them</span>
-<span class="sd">        :return: Real part of the Jones matrix of each sample</span>
-<span class="sd">        :return: Imaginary part of the Jones matrix of each sample</span>
+<span class="sd">        :return: Real part of the Jones matrix of each sample, in the</span>
+<span class="sd">            implicit basis of the directions in the GCS</span>
+<span class="sd">        :return: Imaginary part of the Jones matrix of each sample, in the</span>
+<span class="sd">            implicit basis of the directions in the GCS</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rcs_callables</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">dr</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">mi</span><span class="o">.</span><span class="n">Matrix2f</span><span class="p">),</span> <span class="n">dr</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">mi</span><span class="o">.</span><span class="n">Matrix2f</span><span class="p">)</span>
 
-        <span class="n">k_i_local</span><span class="p">,</span> <span class="n">k_s_local</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_directions</span><span class="p">(</span><span class="n">k_i</span><span class="p">,</span> <span class="n">k_s</span><span class="p">,</span>
-                                                      <span class="n">st_orientations</span><span class="p">,</span>
-                                                      <span class="n">st_indices</span><span class="p">,</span>
-                                                      <span class="n">spst_indices</span><span class="p">)</span>
+        <span class="n">to_world</span><span class="p">,</span> <span class="n">k_i_local</span><span class="p">,</span> <span class="n">k_s_local</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_frame</span><span class="p">(</span><span class="n">k_i</span><span class="p">,</span> <span class="n">k_s</span><span class="p">,</span>
+                                                           <span class="n">st_orientations</span><span class="p">,</span>
+                                                           <span class="n">st_indices</span><span class="p">,</span>
+                                                           <span class="n">spst_indices</span><span class="p">)</span>
         <span class="n">sigma</span> <span class="o">=</span> <span class="n">_eval_callables</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rcs_callables</span><span class="p">,</span> <span class="n">spst_indices</span><span class="p">,</span>
                                 <span class="n">k_i_local</span><span class="p">,</span> <span class="n">k_s_local</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
         <span class="n">cpm_real</span><span class="p">,</span> <span class="n">cpm_imag</span> <span class="o">=</span> <span class="n">_eval_callables</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cpm_callables</span><span class="p">,</span> <span class="n">spst_indices</span><span class="p">,</span>
                                              <span class="n">k_i_local</span><span class="p">,</span> <span class="n">k_s_local</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+        <span class="n">cpm_real</span><span class="p">,</span> <span class="n">cpm_imag</span> <span class="o">=</span> <span class="n">_cpm_to_world_implicit</span><span class="p">(</span><span class="n">cpm_real</span><span class="p">,</span> <span class="n">cpm_imag</span><span class="p">,</span>
+                                                    <span class="n">to_world</span><span class="p">,</span> <span class="n">k_i_local</span><span class="p">,</span>
+                                                    <span class="n">k_s_local</span><span class="p">)</span>
 
         <span class="n">amplitude</span> <span class="o">=</span> <span class="n">dr</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">sigma</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">amplitude</span><span class="o">*</span><span class="n">cpm_real</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">*</span><span class="n">cpm_imag</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_local_directions</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_local_frame</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">k_i</span><span class="p">:</span> <span class="n">mi</span><span class="o">.</span><span class="n">Vector3f</span><span class="p">,</span>
         <span class="n">k_s</span><span class="p">:</span> <span class="n">mi</span><span class="o">.</span><span class="n">Vector3f</span><span class="p">,</span>
         <span class="n">st_orientations</span><span class="p">:</span> <span class="n">mi</span><span class="o">.</span><span class="n">Point3f</span><span class="p">,</span>
         <span class="n">st_indices</span><span class="p">:</span> <span class="n">mi</span><span class="o">.</span><span class="n">UInt</span><span class="p">,</span>
         <span class="n">spst_indices</span><span class="p">:</span> <span class="n">mi</span><span class="o">.</span><span class="n">UInt</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">mi</span><span class="o">.</span><span class="n">Vector3f</span><span class="p">,</span> <span class="n">mi</span><span class="o">.</span><span class="n">Vector3f</span><span class="p">]:</span>
-<span class="w">        </span><span class="sa">r</span><span class="sd">"""Rotates directions from the GCS to the local frames of the</span>
-<span class="sd">        scattering points</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">mi</span><span class="o">.</span><span class="n">Matrix3f</span><span class="p">,</span> <span class="n">mi</span><span class="o">.</span><span class="n">Vector3f</span><span class="p">,</span> <span class="n">mi</span><span class="o">.</span><span class="n">Vector3f</span><span class="p">]:</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">"""Returns the to-world transformations of the scattering points, and</span>
+<span class="sd">        rotates directions from the GCS to their local frames</span>
 
 <span class="sd">        :param k_i: Incident directions in the GCS</span>
 <span class="sd">        :param k_s: Scattered directions in the GCS</span>
@@ -893,15 +935,18 @@
 <span class="sd">            ``st_orientations``</span>
 <span class="sd">        :param spst_indices: Index of the scattering point of each sample into</span>
 <span class="sd">            this collection</span>
+<span class="sd">        :return: Local-to-world rotation matrix of each sample</span>
 <span class="sd">        :return: Incident directions in the local frames</span>
 <span class="sd">        :return: Scattered directions in the local frames</span>
 <span class="sd">        """</span>
-        <span class="c1"># World-to-local transformation of the scattering point of each sample</span>
+        <span class="c1"># Local-to-world transformation of the scattering point of each sample</span>
         <span class="n">st_ort</span> <span class="o">=</span> <span class="n">dr</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">mi</span><span class="o">.</span><span class="n">Point3f</span><span class="p">,</span> <span class="n">st_orientations</span><span class="p">,</span> <span class="n">st_indices</span><span class="p">)</span>
         <span class="n">spst_ort</span> <span class="o">=</span> <span class="n">dr</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">mi</span><span class="o">.</span><span class="n">Point3f</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lcs_orientations</span><span class="p">,</span> <span class="n">spst_indices</span><span class="p">)</span>
-        <span class="n">to_local</span> <span class="o">=</span> <span class="p">(</span><span class="n">rotation_matrix</span><span class="p">(</span><span class="n">st_ort</span><span class="p">)</span><span class="nd">@rotation_matrix</span><span class="p">(</span><span class="n">spst_ort</span><span class="p">))</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">to_world</span> <span class="o">=</span> <span class="n">rotation_matrix</span><span class="p">(</span><span class="n">st_ort</span><span class="p">)</span><span class="nd">@rotation_matrix</span><span class="p">(</span><span class="n">spst_ort</span><span class="p">)</span>
+        <span class="n">to_local</span> <span class="o">=</span> <span class="n">to_world</span><span class="o">.</span><span class="n">T</span>
 
-        <span class="k">return</span> <span class="n">to_local</span><span class="nd">@mi</span><span class="o">.</span><span class="n">Vector3f</span><span class="p">(</span><span class="n">k_i</span><span class="p">),</span> <span class="n">to_local</span><span class="nd">@mi</span><span class="o">.</span><span class="n">Vector3f</span><span class="p">(</span><span class="n">k_s</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="p">(</span><span class="n">to_world</span><span class="p">,</span> <span class="n">to_local</span><span class="nd">@mi</span><span class="o">.</span><span class="n">Vector3f</span><span class="p">(</span><span class="n">k_i</span><span class="p">),</span>
+                <span class="n">to_local</span><span class="nd">@mi</span><span class="o">.</span><span class="n">Vector3f</span><span class="p">(</span><span class="n">k_s</span><span class="p">))</span></div>
 
 
 
@@ -964,6 +1009,43 @@
         <span class="k">return</span> <span class="n">callables</span><span class="p">[</span><span class="mi">0</span><span class="p">](</span><span class="n">k_i</span><span class="p">,</span> <span class="n">k_s</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">dr</span><span class="o">.</span><span class="n">switch</span><span class="p">(</span><span class="n">spst_indices</span><span class="p">,</span> <span class="n">callables</span><span class="p">,</span> <span class="n">k_i</span><span class="p">,</span> <span class="n">k_s</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cpm_to_world_implicit</span><span class="p">(</span><span class="n">cpm_real</span><span class="p">:</span> <span class="n">mi</span><span class="o">.</span><span class="n">Matrix2f</span><span class="p">,</span>
+                           <span class="n">cpm_imag</span><span class="p">:</span> <span class="n">mi</span><span class="o">.</span><span class="n">Matrix2f</span><span class="p">,</span>
+                           <span class="n">to_world</span><span class="p">:</span> <span class="n">mi</span><span class="o">.</span><span class="n">Matrix3f</span><span class="p">,</span>
+                           <span class="n">k_i_local</span><span class="p">:</span> <span class="n">mi</span><span class="o">.</span><span class="n">Vector3f</span><span class="p">,</span>
+                           <span class="n">k_s_local</span><span class="p">:</span> <span class="n">mi</span><span class="o">.</span><span class="n">Vector3f</span>
+                           <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">mi</span><span class="o">.</span><span class="n">Matrix2f</span><span class="p">,</span> <span class="n">mi</span><span class="o">.</span><span class="n">Matrix2f</span><span class="p">]:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Changes the basis of cross-polarization matrices from the implicit</span>
+<span class="sd">    basis of the local directions to the world implicit basis</span>
+
+<span class="sd">    A CPM callable returns a matrix :math:`\mathbf{W}` that operates on Jones</span>
+<span class="sd">    vectors represented in the implicit basis of the local incident direction</span>
+<span class="sd">    and yields Jones vectors represented in the implicit basis of the local</span>
+<span class="sd">    scattered direction. The matrix operating in the world implicit basis is</span>
+
+<span class="sd">    .. math::</span>
+<span class="sd">        \mathbf{W}_{\text{GCS}} = \mathbf{R}_s \mathbf{W}</span>
+<span class="sd">                                  \mathbf{R}_i^{\textsf{T}}</span>
+
+<span class="sd">    where :math:`\mathbf{R}_i` (:math:`\mathbf{R}_s`) is the change-of-basis</span>
+<span class="sd">    matrix from the local to the world implicit basis of the incident</span>
+<span class="sd">    (scattered) direction, computed with</span>
+<span class="sd">    :func:`~sionna.rt.utils.to_world_jones_rotator`. These matrices are real,</span>
+<span class="sd">    so they apply to the real and the imaginary parts separately.</span>
+
+<span class="sd">    :param cpm_real: Real part of the CPM in the local implicit basis</span>
+<span class="sd">    :param cpm_imag: Imaginary part of the CPM in the local implicit basis</span>
+<span class="sd">    :param to_world: Local-to-world rotation matrix of each sample</span>
+<span class="sd">    :param k_i_local: Incident directions in the local frames</span>
+<span class="sd">    :param k_s_local: Scattered directions in the local frames</span>
+<span class="sd">    :return: Real part of the CPM in the world implicit basis</span>
+<span class="sd">    :return: Imaginary part of the CPM in the world implicit basis</span>
+<span class="sd">    """</span>
+    <span class="n">r_in_t</span> <span class="o">=</span> <span class="n">to_world_jones_rotator</span><span class="p">(</span><span class="n">to_world</span><span class="p">,</span> <span class="n">k_i_local</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">r_out</span> <span class="o">=</span> <span class="n">to_world_jones_rotator</span><span class="p">(</span><span class="n">to_world</span><span class="p">,</span> <span class="n">k_s_local</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">r_out</span><span class="nd">@cpm_real@r_in_t</span><span class="p">,</span> <span class="n">r_out</span><span class="nd">@cpm_imag@r_in_t</span>
 </pre></div>
 
                 </article>
