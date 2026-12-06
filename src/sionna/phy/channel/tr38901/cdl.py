@@ -13,11 +13,31 @@ from sionna.phy import PI, SPEED_OF_LIGHT
 from sionna.phy.channel.channel_model import ChannelModel
 from sionna.phy.channel.utils import deg_2_rad
 from sionna.phy.utils import rand, normal
+from .antenna import PanelArray
 from .channel_coefficients import ChannelCoefficientsGenerator, Topology
 from .rays import Rays
 from . import models
 
 __all__ = ["CDL"]
+
+
+def _default_panel_array(
+    carrier_frequency: float,
+    precision: Optional[str],
+    device: Optional[str],
+) -> PanelArray:
+    """A single-antenna omni array, matching the class docstring example."""
+
+    return PanelArray(
+        num_rows_per_panel=1,
+        num_cols_per_panel=1,
+        polarization="single",
+        polarization_type="V",
+        antenna_pattern="omni",
+        carrier_frequency=carrier_frequency,
+        precision=precision,
+        device=device,
+    )
 
 
 class CDL(ChannelModel):
@@ -237,6 +257,15 @@ class CDL(ChannelModel):
         self._min_speed = min_speed
         self._max_speed = max_speed
         self._normalize_delays = normalize_delays
+
+        # ``ut_array``/``bs_array`` default to a single-antenna array. The
+        # constructor advertises ``None``; without this the ``None`` would reach
+        # :class:`ChannelCoefficientsGenerator`, which does ``num_ant`` on it.
+        # Defaults match the single-antenna example in the class docstring.
+        if ut_array is None:
+            ut_array = _default_panel_array(carrier_frequency, precision, device)
+        if bs_array is None:
+            bs_array = _default_panel_array(carrier_frequency, precision, device)
 
         # Wavelength (m)
         self.register_buffer("_lambda_0", torch.tensor(
