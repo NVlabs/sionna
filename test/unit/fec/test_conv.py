@@ -504,6 +504,25 @@ class TestViterbiDecoder:
         x3 = compiled_dec(u3)
         assert x3.shape[0] == bs + 1
 
+    @pytest.mark.parametrize("rate", [1/2, 1/3])
+    @pytest.mark.parametrize("rsc,terminate,cl",
+                             [(False, False, 5), (True, False, 3),
+                              (False, True, 4), (True, True, 5)])
+    @pytest.mark.parametrize("method", ["soft_llr", "hard"])
+    def test_return_codeword_bits(self, device, rate, rsc, terminate, cl,
+                                  method):
+        """With return_info_bits=False the codeword bits are returned."""
+        enc = ConvEncoder(rate=rate, constraint_length=cl, rsc=rsc,
+                          terminate=terminate, device=device)
+        dec = ViterbiDecoder(encoder=enc, method=method,
+                             return_info_bits=False, device=device)
+        u = torch.randint(0, 2, (3, 2, 20), device=device).float()
+        c = enc(u)
+        y = c if method == "hard" else 10. * (2. * c - 1.)
+        c_hat = dec(y)
+        assert c_hat.shape == c.shape
+        assert torch.equal(c_hat, c)
+
     def test_docstring_example(self):
         """Verify the docstring example works correctly."""
         decoder = ViterbiDecoder(rate=0.5, constraint_length=5)
