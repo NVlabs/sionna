@@ -11,6 +11,7 @@ import pytest
 import torch
 
 from sionna.phy import config
+from sionna.phy.utils import db_to_lin
 from sionna.sys import EESM
 
 
@@ -242,3 +243,58 @@ class TestEffectiveSINR:
         assert eesm(sinr, mcs, mcs_table_index=3).shape == (1, 1)
         with pytest.raises(ValueError, match="mcs_table_index"):
             eesm(sinr, mcs, mcs_table_index=2)
+
+    @pytest.mark.parametrize("precision", ["single", "double"])
+    @pytest.mark.parametrize("per_stream", [False, True])
+    def test_high_sinr_no_underflow(self, device, precision, per_stream):
+        """High SINR values should not underflow to sinr_eff_max_db."""
+        dtype = torch.float32 if precision == "single" else torch.float64
+        eesm = EESM(sinr_eff_max_db=50.0, precision=precision, device=device)
+
+        sinr_40db = db_to_lin(40.0, precision=precision).to(device)
+        sinr = torch.full((2, 2, 4, 3, 2), sinr_40db, dtype=dtype, device=device)
+        # Leave some resources unused on user 1, and all unused on user 2
+        sinr[:, 0, :, 1, :] = 0.0
+        sinr[:, :, :, 2, :] = 0.0
+
+        mcs = torch.zeros(2, 3, dtype=torch.int32, device=device)
+        sinr_eff = eesm(sinr, mcs, per_stream=per_stream)
+
+        rtol = 1e-5 if precision == "single" else 1e-12
+        torch.testing.assert_close(
+            sinr_eff[:, 0],
+            torch.full_like(sinr_eff[:, 0], sinr_40db),
+            rtol=rtol,
+            atol=0.0,
+        )
+        torch.testing.assert_close(
+            sinr_eff[:, 1],
+            torch.full_like(sinr_eff[:, 1], sinr_40db),
+            rtol=rtol,
+            atol=0.0,
+        )
+        torch.testing.assert_close(
+            sinr_eff[:, 2],
+            torch.zeros_like(sinr_eff[:, 2]),
+        )
+
+    def test_high_sinr_mixed_values(self, device):
+        """Mixed high SINR values compute finite effective SINR without underflow."""
+        eesm = EESM(sinr_eff_max_db=50.0, precision="single", device=device)
+        sinr_40db = db_to_lin(40.0, precision="single").to(device)
+        sinr_45db = db_to_lin(45.0, precision="single").to(device)
+
+        sinr = torch.full((1, 1, 2, 1, 1), sinr_40db, dtype=torch.float32, device=device)
+        sinr[..., 1, 0, 0] = sinr_45db
+        mcs = torch.zeros(1, 1, dtype=torch.int32, device=device)
+
+        sinr_eff = eesm(sinr, mcs)
+        beta = eesm.beta_tensor[0, 0]
+        # For two values [s1, s2] with s2 >> s1, effective SINR ≈ s1 + beta * log(2)
+        expected = -beta * (
+            torch.logsumexp(
+                torch.stack([-sinr_40db / beta, -sinr_45db / beta]), dim=0
+            )
+            - torch.log(torch.tensor(2.0, dtype=torch.float32, device=device))
+        )
+        torch.testing.assert_close(sinr_eff.squeeze(), expected, rtol=1e-5, atol=0.0)
