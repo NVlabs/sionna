@@ -389,12 +389,10 @@ class PHYAbstraction(Block):
     def bler_table(self) -> Dict:
         r"""`dict` (read-only): Collection of tables containing BLER values for
         different values of SNR, MCS table, MCS index and CB size.
-        ``bler_table['category'][cat]['index'][mcs_table_index]['MCS'][mcs]['CBS'][cb_size]``
-        contains the lists of BLER values.
+        ``bler_table['category'][cat]['index'][mcs_table_index]['MCS'][mcs]['CBS'][cb_size]['BLER']``
+        contains the list of BLER values.
         ``bler_table['category'][cat]['index'][mcs_table_index]['MCS'][mcs]['SNR_db']``
-        contains the list of SNR values.
-        ``bler_table['category'][cat]['index'][mcs_table_index]['MCS'][mcs]['EbN0_db']``
-        contains the list of :math:`E_b/N_0` values.
+        contains the corresponding SNR values in dB.
         """
         return self._bler_table
 
