@@ -718,3 +718,21 @@ class TestCDL:
             device=device,
         )
         assert cdl_a._has_los is False
+
+    def test_default_arrays_are_single_antenna(self, precision, device):
+        """Omitting ``ut_array``/``bs_array`` builds a single-antenna array."""
+        cdl = CDL(
+            model="A",
+            delay_spread=self.DELAY_SPREAD,
+            carrier_frequency=self.CARRIER_FREQUENCY,
+            direction="downlink",
+            precision=precision,
+            device=device,
+        )
+        assert cdl._tx_array.num_ant == 1
+        assert cdl._rx_array.num_ant == 1
+        a, tau = cdl(batch_size=1, num_time_steps=1, sampling_frequency=1.0)
+        assert a.shape[1] == 1  # num_rx
+        assert a.shape[2] == 1  # num_rx_ant
+        assert a.shape[3] == 1  # num_tx
+        assert a.shape[4] == 1  # num_tx_ant
