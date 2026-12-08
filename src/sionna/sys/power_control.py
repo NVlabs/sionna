@@ -12,13 +12,13 @@ from typing import Optional, Tuple, Union
 import torch
 
 from sionna._validation import check_scalar_range, check_tensor_range
-from sionna.phy import dtypes, config
+from sionna.phy import config, dtypes
 from sionna.phy.config import Precision
 from sionna.phy.utils import (
-    scalar_to_shaped_tensor,
-    lin_to_db,
-    dbm_to_watt,
     bisection_method,
+    dbm_to_watt,
+    lin_to_db,
+    scalar_to_shaped_tensor,
 )
 
 __all__ = ["open_loop_uplink_power_control", "downlink_fair_power_control"]
@@ -266,7 +266,9 @@ def downlink_fair_power_control(
     :param kwargs: Additional inputs for
         :func:`~sionna.phy.utils.bisection_method` used to compute the optimal
         power allocation, such as ``eps_x``, ``eps_y``, ``max_n_iter``,
-        ``step_expand``.
+        ``step_expand``. When neither tolerance is supplied, convergence
+        is measured relative to the power budget. Explicit tolerances
+        retain the bisection method's absolute units.
 
     :output tx_power: [..., num_ut], `torch.float`.
         Optimal total downlink power allocation :math:`r_u p_u^*` [Watt] for
@@ -386,18 +388,18 @@ def downlink_fair_power_control(
     # ------------------- #
     # Auxiliary functions #
     # ------------------- #
-    def kkt_fun(p, mu_inv, fairness_val, cq, num_resources):
+    def kkt_fun(p, mu_inv, fairness_val, cq, num_resources, power_scale):
         r"""
         Computes the Karush-Kuhn-Tucker (KKT) function, that must be 0 when the
         solution is optimal
         """
+        p = p * power_scale
         one = _scalar(1.0)
         fairness_t = _scalar(fairness_val)
         if fairness_val == 0:
             return cq * mu_inv.unsqueeze(-1) - (one + p * cq)
-        else:
-            log_pow = torch.pow(num_resources * torch.log(one + p * cq), fairness_t)
-            return cq * mu_inv.unsqueeze(-1) - log_pow * (one + p * cq)
+        log_pow = torch.pow(num_resources * torch.log(one + p * cq), fairness_t)
+        return cq * mu_inv.unsqueeze(-1) - log_pow * (one + p * cq)
 
     def get_p_star_mu(mu_inv, fairness_val, cq, num_resources):
         """
@@ -412,8 +414,8 @@ def downlink_fair_power_control(
         else:
             p_star_mu, _ = bisection_method(
                 kkt_fun,
-                p_left,
-                p_right,
+                p_left / power_scale,
+                p_right / power_scale,
                 expand_to_right=False,
                 expand_to_left=False,
                 regula_falsi=False,
@@ -421,8 +423,10 @@ def downlink_fair_power_control(
                 fairness_val=fairness_val,
                 cq=cq,
                 num_resources=num_resources,
+                power_scale=power_scale,
                 precision=precision,
-                **kwargs)
+                **inner_options)
+            p_star_mu = p_star_mu * power_scale
         return p_star_mu
 
     def constraint_slackness(mu_inv, fairness_val, cq, num_resources, max_power_bs_val):
@@ -478,7 +482,7 @@ def downlink_fair_power_control(
     # ------------ #
     # Check inputs #
     # ------------ #
-    if not (fairness >= 0):
+    if not fairness >= 0:
         raise ValueError("fairness parameter must be non-negative")
 
     # ----------------- #
@@ -506,6 +510,18 @@ def downlink_fair_power_control(
         _scalar(0.0),
         p_right)
 
+    power_scale = 1.0
+    inner_options = outer_options = kwargs
+    if "eps_x" not in kwargs and "eps_y" not in kwargs:
+        # Search over each user's share of the budget in the inner solve.
+        power_scale = torch.where(p_right > 0, p_right, _scalar(1.0))
+        inner_options = dict(kwargs, eps_x=1e-6, eps_y=0.0)
+
+        # Stop the outer solve on the relative budget residual. The
+        # multiplier interval has different units for different fairness.
+        budget_scale = torch.where(max_power_bs > 0, max_power_bs, _scalar(1.0))
+        outer_options = dict(kwargs, eps_x=0.0, eps_y=1e-5 * budget_scale)
+
     # (Soft) min/max value of Lagrangian multiplier inverse mu^-1
     # Represents the "water level" for fairness=0
     # [...]
@@ -530,7 +546,7 @@ def downlink_fair_power_control(
         num_resources=num_allocated_re,
         max_power_bs_val=max_power_bs,
         precision=precision,
-        **kwargs)
+        **outer_options)
 
     # ---------------------- #
     # Optimal transmit power #
@@ -552,5 +568,4 @@ def downlink_fair_power_control(
 
     if return_lagrangian:
         return tx_power, utility, mu_inv_star
-    else:
-        return tx_power, utility
+    return tx_power, utility

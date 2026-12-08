@@ -4,12 +4,10 @@
 #
 """Unit tests for sionna.sys.power_control"""
 
-import numpy as np
 import pytest
 import torch
 
-from sionna.phy import config
-from sionna.phy.utils import dbm_to_watt, lin_to_db, db_to_lin
+from sionna.phy.utils import db_to_lin, dbm_to_watt
 from sionna.sys import downlink_fair_power_control, open_loop_uplink_power_control
 
 
@@ -88,6 +86,29 @@ class TestPowerControl:
 
         # Check that power is non-negative
         assert (tx_power >= 0).all()
+
+    @pytest.mark.parametrize("fairness", [0.0, 1.0, 2.0])
+    @pytest.mark.parametrize("bs_max_power_dbm", [10.0, 56.0])
+    def test_downlink_fair_power_control_budget(
+        self, device, precision, fairness, bs_max_power_dbm
+    ):
+        """Default tolerances should enforce the budget at both power scales."""
+        rdtype = torch.float32 if precision == "single" else torch.float64
+        pathloss = torch.tensor([1e7, 1e8, 1e9], dtype=rdtype, device=device)
+        num_re = torch.tensor([512, 512, 512], device=device)
+        noise = 1.380649e-23 * 294 * 30e3
+        budget = dbm_to_watt(bs_max_power_dbm, precision=precision, device=device)
+
+        tx_power, _ = downlink_fair_power_control(
+            pathloss,
+            noise,
+            num_re,
+            bs_max_power_dbm=bs_max_power_dbm,
+            fairness=fairness,
+            precision=precision,
+        )
+
+        torch.testing.assert_close(tx_power.sum(), budget, rtol=1e-3, atol=0.0)
 
     def test_downlink_fair_power_control_reference(self, device, precision):
         """Check total power, lower bounds, KKT conditions, and utility."""
