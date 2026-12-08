@@ -64,8 +64,9 @@ class ViterbiDecoder(Block):
         Tensor containing the (noisy) channel output symbols where ``n``
         denotes the codeword length.
 
-    :output output: [..., rate \* n], `torch.float`.
-        Binary tensor containing the estimates of the information bit tensor.
+    :output output: [..., rate \* n] or [..., n], `torch.float`.
+        Binary tensor containing the estimates of the information bit tensor
+        if ``return_info_bits`` is `True`, otherwise of the codeword bits.
 
     .. rubric:: Notes
 
@@ -473,6 +474,8 @@ class ViterbiDecoder(Block):
             msghat = msghat[..., :self._k]
             output = msghat.to(self.dtype)
         else:
+            # Map each decoded output symbol to its conv_n codeword bits
+            cwhat = int2bin(cwhat, self._conv_n).reshape(batch_size, -1)
             output = cwhat.to(self.dtype)
 
         output_reshaped = output.reshape(output_shape)
