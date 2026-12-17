@@ -39,7 +39,7 @@ OPTIONS
 
 .. option:: --source <path>
 
-    Specify the root directory of Sionna Research Kit. This will be used to locate the required kernel config options. Default is the current directory.
+    Specify the root directory of Sionna Research Kit. This will be used to locate the required kernel config options. The default is the repository root inferred from the script location.
 
 .. option:: --l4t-version <version>
 
@@ -70,10 +70,10 @@ EXAMPLES
 
 .. code-block:: bash
 
-    ./build-custom-kernel.sh
-    ./build-custom-kernel.sh --dry-run
-    ./build-custom-kernel.sh --clean --verbose ./ext/l4t
-    ./build-custom-kernel.sh --force --l4t-version 36.4.3
+    ./scripts/build-custom-kernel.sh
+    ./scripts/build-custom-kernel.sh --dry-run
+    ./scripts/build-custom-kernel.sh --clean --verbose ./ext/l4t
+    ./scripts/build-custom-kernel.sh --force --l4t-version 36.4.3
 
 SEE ALSO
 ========

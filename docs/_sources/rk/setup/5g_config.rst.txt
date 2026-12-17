@@ -5,17 +5,13 @@ This section explains how to configure the bandwidth, carrier frequency, and oth
 
 The 5G network parameters are configured through the ``gnb.XXX.conf`` files. We provide several pre-configured files for common setups, but you can customize them for your needs.
 
-.. note::
-
-    For performance reasons, we recommend using either the configuration file with 24 or 51 PRBs.
-
 The configuration files are located in the ``sionna-rk/config`` directory.
 Most configurations are shared between different setups, these can be found in the ``sionna-rk/config/common`` directory:
 
 * ``gnb.***.conf``: gNB configuration file
 * ``sys_config.yaml``: OAI CN configuration file
-* ``nrue_uicc.conf``: NRUE UICC configuration file (relevant for software-defined UEs)
-* ``docker-compose.override.yml.template``: Custom overrides for the docker-compose file (e.g. to enable debugging tools)
+* ``nrue.uicc.conf``: NRUE UICC configuration file (relevant for software-defined UEs)
+* ``docker-compose.override.yaml``: Custom overrides for the Docker Compose file (e.g. to enable debugging tools)
 * ``oai_db.sql``: database with all registered UEs
 
 See `OpenAirInterface5G documentation <https://openairinterface-docs-5b3d70.eurecom.io/>`_ for further details about the configuration files.
@@ -41,7 +37,7 @@ These variables are stored in the ``.env`` file and include the following variab
 
 * ``USRP_SERIAL``: Serial number of the USRP device
 * ``USRP_SERIAL_UE``: Serial number of the USRP device for the UE (only for software-defined UE)
-* ``GNB_CONFIG``: Path to the gNB configuration file
+* ``GNB_CONFIG``: Path to the gNB configuration file, selected by ``SRK_PRBS`` (24, 51 or 106)
 * ``GNB_EXTRA_OPTIONS``: Extra options for the gNB, e.g., library loader
 * ``GNB_THREAD_POOL``: Thread pool assignment for the gNB
 * ``UE_EXTRA_OPTIONS``: Extra options for the UE (only for software-defined UE), e.g., library loader
@@ -49,6 +45,8 @@ These variables are stored in the ``.env`` file and include the following variab
 * ``GNB_RF_OPTIONS``: gNB RF options for USRP or rfsim
 * ``UE_RF_OPTIONS``: UE RF options for USRP or rfsim
 * ``<XXX>_TAG``: Which docker images to use
+
+The provided configurations pin the OAI AMF, SMF, and UPF images to ``v2.2.2``. The traffic-generator image uses its fixed ``noble`` tag because that repository does not publish semantic version tags. Update these pins deliberately and test the complete core-network stack together.
 
 Note that the variables must be set before starting the Docker containers.
 

@@ -47,6 +47,8 @@
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"chtml": {"matchFontHeight": false}, "tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'rk/tutorials/neural_receiver/index';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
@@ -61,7 +63,7 @@
     <link rel="canonical" href="/sionna/rk/tutorials/neural_receiver/index.html" />
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Software-defined End-to-End 5G Network" href="../ue_emulator.html" />
+    <link rel="next" title="Link Adaptation Algorithms" href="../link_adaptation/index.html" />
     <link rel="prev" title="Part 2: GPU-Accelerated inference" href="../neural_demapper/accelerated_inference.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -503,10 +505,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../setup/sionna.html">Sionna Installation</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../../setup/first_call.html">Your First Call</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../setup/perf_test.html">Connect &amp; Test Performance</a></li>
-</ul>
-</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../setup/first_call.html">Your First Call</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../setup/scripts_reference.html">Documentation of Scripts</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../scripts/quickstart-oai.html">quickstart-oai.sh</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../scripts/quickstart-cn5g.html">quickstart-cn5g.sh</a></li>
@@ -521,7 +520,6 @@
 <li class="toctree-l3"><a class="reference internal" href="../../scripts/build-oai-images.html">build-oai-images.sh</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../scripts/get-config-changes.html">get-config-changes.sh</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../scripts/get-oai-changed-files.html">get-oai-changed-files.sh</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../scripts/get-oai-cn5g-changed-files.html">get-oai-cn5g-changed-files.sh</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../scripts/get-oai-cn5g-commit-versions.html">get-oai-cn5g-commit-versions.sh</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../scripts/get-oai-commit-versions.html">get-oai-commit-versions.sh</a></li>
 </ul>
@@ -532,10 +530,9 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../../tutorials.html">Tutorials</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../run_tutorials.html">Running the Tutorials</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../data_acquisition/index.html">Plugins &amp; Data Acquisition</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../ric_xapps/index.html">RAN Intelligent Controller (RIC) &amp; xApps</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../ldpc_cuda/index.html">GPU-Accelerated LDPC Decoding</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../ldpc_cuda/LDPC_background.html">Part 1: Background &amp; Python Reference Implementation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../ldpc_cuda/ldpc_cuda.html">Part 2: CUDA Implementation</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ldpc_srk_cuda/index.html">GPU-Accelerated LDPC Decoding</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ldpc_srk_cuda/LDPC_background.html">Part 1: Background &amp; Python Reference Implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ldpc_srk_cuda/ldpc_cuda.html">Part 2: CUDA Implementation</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../neural_demapper/index.html">Integration of a Neural Demapper</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -544,14 +541,16 @@
 </ul>
 </details></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">5G NR PUSCH Neural Receiver</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../ue_emulator.html">Software-defined End-to-End 5G Network</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../link_adaptation/index.html">Link Adaptation Algorithms</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../link_adaptation/oai-la/oai-la.html">OAI’s Link Adaptation Algorithm</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../link_adaptation/olla/olla.html">Inner &amp; Outer Loop Link Adaptation Algorithm (ILLA &amp; OLLA)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../link_adaptation/usage.html">Configuration and Usage</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ric_xapps/index.html">RAN Intelligent Controller (RIC) &amp; xApps</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../channel_emulation/channel_emulation.html">Real-time Channel Emulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ue_emulator.html">Software-defined End-to-End 5G Network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../agentic_rf_lab/Agentic_RF_Lab.html">Agentic RF Lab</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../debugging.html">Debugging &amp; Troubleshooting</a></li>
 </ul>
 </details></li>
@@ -625,56 +624,68 @@
 <a class="reference internal image-reference" href="../../../_images/tutorial_nrx_overview.png"><img alt="Neural Receiver Overview" src="../../../_images/tutorial_nrx_overview.png" style="width: 600px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 42 </span><span class="caption-text">Schematic overview of the Neural Receiver replacing the conventional receiver chain.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 44 </span><span class="caption-text">Schematic overview of the Neural Receiver replacing the conventional receiver chain.</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>This tutorial demonstrates the integration of a neural receiver <a class="reference internal" href="#wiesmayr2024" id="id1"><span>[Wiesmayr2024]</span></a> for the 5G NR Physical Uplink Shared Channel (PUSCH) into the Sionna Research Kit (see also <a class="reference internal" href="#cammerer2023" id="id2"><span>[Cammerer2023]</span></a> for related work on neural receivers for multi-user MIMO). The core idea is to replace the conventional physical layer receiver signal processing - specifically channel estimation, equalization, and demapping—with a single neural network. Unlike <em>classical</em> receivers, this architecture operates on an entire 5G NR slot, jointly processing the full OFDM time-frequency resource grid to reconstruct the transmitted bits. For comprehensive background on neural receivers, please refer to the <a class="reference external" href="https://nvlabs.github.io/sionna/phy/tutorials/Neural_Receiver.html">Sionna Neural Receiver Tutorial</a>.</p>
-<p>The architecture is designed to be robust and universal, capable of handling a wide range of channel conditions without overfitting to specific realizations. A key focus is real-time inference capability, targeting sub-1 ms inference latency (see <a class="reference internal" href="#wiesmayr2024" id="id3"><span>[Wiesmayr2024]</span></a> for details).</p>
-<p>The source code of the neural receiver is <a class="reference external" href="https://github.com/NVlabs/neural_rx">available online</a>. You can find more details on the NRX model architecture and training process in the <a class="reference external" href="https://github.com/NVlabs/neural_rx/blob/main/notebooks/jumpstart_tutorial.ipynb">Jumpstart Notebook</a>.</p>
+<p>This tutorial demonstrates the integration of a neural receiver <a class="reference internal" href="#wiesmayr2025" id="id1"><span>[Wiesmayr2025]</span></a> for the 5G NR Physical Uplink Shared Channel (PUSCH) into the Sionna Research Kit (see also <a class="reference internal" href="#cammerer2023" id="id2"><span>[Cammerer2023]</span></a> for related work on neural receivers for multi-user MIMO). The core idea is to replace the conventional physical layer receiver signal processing (channel estimation, equalization, and demapping) with a single neural network. Unlike <em>classical</em> receivers, this architecture operates on an entire 5G NR slot, jointly processing the full OFDM time-frequency resource grid to reconstruct the transmitted bits. For a comprehensive background on neural receivers, please refer to the <a class="reference external" href="https://nvlabs.github.io/sionna/phy/tutorials/notebooks/Neural_Receiver.html">Sionna Neural Receiver Tutorial</a>.</p>
+<p>The architecture is designed to be robust and universal, capable of handling a wide range of channel conditions without overfitting to specific realizations. A key focus is real-time inference capability, targeting sub-1 ms inference latency (see <a class="reference internal" href="#wiesmayr2025" id="id3"><span>[Wiesmayr2025]</span></a> for details).</p>
+<p>The source code of the neural receiver is <a class="reference external" href="https://github.com/NVlabs/neural_rx">available online</a> and included as the <code class="docutils literal notranslate"><span class="pre">ext/neural_rx</span></code> submodule. It is implemented in PyTorch. You can find more details on the NRX model architecture and training process in the <a class="reference external" href="https://github.com/NVlabs/neural_rx/blob/main/notebooks/jumpstart_tutorial.ipynb">Jumpstart Notebook</a>.</p>
 <section id="implementation-details">
 <h2>Implementation Details<a class="headerlink" href="#implementation-details" title="Link to this heading">#</a></h2>
 <p>The integration into the OAI stack follows similar concepts as the <a class="reference internal" href="../neural_demapper/index.html#neural-demapper"><span class="std std-ref">Integration of a Neural Demapper</span></a> tutorial. Please refer to that tutorial for an introduction to TensorRT integration and memory management. The main difference here is that we replace more substantial parts of the PUSCH pipeline, which adds complexity to the implementation.</p>
 <p>The neural receiver is integrated into the OpenAirInterface (OAI) stack via the <a class="reference external" href="https://github.com/OPENAIRINTERFACE/openairinterface5g/blob/develop/common/utils/DOC/loader.md">OAI Shared Library Loader</a>. The core logic resides in <a class="reference external" href="https://github.com/NVlabs/sionna-rk/blob/main/plugins/neural_receiver/src/runtime/trt_receiver.cpp">plugins/neural_receiver/src/runtime/trt_receiver.cpp</a>.</p>
-<p>We use TensorRT as the real-time inference engine. The TensorRT engine is built from the ONNX model using the <a class="reference external" href="https://github.com/NVlabs/neural_rx/blob/main/notebooks/real_time_nrx.ipynb">Real-Time Receiver Notebook</a>.</p>
+<p>We use TensorRT as the real-time inference engine. The TensorRT engine is built from the ONNX model <code class="docutils literal notranslate"><span class="pre">ext/neural_rx/onnx_models/nrx_oai.onnx</span></code> by <code class="docutils literal notranslate"><span class="pre">plugins/neural_receiver/scripts/build-trt-plans.sh</span></code>. The <a class="reference external" href="https://github.com/NVlabs/neural_rx/blob/main/notebooks/real_time_nrx.ipynb">Real-Time Receiver Notebook</a> explains the export and TensorRT deployment in more detail.</p>
 <p>The following list summarizes the key implementation aspects:</p>
 <ul class="simple">
-<li><p><strong>Slot-Based Processing</strong>: Unlike the default OAI PUSCH processing which operates per OFDM symbol, the neural receiver overrides this behavior to process an entire slot at once. This mechanism is implemented in <a class="reference external" href="https://github.com/NVlabs/sionna-rk/blob/main/patches/openairinterface5g/openair1/PHY/NR_UE_TRANSPORT/nr_ulsch_demodulation.c">nr_ulsch_demodulation.c</a>.</p></li>
-<li><p><strong>Fixed Input Dimensions</strong>: To avoid the latency penalties associated with dynamic shape reallocation in TensorRT, we fix the number of Physical Resource Blocks (PRBs) to 24. If the scheduled number of PRBs is smaller than the configured maximum, the input is padded. For more than 24 PRBs, the receiver operates on tiles of 24 PRBs.</p></li>
-<li><p><strong>Zero-Copy Memory</strong>: Data transfer between the CPU (OAI stack) and GPU (Neural Receiver) leverages unified memory to avoid memcopy bottlenecks. This is important for low-latency inference.</p></li>
+<li><p><strong>Slot-Based Processing</strong>: Unlike the default OAI PUSCH processing which operates per OFDM symbol, the neural receiver overrides this behavior to process an entire slot at once. This mechanism is implemented in <code class="docutils literal notranslate"><span class="pre">openair1/PHY/NR_TRANSPORT/nr_ulsch_demodulation.c</span></code> of the OAI gNB (see <a class="reference external" href="https://github.com/NVlabs/sionna-rk/blob/main/patches/openairinterface5g.patch">patches/openairinterface5g.patch</a>).</p></li>
+<li><p><strong>Fixed Input Dimensions</strong>: To avoid the latency penalties associated with dynamic shape reallocation in TensorRT, the neural receiver operates on blocks of 24 Physical Resource Blocks (PRBs). Allocations smaller than 24 PRBs are padded to one block. For more than 24 PRBs, the allocation is split into blocks of 24 PRBs, which are processed as one batched inference; the last block is aligned to the end of the allocation and may overlap its predecessor. The TensorRT plan has static optimization profiles for the block counts of the provided 24, 51 and 106 PRB configurations and a dynamic profile for all other widths.</p></li>
+<li><p><strong>Unified Memory</strong>: Data is exchanged between the CPU (OAI stack) and the GPU (Neural Receiver) via pinned memory that both can access. This avoids explicit host-to-device transfers, which is important for low-latency inference.</p></li>
 <li><p><strong>CUDA Acceleration</strong>: Custom CUDA kernels handle data pre-processing and post-processing to further minimize latency (e.g., converting input symbols to float16 and output LLRs to int16).</p></li>
-<li><p><strong>Single-User Processing</strong>: Though the neural receiver is designed to support multi-user MIMO, we limit this tutorial to single-user processing.</p></li>
+<li><p><strong>Single-User Processing</strong>: Though the neural receiver is designed to support multi-user MIMO, we limit this tutorial to single-user processing with a single receive antenna.</p></li>
 </ul>
-<p>Note that for compatibility with the OAI shapes, we have slightly modified the tensor shapes in the neural receiver repository and, thus, checkout the <code class="docutils literal notranslate"><span class="pre">srk</span></code> branch of the neural receiver repository. This is not strictly necessary, but it simplifies the integration.</p>
+<p>The ONNX model uses the Aerial-compatible interface of the neural receiver repository: separate real and imaginary tensors for the received slot (<code class="docutils literal notranslate"><span class="pre">received_real</span></code>, <code class="docutils literal notranslate"><span class="pre">received_imag</span></code>) and for the least-squares channel estimates at the DMRS positions (<code class="docutils literal notranslate"><span class="pre">ls_channel_real</span></code>, <code class="docutils literal notranslate"><span class="pre">ls_channel_imag</span></code>), the active users, and the DMRS symbol and subcarrier indices. The output <code class="docutils literal notranslate"><span class="pre">llrs</span></code> follows the OAI convention <span class="math notranslate nohighlight">\(\log(P(b=0)/P(b=1))\)</span>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The ONNX export pipeline in <code class="docutils literal notranslate"><span class="pre">ext/neural_rx</span></code> requires a separate Python environment with <strong>Sionna 0.18</strong> and <strong>TensorFlow 2.15</strong> (see <code class="docutils literal notranslate"><span class="pre">ext/neural_rx/requirements.txt</span></code>). Pre-exported ONNX and TensorRT plan files are provided in <code class="docutils literal notranslate"><span class="pre">plugins/neural_receiver/models/</span></code>; re-export is only needed if you retrain the model or change the PRB configuration.</p>
+<p>The pre-exported ONNX model is included in the <code class="docutils literal notranslate"><span class="pre">ext/neural_rx</span></code> submodule. TensorRT plan files are stored in <code class="docutils literal notranslate"><span class="pre">plugins/neural_receiver/models/</span></code>.</p>
+<p>Re-export is only needed if you retrain the model or change the block size of 24 PRBs. It requires Python 3.11 or newer and runs in the Sionna Research Kit environment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>ext/neural_rx
+neural-rx<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--profile<span class="w"> </span>aerial<span class="w"> </span>--n-size-bwp<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--config<span class="w"> </span>ext/neural_rx/config/nrx_oai.cfg<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--checkpoint<span class="w"> </span>ext/neural_rx/weights/pretrained/nrx_oai.safetensors<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>ext/neural_rx/onnx_models/nrx_oai.onnx
+</pre></div>
+</div>
 </div>
 </section>
 <section id="running-the-neural-receiver">
 <h2>Running the Neural Receiver<a class="headerlink" href="#running-the-neural-receiver" title="Link to this heading">#</a></h2>
-<p>To enable the neural receiver in the gNB, configure the shared library loader to use the <code class="docutils literal notranslate"><span class="pre">_neural_rx</span></code> version of the receiver plugin by updating the <code class="docutils literal notranslate"><span class="pre">GNB_EXTRA_OPTIONS</span></code> in the corresponding <code class="docutils literal notranslate"><span class="pre">.env</span></code> file:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">GNB_EXTRA_OPTIONS</span><span class="o">=</span><span class="s2">"--loader.receiver.shlibversion _neural_rx --MACRLCs.[0].dl_max_mcs 10 --MACRLCs.[0].ul_max_mcs 10"</span>
+<p>To enable the neural receiver in the gNB, configure the shared library loader to use the <code class="docutils literal notranslate"><span class="pre">_trt</span></code> version of the receiver plugin by updating the <code class="docutils literal notranslate"><span class="pre">GNB_EXTRA_OPTIONS</span></code> in the corresponding <code class="docutils literal notranslate"><span class="pre">.env</span></code> file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">GNB_EXTRA_OPTIONS</span><span class="o">=</span><span class="s2">"--loader.receiver.shlibversion _neural_rx --MACRLCs.[0].ul_max_mcs 10"</span>
 </pre></div>
 </div>
-<p>As our receiver implementation is limited to 16-QAM, we limit the uplink MCS such that only 16-QAM is used. An extension to other modulations is possible but requires careful interfacing with the OAI stack.</p>
-<p>When the gNB starts, it will now automatically load <code class="docutils literal notranslate"><span class="pre">libreceiver_neural_rx.so</span></code> which runs the TensorRT engine.</p>
+<p>Our receiver implementation is limited to single-layer 16-QAM, so we cap the uplink MCS at 10 to exclude higher modulation orders. Slots with another modulation order, more than one layer, or without exactly three DMRS symbols, fall back to the OAI receiver. An extension to other modulations is possible but requires careful interfacing with the OAI stack.</p>
+<p>When the gNB starts, it will now automatically load <code class="docutils literal notranslate"><span class="pre">libreceiver_trt.so</span></code> which runs the TensorRT engine.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The default model is exported for 24 PRBs. We recommend to use a compatible gNB configuration. The provided config: <code class="docutils literal notranslate"><span class="pre">GNB_CONFIG=&quot;../common/gnb.sa.band78.24prbs.conf&quot;</span></code> is compatible with the default model.
-Alternatively, you can re-export the model for a different number of PRBs and re-compile the receiver plugin (MAX_BLOCK_LEN is currently hardcoded in the receiver plugin).</p>
+<p>The receiver processes 24 PRBs in one block, 51 PRBs in three blocks
+and 106 PRBs in five blocks. A single block has the lowest inference
+latency. At 106 PRBs, inference may not keep up with real time.</p>
 </div>
-<p>Start the system and wait for the gNB to start.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./scripts/start_system.sh<span class="w"> </span>rfsim
+<p>On Orin, keep the installer default of 24 PRBs. On other platforms, start
+with 51 PRBs. Wait for the gNB to start.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Orin</span>
+<span class="nv">SRK_PRBS</span><span class="o">=</span><span class="m">24</span><span class="w"> </span>./scripts/start_system.sh<span class="w"> </span>rfsim
+<span class="c1"># Other platforms: SRK_PRBS=51 ./scripts/start_system.sh rfsim</span>
 </pre></div>
 </div>
-<p>In the gNB log, you can now see the NRX statistics, e.g. the number of inferences per second, the number of PRBs processed per second, and the latency of the inference. Note that this requires traffic to be scheduled on the PUSCH, i.e., run iperf3 on the UE side.</p>
+<p>In the gNB log, you can now see the NRX statistics, e.g. the number of inferences per second, the number of PRBs processed per second, and the latency of the inference. Note that this requires traffic to be scheduled on the PUSCH, i.e., an uplink iperf3 session (see <a class="reference internal" href="../run_tutorials.html#run-tutorials"><span class="std std-ref">Running the Tutorials</span></a>).</p>
 <p>You are now ready to design, train, and deploy your own neural receiver!</p>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <div role="list" class="citation-list">
-<div class="citation" id="wiesmayr2024" role="doc-biblioentry">
-<span class="label"><span class="fn-bracket">[</span>Wiesmayr2024<span class="fn-bracket">]</span></span>
+<div class="citation" id="wiesmayr2025" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Wiesmayr2025<span class="fn-bracket">]</span></span>
 <span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id3">2</a>)</span>
 <p>R. Wiesmayr, S. Cammerer, F. Aït Aoudia, J. Hoydis, J. Zakrzewski, and A. Keller, <a class="reference external" href="https://arxiv.org/abs/2409.02912">“Design of a Standard-Compliant Real-Time Neural Receiver for 5G NR”</a>
 in <em>Proc. IEEE International Conference on Machine Learning for Communication and Networking (ICMLCN)</em>, pp. 1-6, 2025.</p>
@@ -708,11 +719,11 @@ IEEE GC Wkshps, 2023.</p>
       </div>
     </a>
     <a class="right-next"
-       href="../ue_emulator.html"
+       href="../link_adaptation/index.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Software-defined End-to-End 5G Network</p>
+        <p class="prev-next-title">Link Adaptation Algorithms</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

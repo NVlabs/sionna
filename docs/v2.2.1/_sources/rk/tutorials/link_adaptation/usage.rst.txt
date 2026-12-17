@@ -29,19 +29,26 @@ A plugin variant is loaded by setting ``GNB_EXTRA_OPTIONS`` in the ``.env`` file
 
 The OLLA variants rely on pre-computed data bundled in ``plugins/link_adaptation/data/AWGN_results/``: simple OLLA reads raw BLER-vs-SNR tables (one ``mcs*_awgn_5G.csv`` per MCS), while advanced OLLA reads sigmoid-fit parameters from ``bler_sigma_fit.csv``. Both are mounted automatically via the ``plugins`` volume — no manual configuration is needed.
 
+.. note::
+
+   Advanced OLLA currently supports PDSCH MCS tables 1 and 2. MCS table 3 is intentionally unsupported; if configured, the plugin logs an error and retains the UE's current MCS rather than applying thresholds from a different table.
+
 Start the system and verify the plugin loaded:
 
 .. code-block:: bash
 
    ./scripts/start_system.sh rfsim   # or b200 for over-the-air
-   docker compose logs oai-gnb | grep "link_adaptation"
+   docker logs oai-gnb 2>&1 | grep "link adaptation"
 
-You should see ``[LOADER] library liblink_adaptation_olla.so successfully loaded``.
+For the OLLA variants, you should see ``Initializing SNR-based OLLA link adaptation module``.
 
 Data Collection
 ---------------
 
-The logging and OLLA variants write CSV statistics files to ``/opt/oai-gnb/plugins/link_adaptation/`` inside the container, which maps to ``plugins/link_adaptation/`` on the host via the ``plugins`` bind mount. The exact columns depend on the variant: ``_log`` and ``_mcs_hist_log`` write BLER-window / scheduling counters, while the OLLA variants additionally record reported and effective SNR plus per-UE ACK/NACK counts. The ``_mcs_hist_*`` variants include an RNTI column.
+The logging and OLLA variants write CSV statistics files to ``/opt/oai-gnb/plugins/link_adaptation/`` inside the container, which maps to ``plugins/link_adaptation/`` on the host via the ``plugins`` bind mount.
+All variants write ``link_adaptation_stats_out.csv`` with one row per MCS decision: timestamp, frame, maximum, old and new MCS, and the average BLER.
+The ``_log`` and ``_olla`` variants add the scheduling counters (``num_dl_sched``, ``num_dl_retx``) and write a second file ``link_adaptation_stats_in.csv`` with the inputs of the decision.
+The ``_mcs_hist_*`` variants add the ACK/NACK counts instead (``num_acks``, ``num_nacks``, ``ack_tb``). The OLLA variants additionally record the reported and the effective SNR and include an RNTI column. The files are overwritten whenever the gNB starts.
 
 Evaluation
 ----------

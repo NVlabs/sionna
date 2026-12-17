@@ -849,9 +849,15 @@
         <span class="c1"># Get edge indices (same logic as in LDPCBPDecoder)</span>
         <span class="n">cn_idx</span><span class="p">,</span> <span class="n">vn_idx</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">pcm_sparse</span><span class="p">)</span>
 
-        <span class="c1"># Sort by VN index (for VN-padded format)</span>
-        <span class="n">idx_vn_sorted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">vn_idx</span><span class="p">)</span>
-        <span class="n">vn_idx_sorted</span> <span class="o">=</span> <span class="n">vn_idx</span><span class="p">[</span><span class="n">idx_vn_sorted</span><span class="p">]</span>
+        <span class="c1"># Sort edges by VN index such that the edge (and weight) indexing</span>
+        <span class="c1"># is identical to the LDPCBPDecoder</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">vn_idx</span><span class="p">)</span>
+        <span class="n">cn_idx</span> <span class="o">=</span> <span class="n">cn_idx</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+        <span class="n">vn_idx</span> <span class="o">=</span> <span class="n">vn_idx</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+
+        <span class="c1"># Edges are already VN-sorted (for VN-padded format)</span>
+        <span class="n">idx_vn_sorted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">vn_idx</span><span class="p">))</span>
+        <span class="n">vn_idx_sorted</span> <span class="o">=</span> <span class="n">vn_idx</span>
 
         <span class="c1"># Sort by CN index (for CN-padded format)</span>
         <span class="n">idx_cn_sorted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">cn_idx</span><span class="p">)</span>

@@ -29,4 +29,4 @@ EXAMPLES
 
 .. code-block:: bash
 
-    get-oai-cn5g-commit-versions.sh ./ext/oai-cn5g-fed
+    ./scripts/get-oai-cn5g-commit-versions.sh ./ext/oai-cn5g-fed

@@ -17,8 +17,12 @@ The installation guide aims to be self-contained. However, the following resourc
    This is also achieved using the script ``scripts/install-usrp.sh``
 
 .. note::
+   Sionna Research Kit pins UHD ``v4.11.0.0`` for host and container builds.
+   This version has been validated with the USRP B210.
+
+.. note::
    If you wish to install a specific UHD version, use the ``--branch`` option
-   with the install script (e.g., ``./install-usrp.sh --branch v4.6.0.0``),
+   with the install script (e.g., ``./install-usrp.sh --branch v4.8.0.0``),
    or with the git clone command below. Also, ensure the ``UHD_VERSION`` variable in
    ``ext/openairinterface5g/docker/Dockerfile.base.ubuntu.cuda`` is updated
    to match the version installed on the host.
@@ -33,10 +37,16 @@ We need to install the following packages to build the UHD driver.
    sudo apt-get install \
        autoconf automake build-essential ccache cmake cpufrequtils \
        doxygen ethtool g++ git inetutils-tools libboost-all-dev \
-       libncurses5 libncurses5-dev libusb-1.0-0 libusb-1.0-0-dev \
+       libgrpc++-dev libprotobuf-dev protobuf-compiler-grpc \
+       libncurses6 libncurses-dev libusb-1.0-0 libusb-1.0-0-dev \
        libusb-dev python3-dev python3-mako python3-numpy python3-requests \
-       python3-scipy python3-setuptools python3-ruamel.yaml ninja-build
+       python3-grpcio python3-scipy python3-setuptools \
+       python3-ruamel.yaml ninja-build
 
+.. note::
+   On Ubuntu 22.04, replace ``libncurses6 libncurses-dev`` with
+   ``libncurses5 libncurses5-dev``. The installation script selects the
+   appropriate packages automatically.
 
 .. note::
    DPDK support is disabled by default.
@@ -51,7 +61,7 @@ Get source code:
 
 .. code-block:: bash
 
-   git clone https://github.com/EttusResearch/uhd.git
+   git clone --branch v4.11.0.0 --depth 1 https://github.com/EttusResearch/uhd.git
    cd uhd/host
 
 Configure and build:
@@ -110,7 +120,7 @@ Search for UHD devices:
 
    uhd_find_devices
 
-   [INFO] [UHD] linux; GNU C++ version 14.1.1 20240720; Boost_108300; UHD_4.7.0.0-0-ga5ed1872
+   [INFO] [UHD] linux; GNU C++ version 13.3.0; Boost_108300; UHD_4.11.0.HEAD-0-g0d7ed3b1
    --------------------------------------------------
    -- UHD Device 0
    --------------------------------------------------
@@ -129,7 +139,7 @@ Get device details:
 
    sudo uhd_usrp_probe
 
-   [INFO] [UHD] linux; GNU C++ version 14.1.1 20240720; Boost_108300; UHD_4.7.0.0-0-ga5ed1872
+   [INFO] [UHD] linux; GNU C++ version 13.3.0; Boost_108300; UHD_4.11.0.HEAD-0-g0d7ed3b1
    [INFO] [B200] Loading firmware image: /usr/local/share/uhd/images/usrp_b200_fw.hex...
    ...
    [INFO] [B200] Actually got clock rate 16.000000 MHz.
@@ -156,7 +166,7 @@ And run a final performance test:
 
    /usr/local/lib/uhd/examples/benchmark_rate --rx_rate 10e6 --tx_rate 10e6
 
-   [INFO] [UHD] linux; GNU C++ version 14.1.1 20240720; Boost_108300; UHD_4.7.0.0-0-ga5ed1872
+   [INFO] [UHD] linux; GNU C++ version 13.3.0; Boost_108300; UHD_4.11.0.HEAD-0-g0d7ed3b1
    ...
    Benchmark rate summary:
    Num received samples:     100235043

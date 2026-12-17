@@ -13,7 +13,6 @@ SYNOPSIS
 
     quickstart-cn5g.sh
         [-h|--help]
-        [--arch (x86|arm64)]
         [--branch <branchname>]
         [--clean]
         [--debug]
@@ -27,30 +26,26 @@ DESCRIPTION
 
 Start from scratch and perform the steps needed to end with a set of working Docker images for the 5G Core Network. The images can then be started using one of the provided configurations using the start-system script.
 
-The script clones the OpenAirInterface Core Network Federated repository, applies patches if needed, and calls Docker to build the images.
+The script clones the OpenAirInterface Core Network Federated repository, synchronizes its components, and calls Docker to build the images directly from the upstream sources.
 
 OPTIONS
 =======
 
 .. option:: --source <kit-rootdir>
 
-    Specify the root directory of Sionna Research Kit. This will be used to locate the required patches for the Core Network. Default is the current directory.
+    Specify the root directory of Sionna Research Kit. This is used to locate the Core Network image build script. The default is the repository root inferred from the script location.
 
 .. option:: --dest <oai-cn5g-fed_dir>
 
-    Specify the destination directory for the Core Network code. Code will be cloned and patched here. Default is ``ext/oai-cn5g-fed``.
+    Specify the destination directory for the Core Network code. Code will be cloned here. Default is ``ext/oai-cn5g-fed``.
 
 .. option:: --branch <branchname>
 
-    Specify the branch/version to checkout. Default is ``v2.1.0-1.2``.
+    Specify the branch/version to checkout. Default is ``v2.2.2``.
 
 .. option:: --tag <tagname>
 
-    Use <tagname> for the created Docker images. Default is the branch name.
-
-.. option:: --arch (x86|arm64)
-
-    The variant of the Docker images to build. ``x86`` targets x86_64 systems. ``arm64`` targets ARM64 platforms. Default is to auto-detect from system architecture.
+    Use <tagname> for the core network function images. Default is the selected source branch, currently ``v2.2.2``. The traffic-generator image uses ``noble``.
 
 .. option:: --clean
 
@@ -58,7 +53,7 @@ OPTIONS
 
 .. option:: --no-build
 
-    Skip the build step of the Docker images. Only clone and patch the repository.
+    Skip the build step of the Docker images. Only clone and synchronize the repository.
 
 .. option:: --debug
 
@@ -73,10 +68,9 @@ EXAMPLES
 
 .. code-block:: bash
 
-    ./quickstart-cn5g.sh
-    ./quickstart-cn5g.sh --clean
-    ./quickstart-cn5g.sh --clean --arch arm64
-    ./quickstart-cn5g.sh --branch v2.1.0-1.2 --tag latest
+    ./scripts/quickstart-cn5g.sh
+    ./scripts/quickstart-cn5g.sh --clean
+    ./scripts/quickstart-cn5g.sh --branch v2.2.2 --tag v2.2.2
 
 SEE ALSO
 ========

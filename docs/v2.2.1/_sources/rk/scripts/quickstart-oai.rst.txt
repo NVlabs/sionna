@@ -15,6 +15,7 @@ SYNOPSIS
         [--use-existing]
         [--debug]
         [--no-build]
+        [--skip-flexric-patch]
         [--tag <tagname>]
         [--oai-version <version>]
         [--ci]
@@ -26,14 +27,14 @@ DESCRIPTION
 
 Perform the steps needed to end with a set of working Docker images for OpenAirInterface. The images can then be started using one of the provided configurations using the start-system script.
 
-By default, the script clones the OpenAirInterface repository at the specified version, applies patches from the Sionna Research Kit, and calls Docker to build the images. It can instead build from an existing OpenAirInterface checkout.
+By default, the script clones the OpenAirInterface repository at the specified version, applies patches from the Sionna Research Kit to OpenAirInterface and FlexRIC, and calls Docker to build the images. It can instead build from an existing OpenAirInterface checkout.
 
 OPTIONS
 =======
 
 .. option:: --source <kit-rootdir>
 
-    Specify the root directory of Sionna Research Kit. This will be used to locate the required patches for OpenAirInterface. Default is the current directory.
+    Specify the root directory of Sionna Research Kit. This will be used to locate the required patches for OpenAirInterface. The default is the repository root inferred from the script location.
 
 .. option:: --dest <openairinterface5g_dir>
 
@@ -41,11 +42,11 @@ OPTIONS
 
 .. option:: --use-existing
 
-    Use the existing OpenAirInterface checkout at ``--dest`` instead of cloning and patching a repository. The destination must be a valid OpenAirInterface Git checkout. This option cannot be used with ``--clean``. The ``--oai-version`` option does not apply when using an existing checkout.
+    Use the existing OpenAirInterface checkout at ``--dest`` instead of cloning and patching a repository. The destination must be a valid OpenAirInterface Git checkout. This option cannot be used with ``--clean``. The ``--oai-version`` option does not apply when using an existing checkout. The OpenAirInterface patch is not applied, but the FlexRIC patch is, unless ``--skip-flexric-patch`` is given.
 
 .. option:: --oai-version <version>
 
-    Specify the OAI version/branch to checkout. Default is ``2025.w34``.
+    Specify the OAI version/branch to checkout. Default is ``2026.w49``.
 
 .. option:: --tag <tagname>
 
@@ -58,6 +59,10 @@ OPTIONS
 .. option:: --no-build
 
     Skip the build step of the Docker images.
+
+.. option:: --skip-flexric-patch
+
+    Don't apply the Sionna Research Kit patch to the FlexRIC submodule. By default, the patch is applied after the submodules are initialized, unless it is already applied; if ``patches/flexric.patch`` doesn't exist, this step is skipped. Without it, the Python xApp SDK of the FlexRIC version in OpenAirInterface 2026.w49 can't be loaded, so the RIC xApps don't work.
 
 .. option:: --debug
 
@@ -76,11 +81,11 @@ EXAMPLES
 
 .. code-block:: bash
 
-    ./quickstart-oai.sh
-    ./quickstart-oai.sh --clean
-    ./quickstart-oai.sh --clean --tag experimental
-    ./quickstart-oai.sh --oai-version 2025.w34 --no-build
-    ./quickstart-oai.sh --use-existing --dest ./ext/openairinterface5g
+    ./scripts/quickstart-oai.sh
+    ./scripts/quickstart-oai.sh --clean
+    ./scripts/quickstart-oai.sh --clean --tag experimental
+    ./scripts/quickstart-oai.sh --oai-version 2026.w49 --no-build
+    ./scripts/quickstart-oai.sh --use-existing --dest ./ext/openairinterface5g
 
 SEE ALSO
 ========

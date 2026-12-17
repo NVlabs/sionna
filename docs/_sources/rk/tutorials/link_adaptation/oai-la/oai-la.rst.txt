@@ -19,9 +19,9 @@ The OAI-LA algorithm operates on a simple threshold-based principle:
 
   - Increments MCS if BLER < lower threshold (requires at least 4 DL
     transmissions since the last update)
-  - Decrements MCS if BLER > upper threshold, with a floor at MCS 6
-  - Decrements MCS if fewer than 4 DL transmissions were scheduled
-    (inactivity guard, with a floor at MCS 9)
+  - Decrements MCS if BLER > upper threshold
+  - Keeps the MCS between ``dl_min_mcs`` and ``dl_max_mcs`` (gNB ``MACRLCs``
+    configuration, 0 and 28 by default); each UE starts at MCS 6
 - *Stability Constraints*: Updates the MCS at most every ``BLER_UPDATE_FRAME``
   frames (10 by default) to avoid reacting to transient statistics
 - *Channel Quality Indicator (CQI) Feedback*: Uses CQI reports from CSI-RS to determine the maximum allowable MCS, enabling rapid MCS reduction when channel conditions degrade
@@ -54,7 +54,7 @@ The main MCS selection logic is implemented in the ``link_adaptation_get_mcs_fro
 MAC Plugin Infrastructure
 -------------------------
 
-We leverage OAI's `dynamic library loading mechanism <https://github.com/OPENAIRINTERFACE/openairinterface5g/blob/develop/common/utils/DOC/loader.md>`_ to support multiple algorithm variants and incremental builds. This enables runtime selection of different link adaptation algorithms without recompilation.
+We leverage OAI's `dynamic library loading mechanism <https://github.com/OPENAIRINTERFACE/openairinterface5g/blob/develop/common/utils/DOC/loader.md>`_ to support multiple algorithm variants and incremental builds. This lets you select the link adaptation algorithm when the gNB starts, without recompiling.
 
 Plugin Interface
 ~~~~~~~~~~~~~~~~

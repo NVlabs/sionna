@@ -12,6 +12,7 @@ SYNOPSIS
     configure-system.sh
         [-h|--help]
         [--force-platform <platform>]
+        [--ci]
         [--verbose]
         [--dry-run]
 
@@ -38,13 +39,17 @@ OPTIONS
 
     Override auto-detection and force configuration for a specific platform. Valid values: ``agx-orin``, ``agx-thor``, ``orin-nano``, ``dgx-spark``.
 
+.. option:: --ci
+
+    Skip host-only steps that are not available in CI containers: JetPack/L4T packages, Docker daemon restart, power mode, CPU governor and udev rules.
+
 .. option:: --verbose
 
-    Enable verbose output. Print the commands being executed.
+    Print the platform script before running it.
 
 .. option:: --dry-run
 
-    Print the commands to execute, but do not perform the operations.
+    Print the platform script that would run, without running it.
 
 .. option:: -h, --help
 
@@ -55,6 +60,6 @@ EXAMPLES
 
 .. code-block:: bash
 
-    ./configure-system.sh
-    ./configure-system.sh --force-platform dgx-spark
-    ./configure-system.sh --dry-run --verbose
+    ./scripts/configure-system.sh
+    ./scripts/configure-system.sh --force-platform dgx-spark
+    ./scripts/configure-system.sh --dry-run --verbose

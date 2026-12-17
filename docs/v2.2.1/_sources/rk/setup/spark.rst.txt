@@ -67,9 +67,9 @@ Configure Docker runtime for GPU support:
 
    sudo nvidia-ctk runtime configure --runtime=docker
 
-   # Create Docker service override
+   # Add a separate drop-in to preserve existing Docker overrides
    sudo mkdir -p /etc/systemd/system/docker.service.d
-   sudo tee /etc/systemd/system/docker.service.d/override.conf <<EOF
+   sudo tee /etc/systemd/system/docker.service.d/sionna-rk.conf <<EOF
    [Service]
    Environment="DOCKER_INSECURE_NO_IPTABLES_RAW=1"
    EOF
@@ -78,13 +78,26 @@ Configure Docker runtime for GPU support:
    sudo systemctl daemon-reload
    sudo systemctl restart docker
 
-Set the following environment variables:
+The launcher detects DGX Spark automatically. For a manual installation,
+set the platform for build tools and preview the launch configuration:
 
 .. code-block:: bash
 
    export SRK_PLATFORM="DGX Spark"
-   export SRK_THREAD_POOL="15,16,17,18,19"
-   export SRK_UE_THREAD_POOL="4,5"
+   ./scripts/start_system.sh b200 --channel-emulation --rf-lab --dry-run
+
+Set persistent CPU and PRB defaults in
+``config/common/platforms/DGX Spark.sh``. Environment
+variables take precedence. If an older installation added ``SRK_THREAD_POOL``,
+``SRK_UE_THREAD_POOL`` or ``SRK_PRBS`` to ``~/.profile``, remove those exports
+to follow the repository defaults. See :doc:`../scripts/start-system`.
+
+The GB10 CPU has two clusters (cores 0-9 and 10-19) with separate L3 caches.
+For USRP operation at 24, 51 and 106 PRBs, the L1 RX/TX threads use cores
+1 and 2, the RU uses core 3 and its workers use cores 4-7. The gNB worker
+pool stays on Cortex-X925 cores 5-9, sharing cores 5-7 with the RU to keep
+both pools in the same cluster. Splitting the gNB across both clusters
+roughly doubles the PHY processing time.
 
 
 TensorRT Installation

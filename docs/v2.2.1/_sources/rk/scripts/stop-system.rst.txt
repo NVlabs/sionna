@@ -14,14 +14,16 @@ SYNOPSIS
 DESCRIPTION
 ===========
 
-Stop all running Docker containers by executing ``docker compose down`` in the common configuration directory.
+Stop the launcher-managed ray tracer and RF Lab, bring down the 5G Compose
+stack, then stop its MPS server. Traffic started separately on a physical
+UE is managed on that host.
 
 EXAMPLES
 ========
 
 .. code-block:: bash
 
-    stop_system.sh
+    ./scripts/stop_system.sh
 
 SEE ALSO
 ========

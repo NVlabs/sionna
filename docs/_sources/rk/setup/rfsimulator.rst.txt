@@ -10,19 +10,17 @@ The OpenAirInterface (OAI) RF simulator enables testing without access to physic
 Basic Configuration
 -------------------
 
-When launching the gNB container, include these parameters in the ``USE_ADDITIONAL_OPTIONS`` parameter of the ``docker-compose.yaml`` file:
+Configure the RF simulator in ``config/rfsim/.env``. To enable channel modeling, extend the gNB radio options:
 
 .. code-block:: text
 
-   --rfsimulator.options chanmod
-   --telnetsrv
+   GNB_RF_OPTIONS="--rfsim --rfsimulator.[0].options chanmod"
 
-On the UE side, activate the RF-Simulator with these parameters:
+Enable channel modeling and Telnet control on the UE:
 
 .. code-block:: text
 
-   --rfsimulator.options chanmod
-   --rfsimulator.serveraddr 192.168.71.140 # <gNB_IP_ADDRESS>
+   UE_RF_OPTIONS="--rfsim --telnetsrv --rfsimulator.[0].options chanmod --rfsimulator.[0].serveraddr 192.168.71.140"
 
 You can find an example configuration file in the ``config/rfsim`` folder.
 

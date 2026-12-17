@@ -5,157 +5,133 @@ Running the Tutorials
 
 This is a quick reference guide to run the precompiled tutorials. For in-depth explanations, see the individual :ref:`tutorials` pages.
 
-Tutorials are implemented as plugins which can be enabled by setting the corresponding environment variables in the ``config/<setup-type>/.env`` file.
-The following sections assume that the system is started in the ``rfsim`` configuration without connected hardware.
+Tutorials are implemented as plugins which can be enabled in the
+``config/<setup-type>/.env`` file. The ``GNB_EXTRA_OPTIONS`` snippets below are
+lines to place in that file, not commands to run in a terminal. Keep only the
+line for the tutorial you want to run uncommented.
 
-After setting the environment variable, the system can be started via:
+The following sections assume that the system is started in the ``rfsim``
+configuration without connected hardware.
+
+Every tutorial follows the same four steps:
 
 .. code-block:: bash
 
-    # Start the system (rfsim or other configs in config/)
-    ./scripts/start_system.sh rfsim
+    # 1. Set GNB_EXTRA_OPTIONS in config/rfsim/.env (see the sections below)
 
-    # Stop the system
+    # 2. (Re)start the system
     ./scripts/stop_system.sh
-
-    # Check running containers
-    docker compose ps
-
-    # View gNB logs
-    docker compose logs -f oai-gnb
-
-
-GPU-Accelerated LDPC
---------------------
-
-Enable the CUDA-accelerated LDPC decoder by updating your configuration (``config/rfsim/.env`` file).
-
-.. code-block:: bash
-
-    GNB_EXTRA_OPTIONS=--loader.ldpc.shlibversion _cuda
-
-Start the system:
-
-.. code-block:: bash
-
     ./scripts/start_system.sh rfsim
 
-Verify the plugin is loaded by checking the gNB logs:
+    # 3. Check that the containers are running and view the gNB logs
+    docker ps
+    docker logs -f oai-gnb
 
-.. code-block:: text
+    # 4. Generate traffic: most plugins only run when data is scheduled
+    docker exec -ti oai-nr-ue iperf3 -t 30 -B 12.1.1.2 -c 192.168.72.135      # uplink
+    docker exec -ti oai-nr-ue iperf3 -t 30 -B 12.1.1.2 -c 192.168.72.135 -R   # downlink
 
-    [LOADER] library libldpc_cuda.so successfully loaded
+Here, ``12.1.1.2`` is the IP address of the UE (see :ref:`ue_emulator`). Each section below lists the option to set and the lines to look for in the gNB logs. If a plugin cannot be loaded, the gNB logs contain a line starting with ``[LOADER] library ... is not loaded``.
 
-Demapper Capture Plugin
------------------------
+Plugins & Data Acquisition
+--------------------------
 
-To capture IQ samples and LLRs using the capture plugin, create the log files in the ``plugins/data_acquisition/logs`` directory:
+See :ref:`data_acquisition`. The capture plugin writes the demapper inputs (IQ symbols) and outputs (LLRs) to two files, which must exist and be writable by the container:
 
 .. code-block:: bash
 
     mkdir -p plugins/data_acquisition/logs
-    cd plugins/data_acquisition/logs
-    touch demapper_in.txt demapper_out.txt
-    chmod 666 demapper_in.txt demapper_out.txt
+    touch plugins/data_acquisition/logs/{demapper_in,demapper_out}.txt
+    chmod 666 plugins/data_acquisition/logs/{demapper_in,demapper_out}.txt
 
-The results will be written into these files.
-
-Set the environment variable and start the system:
+Set in ``config/rfsim/.env``:
 
 .. code-block:: bash
 
-    GNB_EXTRA_OPTIONS=--loader.demapper.shlibversion _capture
+    GNB_EXTRA_OPTIONS="--loader.demapper.shlibversion _capture"
 
-Start the system:
+The capture plugin prints no message of its own. The two files fill up as soon as uplink traffic is scheduled:
 
 .. code-block:: bash
 
-    ./scripts/start_system.sh rfsim
+    head plugins/data_acquisition/logs/demapper_in.txt
+    # Output: timestamps, modulation, IQ values...
 
-Verify the plugin is loaded by checking the gNB logs:
+    head plugins/data_acquisition/logs/demapper_out.txt
+    # Output: timestamps, modulation, LLR values...
+
+GPU-Accelerated LDPC Decoding
+-----------------------------
+
+See :ref:`accelerated_ldpc`. Set in ``config/rfsim/.env``:
+
+.. code-block:: bash
+
+    GNB_EXTRA_OPTIONS="--loader.ldpc.shlibversion _srk_cuda"
+
+Lines to look for in the gNB logs:
 
 .. code-block:: text
 
-    [LOADER] library libdemapper_capture.so successfully loaded
+    Initializing LDPC runtime 20
+    Initialized SRK CUDA LDPC decoder
 
-Inspect the captured data via:
+Neural Demapper
+---------------
 
-.. code-block:: bash
-
-    cat plugins/data_acquisition/logs/demapper_in.txt
-    # Output: timestamps, modulation, IQ values...
-
-    cat plugins/data_acquisition/logs/demapper_out.txt
-    # Output: timestamps, modulation, LLR values...
-
-TensorRT Neural Demapper
-------------------------
-
-Build the TensorRT engine using the ``plugins/neural_demapper/scripts/build-trt-plans.sh`` script. This is done automatically during installation of the Sionna Research Kit.
+See :ref:`neural_demapper`. The TensorRT engine is built automatically during installation of the Sionna Research Kit. To rebuild it, for example after changing the model, run ``make build-plugins``, which calls ``plugins/neural_demapper/scripts/build-trt-plans.sh`` on the host and in the build container.
 
 .. note::
 
-   The build script auto-detects the installed TensorRT version. On TensorRT 10 and earlier it builds the engine directly with ``trtexec --fp16``. On TensorRT 11+, where strongly-typed networks are the default and the ``--fp16`` build flag was removed, the script first converts the ONNX model to FP16 with `NVIDIA ModelOpt <https://github.com/NVIDIA/TensorRT-Model-Optimizer>`_ (``python3 -m modelopt.onnx.autocast``) and then builds the engine from the FP16 ONNX. ModelOpt is installed via ``nvidia-modelopt[onnx]`` in ``requirements.txt`` (set up by ``scripts/configure-system.dgx-spark.sh``); the build script activates the ``env`` virtual environment automatically.
+   The build script auto-detects the installed TensorRT version. On TensorRT 10 and earlier it builds the engine directly with ``trtexec --fp16``. On TensorRT 11+, where strongly-typed networks are the default and the ``--fp16`` build flag was removed, the script first converts the ONNX model to FP16 with `NVIDIA ModelOpt <https://github.com/NVIDIA/TensorRT-Model-Optimizer>`_ (``python3 -m modelopt.onnx.autocast``) and then builds the engine from the FP16 ONNX. ModelOpt is installed via ``nvidia-modelopt[onnx]`` in ``requirements.txt`` (set up by ``scripts/configure-system.dgx-spark.sh``); the build script activates the ``env`` virtual environment automatically. Only the host needs ModelOpt: the build container reuses the FP16 ONNX written by the host build.
 
-Run the neural demapper inference using TensorRT by setting the environment variable:
+Set in ``config/rfsim/.env``:
 
 .. code-block:: bash
 
     # we limit the MCS indices to 10 in order to stay within the 16-QAM modulation order
-    GNB_EXTRA_OPTIONS=--loader.demapper.shlibversion _trt --MACRLCs.[0].dl_max_mcs 10 --MACRLCs.[0].ul_max_mcs 10
+    GNB_EXTRA_OPTIONS="--loader.demapper.shlibversion _trt --MACRLCs.[0].dl_max_mcs 10 --MACRLCs.[0].ul_max_mcs 10"
 
-It will automatically load the TRT engine as defined in ``plugins/neural_demapper/config/demapper_trt.config``.
+The plugin loads the TensorRT engine as defined in ``plugins/neural_demapper/config/demapper_trt.config``.
 
-Start the system:
-
-.. code-block:: bash
-
-    ./scripts/start_system.sh rfsim
-
-Verify the plugin is loaded by checking the gNB logs:
+Lines to look for in the gNB logs:
 
 .. code-block:: text
 
-    [LOADER] library libdemapper_trt.so successfully loaded
     Initializing TRT demapper (TID 20)
     Initializing TRT runtime 20
+    Initialized TRT demapper
 
 Neural Receiver
 ---------------
 
-Build the TensorRT engine using the ``plugins/neural_receiver/scripts/build-trt-plans.sh`` script. This is automatically done during installation of the Sionna Research Kit.
+See :ref:`neural_receiver`. The TensorRT engine is built automatically during installation of the Sionna Research Kit. To rebuild it, run ``make build-plugins``.
 
 .. note::
 
-   As with the neural demapper, the build script auto-detects the TensorRT version and, on TensorRT 11+, converts the ONNX model to FP16 with NVIDIA ModelOpt before building the engine. The receiver conversion additionally generates a small calibration sample (``scripts/make_calibration_data.py``) for the ModelOpt reference run and keeps the ``nr_preprocessing`` subgraph in FP32 to preserve integer-exact tensor-shape arithmetic.
+   As with the neural demapper, the build script auto-detects the TensorRT version and, on TensorRT 11+, converts the ONNX model to FP16 with NVIDIA ModelOpt before building the engine.
 
-Run the neural receiver inference using TensorRT by setting the environment variable:
-
-.. code-block:: bash
-
-    # we limit the MCS indices to 10 in order to stay within the 16-QAM modulation order
-    GNB_EXTRA_OPTIONS=--loader.receiver.shlibversion _trt --MACRLCs.[0].dl_max_mcs 10 --MACRLCs.[0].ul_max_mcs 10
-
-Start the system:
+Set in ``config/rfsim/.env``:
 
 .. code-block:: bash
 
-    ./scripts/start_system.sh rfsim
+    # we limit the uplink MCS index to 10 to exclude modulation orders above 16-QAM
+    GNB_EXTRA_OPTIONS="--loader.receiver.shlibversion _neural_rx --MACRLCs.[0].ul_max_mcs 10"
 
-Verify the plugin is loaded by checking the gNB logs:
+Lines to look for in the gNB logs:
 
 .. code-block:: text
 
-    [LOADER] library libreceiver_trt.so successfully loaded
     Initializing TRT receiver (TID 20)
     Initializing TRT runtime 20
+    Initialized TRT receiver
 
-If the receiver is running, you can also see the live statistics in the gNB logs. Note that this requires traffic to be scheduled on the PUSCH, i.e., run iperf3 on the UE side.
+With uplink traffic, the gNB logs also show the live statistics of the receiver.
 
 Link Adaptation
 ---------------
 
-Replace the default MCS selection algorithm in the MAC scheduler with an :ref:`link_adaptation` plugin. Enable by setting the environment variable (``config/rfsim/.env`` file):
+See :ref:`link_adaptation` for all available variants and configuration details. The plugin replaces the default MCS selection algorithm in the MAC scheduler. Set in ``config/rfsim/.env``:
 
 .. code-block:: bash
 
@@ -165,24 +141,16 @@ Replace the default MCS selection algorithm in the MAC scheduler with an :ref:`l
     # Advanced OLLA with MCS history
     GNB_EXTRA_OPTIONS="--loader.link_adaptation.shlibversion _mcs_hist_olla"
 
-Start the system:
-
-.. code-block:: bash
-
-    ./scripts/start_system.sh rfsim
-
-Verify the plugin is loaded by checking the gNB logs:
+Line to look for in the gNB logs (the same for both variants):
 
 .. code-block:: text
 
-    [LOADER] library liblink_adaptation_olla.so successfully loaded
-
-See :ref:`link_adaptation` for all available variants and configuration details.
+    Initializing SNR-based OLLA link adaptation module
 
 Channel Emulation
 -----------------
 
-Enable the :ref:`channel_emulation` by setting the environment variable. Use the file-based mode for pre-computed CIRs or the ZMQ mode for interactive use with the SionnaRT GUI:
+See :ref:`channel_emulation`. Use the file-based mode for pre-computed CIRs or the ZMQ mode for interactive use with the SionnaRT GUI. Set in ``config/rfsim/.env``:
 
 .. code-block:: bash
 
@@ -192,17 +160,11 @@ Enable the :ref:`channel_emulation` by setting the environment variable. Use the
     # ZMQ-based CIR (interactive, use with SionnaRT GUI)
     GNB_EXTRA_OPTIONS="--cir-zmq-num-taps 48"
 
-Start the system:
-
-.. code-block:: bash
-
-    ./scripts/start_system.sh rfsim
-
-Verify the plugin is loaded by checking the gNB logs:
+Lines to look for in the gNB logs (here for the file-based mode):
 
 .. code-block:: text
 
-    [LOADER] library libchn_emu.so successfully loaded
+    Channel emulation enabled: CIR source=cir_file, folder=/opt/oai-gnb/plugins/channel_emulation/data/pass_through_cir, num_taps=1
     Channel Emulator initialized
 
 The :ref:`ric_xapps` stats server can be used to visualize UE statistics (MCS, BLER) alongside the channel emulation. It is automatically started and available on port 5555. It is also integrated into the SionnaRT GUI.
@@ -211,6 +173,33 @@ The channel emulator works best with the `SionnaRT GUI <https://github.com/NVlab
 
 .. code-block:: bash
 
-    sionna-rt-gui --priority --config spark_rfsim.yaml # or spark_quectel.yaml
+    sionna-rt-gui --priority --config spark_quectel.yaml
 
-The GUI uses `NVIDIA MPS <https://docs.nvidia.com/deploy/mps/index.html>`_, which is required when real-time ray tracing runs concurrently with other CUDA plugins on the GPU (see `NVIDIA MPS <https://docs.nvidia.com/deploy/mps/index.html>`_). The active thread percentage can be configured via the ``MPS_ACTIVE_THREAD_PCT`` environment variable (default: 40%). The scripts `./scripts/start_mps.sh` and `./scripts/stop_mps.sh` can be used to start (and stop) MPS before starting the gNB and the GUI.
+To start the local GUI with the network and automatic :ref:`MPS management <nvidia_mps>`,
+use ``./scripts/start_system.sh rfsim --channel-emulation --gui-config spark_quectel.yaml``
+or ``./scripts/start_system.sh b200 --channel-emulation``. Add ``--rf-lab``
+to include RF Lab. Stop the demo with ``./scripts/stop_system.sh``.
+
+Agentic RF Lab
+--------------
+
+See :doc:`Agentic RF Lab <agentic_rf_lab/Agentic_RF_Lab>`. The hot-swappable channel estimator is loaded as a plugin and evaluated with the file-based channel emulator, so set in ``config/rfsim/.env``:
+
+.. code-block:: bash
+
+    GNB_EXTRA_OPTIONS="--loader.chest.shlibversion _hotswap --cir-folder /opt/oai-gnb/plugins/channel_emulation/data/pass_through_cir"
+
+Line to look for in the gNB logs:
+
+.. code-block:: text
+
+    [chest] following /opt/oai-gnb/plugins/rf_lab/hotswap/active
+
+Start uplink traffic (step 4 above), then start the MCP server on the machine that runs the gNB:
+
+.. code-block:: bash
+
+    export RFLAB_CIR_FOLDER=plugins/channel_emulation/data/pass_through_cir
+    python plugins/rf_lab/rflab/server.py --port 8000
+
+The notebook of the tutorial, or any AI agent that supports MCP, can now connect to ``http://<testbed-address>:8000/mcp``.

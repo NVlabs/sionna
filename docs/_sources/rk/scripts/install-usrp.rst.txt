@@ -12,6 +12,7 @@ SYNOPSIS
     install-usrp.sh
         [-h|--help]
         [--force]
+        [--ci]
         [--verbose]
         [--dry-run]
         [--branch <branch|tag>]
@@ -34,6 +35,10 @@ OPTIONS
 
     Force installation even if UHD is already installed.
 
+.. option:: --ci
+
+    Reinstall UHD and skip host udev configuration for CI builds.
+
 .. option:: --verbose
 
     Enable verbose output. Print the commands being executed.
@@ -44,8 +49,8 @@ OPTIONS
 
 .. option:: --branch <branch|tag>
 
-    Clone a specific branch or tag from the UHD repository. If not specified,
-    the repository's default branch is used.
+    Clone a specific branch or tag from the UHD repository. The default is
+    ``v4.11.0.0``.
 
 .. option:: -h, --help
 
@@ -56,10 +61,10 @@ EXAMPLES
 
 .. code-block:: bash
 
-    ./install-usrp.sh
-    ./install-usrp.sh --force
-    ./install-usrp.sh --dry-run --verbose
-    ./install-usrp.sh --branch v4.6.0.0
+    ./scripts/install-usrp.sh
+    ./scripts/install-usrp.sh --force
+    ./scripts/install-usrp.sh --dry-run --verbose
+    ./scripts/install-usrp.sh --branch v4.8.0.0
 
 SEE ALSO
 ========

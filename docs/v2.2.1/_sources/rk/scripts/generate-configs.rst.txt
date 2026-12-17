@@ -28,7 +28,7 @@ OPTIONS
 
 .. option:: --rk-dir <kit-rootdir>
 
-    Specify the base directory of the Sionna Research Kit. Default is the current directory.
+    Specify the base directory of the Sionna Research Kit. The default is the repository root inferred from the script location.
 
 .. option:: --oai-dir <openairinterface5g_dir>
 
@@ -59,10 +59,10 @@ EXAMPLES
 
 .. code-block:: bash
 
-    ./generate-configs.sh --clean
-    ./generate-configs.sh --clean --rk-dir . --dest ./clean-config-files
-    ./generate-configs.sh --clean --rk-dir . --oai-dir ./ext/openairinterface5g --dest ./clean-config-files
-    ./generate-configs.sh --clean --rk-dir . --oai-dir ./ext/openairinterface5g --dest ./base-config-files-only --no-patching
+    ./scripts/generate-configs.sh --clean
+    ./scripts/generate-configs.sh --clean --rk-dir . --dest ./clean-config-files
+    ./scripts/generate-configs.sh --clean --rk-dir . --oai-dir ./ext/openairinterface5g --dest ./clean-config-files
+    ./scripts/generate-configs.sh --clean --rk-dir . --oai-dir ./ext/openairinterface5g --dest ./base-config-files-only --no-patching
 
 FILES
 =====

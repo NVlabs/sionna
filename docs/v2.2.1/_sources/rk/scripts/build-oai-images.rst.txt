@@ -65,9 +65,9 @@ EXAMPLES
 
 .. code-block:: bash
 
-    ./build-oai-images.sh ./ext/openairinterface5g
-    ./build-oai-images.sh --tag experimental ./ext/openairinterface5g
-    ./build-oai-images.sh --debug --no-cache ./ext/openairinterface5g
+    ./scripts/build-oai-images.sh ./ext/openairinterface5g
+    ./scripts/build-oai-images.sh --tag experimental ./ext/openairinterface5g
+    ./scripts/build-oai-images.sh --debug --no-cache ./ext/openairinterface5g
 
 SEE ALSO
 ========

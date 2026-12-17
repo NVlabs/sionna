@@ -3,7 +3,7 @@
 Link Adaptation Algorithms
 ==========================
 
-.. figure:: ../../../doc/source/figs/tutorial_la_overview.png
+.. figure:: figs/tutorial_la_overview.png
    :align: center
    :width: 600px
    :alt: Link Adaptation Overview
@@ -16,7 +16,7 @@ The link adaptation function is typically called by the scheduling algorithm, wh
 
 Link adaptation algorithms typically obtain ACK/NACK feedback from HARQ (Hybrid Automatic Repeat Request) and adjust the MCS selection accordingly. In 5G NR, the frame structure can also be configured to include channel state information reference signals (CSI-RS) in the downlink, allowing the user equipment (UE) to report a channel quality indicator (CQI) index in a subsequent uplink transmission. Although important, the CQI report is typically delayed, outdated, and reported in a quantized form (with values ranging from 0 to 15), limiting its utility for accurate link adaptation.
 
-.. figure:: ../../../doc/source/figs/tutorial_la_results.jpg
+.. figure:: figs/tutorial_la_results.jpg
    :align: center
    :width: 600px
    :alt: Link Adaptation Result Preview
@@ -28,13 +28,17 @@ In this tutorial, you will learn:
 * How link adaptation works in the OAI gNB MAC scheduler
 * How to develop and load MAC layer plugins using the `OAI Shared Library Loader <https://github.com/OPENAIRINTERFACE/openairinterface5g/blob/develop/common/utils/DOC/loader.md>`_
 * How to implement Outer Loop Link Adaptation (OLLA) and advanced variants
-* How to collect and analyze link adaptation statistics from a running system
+* How to collect link adaptation statistics from a running system
 
 This tutorial demonstrates several link adaptation algorithm variants:
 
 - **OAI's original Link Adaptation (OAI-LA)**: The default algorithm implemented in the OpenAirInterface (OAI) gNB MAC scheduler that uses a sampling-based MCS selection.
-- **Outer Loop Link Adaptation (OLLA)**: The industry-standard algorithm that maintains an adaptive SINR offset based on HARQ feedback. This tutorial starts with a simple OLLA implementation that requires minimal adaptation of the OAI gNB MAC and operates on scheduling statistics.
-- **Advanced OLLA** *(recommended)*: Enhanced version with a per-UE HARQ feedback history list and a sigmoid-fit ILLA (Inner Loop Link Adaptation) that interpolates BLER across MCS and code block size.
+- **Outer Loop Link Adaptation (OLLA)**: The industry-standard algorithm that maintains an adaptive SINR offset based on HARQ feedback. This tutorial starts with a simple OLLA implementation that works with the unmodified OAI gNB MAC and operates on scheduling statistics.
+- **Advanced OLLA** *(recommended)*: Enhanced version with a per-UE HARQ
+  feedback history list and an ILLA (Inner Loop Link Adaptation) that estimates
+  BLER using per-MCS sigmoid fits for the supported MCS tables.
+
+Note that the plugins adapt the MCS of the downlink (PDSCH) only; the uplink remains with OAI's built-in algorithm.
 
 The MAC plugin architecture introduced here is not limited to link adaptation — it can be used for any MAC layer feature that can be implemented as a dynamically loaded library.
 
@@ -50,4 +54,4 @@ For a simulation-based introduction to link adaptation, see the `Sionna Link Ada
 References
 ----------
 
-.. [SALADPaper] R. Wiesmayr, L. Maggi, S. Cammerer, J. Hoydis, F. Aït Aoudia, and A. Keller, `"SALAD: Self-Adaptive Link Adaptation," <https://arxiv.org/pdf/2510.05784>`_ arXiv preprint arXiv:2510.05784, 2024.
+.. [SALADPaper] R. Wiesmayr, L. Maggi, S. Cammerer, J. Hoydis, F. Aït Aoudia, and A. Keller, `"SALAD: Self-Adaptive Link Adaptation," <https://arxiv.org/pdf/2510.05784>`_ arXiv preprint arXiv:2510.05784, 2025.

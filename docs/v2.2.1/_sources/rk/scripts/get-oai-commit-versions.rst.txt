@@ -29,4 +29,4 @@ EXAMPLES
 
 .. code-block:: bash
 
-    get-oai-commit-versions.sh ./ext/openairinterface5g
+    ./scripts/get-oai-commit-versions.sh ./ext/openairinterface5g

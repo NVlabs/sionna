@@ -29,7 +29,7 @@ OPTIONS
 
 .. option:: --rk-dir <kit-rootdir>
 
-    Specify the base directory of the Sionna Research Kit. Default is the current directory.
+    Specify the base directory of the Sionna Research Kit. The default is the repository root inferred from the script location.
 
 .. option:: --source <source_directory>
 
@@ -49,7 +49,7 @@ EXAMPLES
 
 .. code-block:: bash
 
-    ./get-config-changes.sh --rk-dir . --source ./config --dest ./patches/config
+    ./scripts/get-config-changes.sh --rk-dir . --source ./config --dest ./patches/config
 
 FILES
 =====

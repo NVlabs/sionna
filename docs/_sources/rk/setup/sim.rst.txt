@@ -10,6 +10,13 @@ We recommend using `pySim <https://github.com/osmocom/pysim>`_ with a PC/SC-comp
 .. note::
    The parameters (``key``, ``opc``, ``spn``, IMSI, and so on) must match your core network configuration, particularly the Access Management Function (AMF) settings. These values should align with the core network setup defined in the AMF. In OAI tutorials, these parameters are typically configured in an SQL file that initializes the network. Make sure the ``key``, ``opc``, and ``spn`` values match your network configuration, and verify that the IMSI number is registered in your OAI database (``config/common/oai_db.sql``).
 
+   The database ships with three pre-registered IMSIs in the test PLMN ``262``/``99``, all sharing the ``key`` and ``opc`` used in this guide:
+
+   * ``262990100016069`` and ``262990100001101``: for programmable SIM cards
+   * ``262990100000832``: used by the software UE (``config/common/nrue.uicc.conf``)
+
+   To use any other IMSI, add a corresponding row to the ``users`` table in ``config/common/oai_db.sql``.
+
 .. _sim-pysim:
 
 Programming with pySim
@@ -22,7 +29,7 @@ Prerequisites
 
 You will need:
 
-* A programmable SIM, USIM, or ISIM card (for example, from `Sysmocom <https://www.sysmocom.de/products/lab/sysmousim/>`_)
+* A programmable SIM, USIM, or ISIM card (for example, from `Sysmocom <https://sysmocom.de/products/sim/sysmoisim-sja5/index.html>`_)
 * A PC/SC-compatible card reader
 * Python 3 and the pySim dependencies
 
@@ -88,7 +95,7 @@ Set the IMSI:
    pySIM-shell (00:MF)> select MF/ADF.USIM/EF.IMSI
    pySIM-shell (00:MF/ADF.USIM/EF.IMSI)> edit_binary_decoded
 
-In the editor, set ``imsi`` to ``262990100016069``, save, and exit.
+In the editor, set ``imsi`` to ``262990100016069`` (pre-registered in ``config/common/oai_db.sql``), save, and exit. For a second SIM card, use ``262990100001101``.
 
 Set the authentication key and OPc (Milenage algorithm):
 
@@ -217,7 +224,7 @@ Read current values:
 
    sudo ./program_uicc --adm 1
 
-Example output:
+Example output (the factory IMSI shown here is not registered in the database and is replaced in the next step):
 
 .. code-block:: text
 
@@ -232,7 +239,7 @@ Example output:
    USIM Service Provider Name: open cells
    No ADM code of 8 figures, can't program the UICC
 
-Now let's program the SIM card with the network parameters.
+Now let's program the SIM card with the network parameters. The IMSI ``262990100016069`` is pre-registered in ``config/common/oai_db.sql``.
 
 .. code-block:: bash
 

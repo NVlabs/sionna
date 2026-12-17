@@ -35,6 +35,13 @@ Configuration Files
    ../scripts/stop-system
    ../scripts/generate-configs
 
+Helpers
+-------
+
+* ``detect_host.sh`` prints the platform name (e.g., ``DGX Spark``).
+* ``prb_options.sh`` is sourced by ``start_system.sh`` to load the platform
+  defaults from ``config/common/platforms/``.
+
 Building Docker Images
 ----------------------
 
@@ -52,6 +59,5 @@ Development / Patch tracking
 
    ../scripts/get-config-changes
    ../scripts/get-oai-changed-files
-   ../scripts/get-oai-cn5g-changed-files
    ../scripts/get-oai-cn5g-commit-versions
    ../scripts/get-oai-commit-versions

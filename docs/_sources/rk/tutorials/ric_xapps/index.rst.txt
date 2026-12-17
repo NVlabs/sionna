@@ -3,17 +3,17 @@
 RAN Intelligent Controller (RIC) & xApps
 =========================================
 
-.. figure:: ../../../doc/source/figs/5g_stack.png
+.. figure:: figs/5g_stack.png
    :align: center
    :alt: 5G Stack Overview
 
-   Overview of the deployed 5G end-to-end stack with IP addresses and interfaces of each container. Figure from `OpenAirInterface <https://gitlab.eurecom.fr/oai/openairinterface5g/-/blob/develop/ci-scripts/yaml_files/5g_rfsimulator/README.md#2-deploy-containers>`_.
+   Overview of the deployed 5G end-to-end stack with IP addresses and interfaces of each container. The ``monitor_xapp`` container (192.168.73.155) is not shown. Figure adapted from `OpenAirInterface <https://gitlab.eurecom.fr/oai/openairinterface5g/-/blob/develop/ci-scripts/yaml_files/5g_rfsimulator/README.md#2-deploy-containers>`_.
 
-This tutorial demonstrates how to monitor and control your 5G network using the near-real-time RAN Intelligent Controller (RIC) and xApps as specified in the O-RAN architecture [O-RAN]_.
+This tutorial demonstrates how to monitor your 5G network using the near-real-time RAN Intelligent Controller (RIC) and xApps as specified in the O-RAN architecture [O-RAN]_.
 
-We leverage OpenAirInterface's FlexRIC [FlexRIC]_ implementation, which uses the E2 interface to communicate with the gNB and is already integrated into the OpenAirInterface RAN stack.
+In this architecture, the gNB connects to the RIC via the E2 interface and offers its measurements through *service models*, e.g., for the MAC layer. xApps are applications on top of the RIC that subscribe to these service models, without modifying the RAN code itself.
 
-The general concept of xApps is to extend the RIC's functionality without modifying the RAN code itself. As a simple example, we will develop an xApp that reads MCS and BLER values from the gNB using the Python API.
+We leverage OpenAirInterface's FlexRIC [FlexRIC]_, an open-source near-real-time RIC. The matching E2 agent is already integrated into the OpenAirInterface gNB. As a simple example, we will develop an xApp that reads MCS and BLER values from the gNB using the Python API.
 
 System Preparation
 ------------------
@@ -34,7 +34,7 @@ Verify the RIC is running via
 
 You should see the ``nearRT-RIC`` container running.
 
-Verify the E2 connection in the gNB logfile:
+Verify the E2 connection in the gNB logs:
 
 .. code-block:: bash
 
@@ -49,25 +49,55 @@ Verify the E2 connection in the gNB logfile:
     ...
     [E2-AGENT]: E2 SETUP-REQUEST tx
 
+This confirms that the gNB transmitted an E2 setup request. Verify that the RIC
+accepted the connection and that the default xApp subscribed successfully. By default, the ``monitor_xapp`` container runs the ZeroMQ stats server described below, which logs (abbreviated):
 
-This confirms the RIC is ready to receive messages. The E2 interface configuration is defined in ``config/common/docker-compose.yaml``.
+.. code-block:: bash
+
+   docker logs monitor_xapp
+
+.. code-block:: text
+
+   Connected to RIC
+   Found 1 E2 node(s)
+   Subscribed to MAC service model
+
+The number of E2 nodes may differ when multiple gNBs are connected. The E2
+network is defined in ``config/common/docker-compose.yaml``, and the address of the RIC in the ``e2_agent`` section of the gNB configuration file.
 
 Example: MCS Monitor xApp
 -------------------------
 
 This xApp monitors the Modulation and Coding Scheme (MCS) and Block Error Rate (BLER) values from the gNB. See `FlexRIC documentation <https://gitlab.eurecom.fr/mosaic5g/flexric>`_ and the `OAI interface documentation <https://gitlab.eurecom.fr/oai/openairinterface5g/-/blob/develop/openair2/E2AP/README.md>`_ for a detailed description of the Service Models and the xApp SDK.
 
-The complete implementation can be found in ``plugins/ric_xapps/src/monitor_mcs.py``:
+The complete implementation can be found in ``plugins/ric_xapps/src/monitor_mcs.py``. It consists of three parts.
 
-.. literalinclude:: ../src/monitor_mcs.py
+An xApp receives the reports of a service model in a callback. The indication message ``ind`` contains the statistics of all UEs of the node; we print the MCS and the BLER of downlink and uplink at most once every two seconds:
+
+.. literalinclude:: monitor_mcs.py
    :language: python
-   :start-after: [DOC_START]
+   :start-at: class MCSMonitorCallback(ric.mac_cb):
+   :end-before: def main():
+
+The main loop initializes the xApp SDK, asks the RIC for the connected E2 nodes, and subscribes to the MAC service model of each new node with one report per second:
+
+.. literalinclude:: monitor_mcs.py
+   :language: python
+   :start-at: def main():
    :end-before: [DOC_END]
+
+When the xApp is stopped, it removes its subscriptions again:
+
+.. literalinclude:: monitor_mcs.py
+   :language: python
+   :start-at: def signal_handler(sig, frame):
+   :end-before: # Define a callback class
+
 
 Running the xApp
 ----------------
 
-xApps can connect to multiple gNBs. To keep the example general, the xApp runs in a separate FlexRIC container with the xApp SDK installed (e.g., on a remote machine). One could also run the xApp in the same container as the RIC by modifying the ``docker-compose.yaml`` file.
+xApps can connect to multiple gNBs. The xApp runs in its own container (``monitor_xapp``), built from the FlexRIC image that ships the xApp SDK. It could equally run on another machine that can reach the RIC, or in the same container as the RIC by modifying the ``docker-compose.yaml`` file.
 
 After starting the system, monitor the xApp logs:
 
@@ -75,9 +105,15 @@ After starting the system, monitor the xApp logs:
 
    docker logs -f monitor_xapp
 
-You will see a slightly different output than the simplified example above as the default xApp runs the ZeroMQ server as explained below. If you want to run the simplified example from above, you can set the ``XAPP_SCRIPT`` environment variable to ``XAPP_SCRIPT=../../plugins/ric_xapps/src/monitor_mcs.py`` before starting the system.
+By default, this container runs the ZeroMQ stats server explained below. To run the
+example above instead, add this line to the ``.env`` file for your configuration
+before starting the system:
 
-Note that you may need to run `iperf3` to generate traffic on the network; otherwise no slots will be scheduled for transmission and zero MCS will be reported.
+.. code-block:: bash
+
+   XAPP_SCRIPT=../../plugins/ric_xapps/src/monitor_mcs.py
+
+Note that this requires ``iperf3`` traffic (see :ref:`run_tutorials`). Without traffic, the UE is not scheduled and an MCS of zero is reported.
 
 ZeroMQ Integration
 ------------------
@@ -98,11 +134,12 @@ Example output:
 .. code-block:: text
 
     --- UE Stats #49 (TS: 1764678434707) ---
-    UE 0, RNTI 64233 (0xfae9): MCS ↑28/↓13, BLER ↑0.000/↓0.000, PRBs(max) ↑106/↓10, PRBs(total) ↑106/↓10
+    UE 0, RNTI 64233 (0xfae9): MCS ↑28/↓13, BLER ↑0.000/↓0.000, PRBs ↑106/↓10
+    ---
 
 Note that the pre-installed SionnaRT GUI automatically subscribes to the MAC statistics and displays the MCS and BLER values in the GUI. If the GUI runs on a different machine, please use port forwarding to forward the ZeroMQ server port to the GUI machine.
 
-You can now develop your own custom xApps to implement additional monitoring and control logic for your 5G network.
+You can now develop your own custom xApps to implement additional monitoring logic for your 5G network. Controlling the network would additionally require a control service model, which is not covered in this tutorial.
 
 References
 ----------

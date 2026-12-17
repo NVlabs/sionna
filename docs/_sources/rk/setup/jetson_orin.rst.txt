@@ -9,12 +9,16 @@ The installation guide aims to be self-contained. However, the following resourc
 
 * `Getting Started Guide <https://developer.nvidia.com/embedded/learn/get-started-jetson-agx-orin-devkit>`_
 * `User Guide <https://developer.nvidia.com/embedded/learn/jetson-agx-orin-devkit-user-guide/index.html>`_
-* `Developer Guide <https://docs.nvidia.com/jetson/archives/r36.3/DeveloperGuide/index.html>`_
+* `Developer Guide <https://docs.nvidia.com/jetson/archives/r36.4.4/DeveloperGuide/index.html>`_
 
 OS Installation
 ---------------
 
-There are three ways to install/upgrade the Jetson OS. We recommend using the pre-built image.
+Start with `JetPack 6.2.1 <https://developer.nvidia.com/embedded/jetpack-sdk-621>`_
+(Jetson Linux R36.4.4, Ubuntu 22.04) on the AGX Orin or Orin Nano Super
+developer kit. If the board is already flashed, skip to :ref:`orin_setup`.
+The flashing commands below are for AGX Orin. For Nano Super, select the
+matching board in SDK Manager.
 
 1. Pre-built Image (Recommended)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -87,115 +91,58 @@ Download and install the `SDK Manager <https://developer.nvidia.com/sdk-manager>
 
 For advanced users, the SDK Manager is also available as a Docker container. See the `Container Documentation <https://docs.nvidia.com/sdk-manager/docker-containers/index.html>`_ for details.
 
+.. _orin_setup:
+
 Post-Installation Setup
 -----------------------
 
-.. note::
-   The following steps can also be executed via:
-
-   .. code-block:: bash
-
-      ./scripts/configure-system.agx-orin.sh
-
-Update packages and install dependencies:
+Run these commands on the Jetson as your normal user with sudo access.
+Start outside any Python virtual environment. Use a drive with enough
+space for the kernel sources, Docker images and build cache.
 
 .. code-block:: bash
 
    sudo apt update
-   sudo apt dist-upgrade -y
-   sudo apt install -y apt-utils coreutils git-core git cmake build-essential \
-       bc libssl-dev python3 python3-pip ninja-build ca-certificates curl pandoc
-
-Download the Sionna Research Kit:
-
-.. code-block:: bash
-
-   cd ~ # We assume sionna-rk is cloned in the home directory
+   sudo apt install -y git git-lfs make
+   git lfs install
+   cd ~
    git clone --recurse-submodules https://github.com/NVlabs/sionna-rk.git
+   cd sionna-rk
+   make prepare-system
+   sudo reboot
 
+``make prepare-system`` installs CUDA 12.6, TensorRT 10.3, NVIDIA's
+PyTorch wheel, Docker with the NVIDIA runtime and UHD. It creates
+``env`` and checks GPU access. It also builds and installs the
+:ref:`custom kernel <kernel>` for SCTP, which the 5G core needs even
+in RF simulation. The ``qmi_wwan`` driver is only needed on a machine
+hosting a USB modem.
 
-Docker Installation
-^^^^^^^^^^^^^^^^^^^
+The installer does not upgrade Jetson Linux. Stock R36.3 with TensorRT
+8.6 cannot build the release neural receiver. On R36.3 the installer
+requires CUDA 12.6 and TensorRT 10.3 to be installed separately first.
 
-Install Docker from the official Docker repository:
-
-.. code-block:: bash
-
-   # Add Docker's official GPG key
-   sudo install -m 0755 -d /etc/apt/keyrings
-   sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-   sudo chmod a+r /etc/apt/keyrings/docker.asc
-
-   # Add the repository to Apt sources
-   echo \
-     "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
-     $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
-     sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-
-   # Install Docker, plugins, and NVIDIA container runtime
-   sudo apt update
-   sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin nvidia-container
-
-   # Add user to docker group
-   sudo usermod -aG docker $USER
-   # Log out and log in again for changes to take effect
-
-Configure Docker service:
+After reboot, verify the installation and start the simulator:
 
 .. code-block:: bash
 
-   # Create Docker service override
-   sudo mkdir -p /etc/systemd/system/docker.service.d
-   sudo tee /etc/systemd/system/docker.service.d/override.conf <<EOF
-   [Service]
-   Environment="DOCKER_INSECURE_NO_IPTABLES_RAW=1"
-   EOF
+   cd ~/sionna-rk
+   source env/bin/activate
+   python -c 'import torch, tensorrt; print(torch.cuda.is_available(), tensorrt.__version__)'
+   docker compose version
+   modinfo sctp
+   echo "$SRK_PLATFORM"
+   make sionna-rk
+   ./scripts/start_system.sh rfsim
 
-   # Restart Docker
-   sudo systemctl daemon-reload
-   sudo systemctl restart docker
+If your checkout already includes the OAI submodule and ``config/``,
+replace ``make sionna-rk`` with ``./scripts/quickstart-oai.sh --use-existing``
+followed by ``make build-plugins``. This uses the pinned OAI revision.
 
-Set the following environment variables on your profile:
-
-.. code-block:: bash
-
-   export SRK_PLATFORM="AGX Orin"
-   export SRK_THREAD_POOL="6,7,8,9,10,11"
-   export SRK_UE_THREAD_POOL="4,5"
-
-
-TensorRT Installation
-^^^^^^^^^^^^^^^^^^^^^
-
-Install TensorRT and monitoring tools:
-
-.. code-block:: bash
-
-   sudo apt install -y cuda-toolkit nvidia-l4t-dla-compiler tensorrt
-
-   # Add trtexec alias for convenience
-   echo 'alias trtexec=/usr/src/tensorrt/bin/trtexec' >> ~/.bash_aliases
-
-   # Install jetson-stats monitoring tool
-   sudo python3 -m pip install -U jetson-stats
-
-   # Show system stats
-   jtop
-
-
-Quectel Modem Compatibility
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-If you want to connect a Quectel modem via USB to the Jetson AGX Orin, you need to build a custom kernel with SCTP support and the ``qmi_wwan`` kernel module. Note that this is only needed if the Orin acts as user equipment (UE).
-
-This can be automatically done by running the following command:
-
-.. code-block:: bash
-
-   ./scripts/build-custom-kernel.sh
-   ./scripts/install-custom-kernel.sh
-
-This will build and install the custom kernel (see :ref:`kernel` for details). Reboot the system for the changes to take effect.
+Expect ``True 10.3.0``. Both Orin boards default to 24 PRBs for RF
+simulation and B200, see ``config/common/platforms/``. For a physical radio,
+follow :ref:`quickstart` to set the USRP serial number. Rebuild the
+TensorRT plans whenever the runtime changes.
 
 
 Orin Nano
@@ -203,16 +150,12 @@ Orin Nano
 
 The Jetson Orin Nano can also be used with the Sionna Research Kit. The setup is similar to the AGX Orin, but with different configuration values due to its 6-core CPU (vs 12 on AGX Orin).
 
-Use the Orin Nano configuration script:
-
-.. code-block:: bash
-
-   ./scripts/configure-system.orin-nano.sh
-
-Key differences from AGX Orin:
+``make prepare-system`` selects the Nano Super configuration automatically:
 
 * **Power mode**: Uses mode 2 (25W) instead of mode 0 (unlimited)
-* **Thread pools**: ``SRK_THREAD_POOL="2,3,4,5"`` and ``SRK_UE_THREAD_POOL="2,3,4,5"``
+* **Thread pools**: the gNB and the software UE both use cores 2–5
+  (``config/common/platforms/Orin Nano Super.sh``)
+* **PRBs**: 24, as on AGX Orin.
 
 
 Version Information
@@ -232,8 +175,5 @@ Check Jetson Linux & JetPack version:
 
 .. code-block:: bash
 
-   cat /etc/nv_tegra_release
-   # R36 (release), REVISION: 3.0, GCID: 36923193, BOARD: generic, EABI: aarch64, DATE: Fri Jul 19 23:24:25 UTC 2024
-   # KERNEL_VARIANT: oot
-   TARGET_USERSPACE_LIB_DIR=nvidia
-   TARGET_USERSPACE_LIB_DIR_PATH=usr/lib/aarch64-linux-gnu/nvidia
+   dpkg-query -W nvidia-l4t-core cuda-toolkit-12-6 libnvinfer10
+   # Reference versions: L4T 36.4.4, CUDA 12.6, TensorRT 10.3

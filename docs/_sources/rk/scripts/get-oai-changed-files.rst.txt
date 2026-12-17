@@ -51,8 +51,8 @@ EXAMPLES
 
 .. code-block:: bash
 
-    get-oai-changed-files.sh --source ./ext/openairinterface5g --dest ./oai-files
-    get-oai-changed-files.sh --source ./ext/openairinterface5g --dest ./oai-files --patch-file ./patches/openairinterface5g.patch
+    ./scripts/get-oai-changed-files.sh --source ./ext/openairinterface5g --dest ./oai-files
+    ./scripts/get-oai-changed-files.sh --source ./ext/openairinterface5g --dest ./oai-files --patch-file ./patches/openairinterface5g.patch
 
 SEE ALSO
 ========

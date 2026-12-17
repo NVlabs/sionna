@@ -3,7 +3,7 @@
 Real-time Channel Emulator
 ==========================
 
-.. figure:: ../../../doc/source/figs/gtc_demo_overview.png
+.. figure:: figs/gtc_demo_overview.png
    :align: center
    :width: 600px
    :alt: Channel Emulator Demo Overview
@@ -14,7 +14,7 @@ Testing AI/ML algorithms under realistic channel conditions is essential for eva
 The CUDA channel emulator applies channel impulse responses (CIRs) to IQ samples in real time, simulating signal propagation as if the user were located in a specific digital twin environment.
 As shown in :numref:`fig:chemu_overview`, this works with both USRP hardware -- using the O-RAN split 8 option -- and rfsim mode, providing consistent conditions between fully simulated and real RF setups.
 
-.. figure:: ../../../doc/source/figs/chemu_overview.png
+.. figure:: figs/chemu_overview.png
     :align: center
     :name: fig:chemu_overview
     :width: 600px
@@ -31,18 +31,18 @@ The :ref:`ric_xapps` stats server can be used to visualize UE statistics (MCS, B
 
 .. note::
 
-   The channel emulator works best with the `SionnaRT GUI <https://github.com/NVlabs/sionna-rt-gui>`_ to generate and export CIRs. It is automatically installed when you install the requirements.txt file, and can be started via:
+   The channel emulator works best with the `SionnaRT GUI <https://github.com/NVlabs/sionna-rt-gui>`_ to generate and export CIRs. It is installed with ``pip install -r requirements.txt`` and can be started via:
 
    .. code-block:: bash
 
       sionna-rt-gui --priority --config <config.yaml>
 
-   The GUI uses NVIDIA MPS, which is required when real-time ray tracing runs concurrently with other CUDA plugins on the GPU (see :ref:`nvidia_mps`). The active thread percentage can be configured via the ``MPS_ACTIVE_THREAD_PCT`` environment variable (default: 40%). The scripts ./scripts/start_mps.sh and ./scripts/stop_mps.sh can be used to start (and stop) MPS before starting the gNB and the GUI.
+   When the GUI runs on the same machine as the gNB, we recommend NVIDIA MPS to limit the GPU share of the GUI (see :ref:`nvidia_mps`).
 
 
 .. note::
 
-   Only SISO channel emulation is currently supported. The channel is normalized and the noise power is scaled accordingly, acting as implicit perfect gain control. Path gains are clipped to prevent UE disconnections. While this is a good approximation for many scenarios, it does not exactly match real-world behavior.
+   Only SISO channel emulation is currently supported. The channel is normalized and the noise power is scaled accordingly, acting as implicit perfect gain control. The noise level is capped to prevent UE disconnections. While this is a good approximation for many scenarios, it does not exactly match real-world behavior.
 
 Running the GTC DC 2025 Demo
 ----------------------------
@@ -51,27 +51,11 @@ The channel emulation demo shown at `GTC DC 2025 <https://developer.nvidia.com/b
 
 .. code-block:: bash
 
-   # enable the channel emulator in config/rfsim/.env file
-   # ZMQ-based CIR (interactive, use with SionnaRT GUI)
-   GNB_EXTRA_OPTIONS="--cir-zmq-num-taps 48"
+   ./scripts/start_system.sh rfsim --channel-emulation --gui-config spark_quectel.yaml
 
-   # Start MPS
-   ./scripts/start_mps.sh
+The script activates the :ref:`ric_xapps` stats server (``monitor_xapp``), which streams MAC-layer statistics (MCS, BLER, PRB usage) via ZMQ to the SionnaRT GUI for live visualization.
 
-   # Start the gNB / 5G system
-   ./scripts/start_system.sh rfsim # use b200 for over the air with USRPs
-
-   # Start the demo (with GUI, requires connected monitor)
-   sionna-rt-gui --priority --config spark_quectel.yaml
-
-   # stop MPS when done
-   ./scripts/stop_mps.sh
-
-The script activates the :ref:`ric_xapps` stats server (`monitor_xapp`), which streams MAC-layer statistics (MCS, BLER, PRB usage) via ZMQ to the SionnaRT GUI for live visualization.
-
-For simplicity, this uses the rfsim mode as default. However, you can also connect the Quectel modem by selecting the `b200` config file in the demo script and set the environment variables accordingly.
-
-To observe meaningful UE statistics, iperf3 traffic must be running on the UE. The demo script starts a continuous downlink iperf3 session automatically.
+To observe meaningful UE statistics, iperf3 traffic must be running on the UE. The demo script starts a continuous downlink iperf3 session automatically. With real RF hardware and a commercial UE, start the traffic manually on the UE host:
 
 .. code-block:: bash
 
@@ -82,11 +66,58 @@ To observe meaningful UE statistics, iperf3 traffic must be running on the UE. T
    # start iperf3
    iperf3 -t 86400 -i 1 -B 12.1.1.2 -c 192.168.72.135 -R
 
-The default configuration file ``spark_quectel.yaml`` mentioned earlier is shipped with the SionnaRT GUI and is located in the ``<venv>/lib/python3.12/site-packages/sionna_rt_gui/data/configs/sionna_rt_gui/`` directory. You can copy it to your local directory and edit as needed.
+Example configuration files such as ``spark_quectel.yaml`` are shipped with the SionnaRT GUI and are located in the ``<venv>/lib/python3.12/site-packages/sionna_rt_gui/data/configs/sionna_rt_gui/`` directory. You can copy one to your local directory and edit it as needed.
 
 .. note::
 
    The SionnaRT GUI requires RT cores for real-time ray tracing and is designed for DGX Spark. On Jetson platforms, the GUI can run on a separate CUDA-enabled host machine; just forward ports 5555 (stats ZMQ) and 5556 (CIR ZMQ) to the Jetson via ssh port forwarding.
+
+DGX Spark with a B210 and a physical UE
+---------------------------------------
+
+Follow the :ref:`OAI` setup to build the images from this checkout. The default
+build uses OAI ``2026.w49`` and tags the gNB and FlexRIC images ``latest``.
+The CUDA channel emulator is compiled into the gNB image, so rebuild after
+updating its source. No separate emulator image is needed.
+
+From a logged-in desktop session, run as the desktop user:
+
+.. code-block:: bash
+
+   # Preview the selected PRBs, CPU assignments and MPS settings
+   ./scripts/start_system.sh b200 --channel-emulation --rf-lab --dry-run
+   ./scripts/start_system.sh b200 --channel-emulation --rf-lab
+   # Follow the GUI log
+   journalctl --user -fu srk-raytracer
+   # Stop the GUI, RF Lab, network and private MPS server
+   ./scripts/stop_system.sh
+
+Omit ``--rf-lab`` to run without the estimator service. Use ``--no-gui``
+for a remote ray tracer.
+
+For a custom build tag, set both ``GNB_TAG`` and ``FLEXRIC_TAG`` to that tag.
+Set ``USRP_SERIAL`` if more than one B210 is attached. Start traffic on the physical UE.
+The launcher uses the installed Sionna RT GUI and Polyscope packages in
+the active virtual environment, or ``env``. No custom renderer build is required.
+
+* ``spark_quectel.yaml`` is a preset shipped with the Sionna RT GUI. It selects
+  the Barcelona scene, a 100 ms minimum path update delay and both DL and UL
+  plots. It caps the display at 20 FPS and sets the plot limits to 106 PRBs
+  and 65 Mbit/s. To use another preset, pass its name or the path of your
+  own file with ``--gui-config``.
+* ``config/b200/docker-compose.shared-mps.yaml`` sets ``SRK_MAC_REPORT_EVERY``
+  to 100 for the monitoring xApp. This produces fresh statistics about every
+  100 ms instead of 500 ms, without changing the ZMQ publish interval.
+
+Set Spark CPU assignments in ``config/common/platforms/DGX Spark.sh``. Exported variables override
+these defaults and are shown at startup. See :doc:`../../scripts/start-system`.
+The launcher uses a private, same-user MPS server for the gNB and GUI, and verifies
+both client PIDs. The GUI runs on CPUs 10–14 with a 30% MPS active-thread limit.
+The radio uses the release L1/RU assignments and the configured
+``SRK_THREAD_POOL`` (default ``5,6,7,8,9``). The gNB runs the B210 USB thread
+on CPU 4 (``SRK_USB_CPU``), shared with the first RU pool worker.
+
+When enabled, RF Lab listens on ``127.0.0.1:8000/mcp``.
 
 Configuration
 -------------
@@ -103,16 +134,14 @@ The channel emulator is configured via the ``GNB_EXTRA_OPTIONS`` environment var
 
 .. code-block:: bash
 
-   GNB_EXTRA_OPTIONS="--loader.chn_emu.shlibpath /usr/local/lib --loader.cir_zmq.shlibpath /usr/local/lib --cir-zmq-num-taps 48"
+   GNB_EXTRA_OPTIONS="--cir-zmq-num-taps 48"
 
 These options are set in the ``.env`` file for your configuration (e.g., ``config/b200/.env`` or ``config/rfsim/.env``). The relevant command-line options are:
 
 - ``--cir-folder``: Folder containing ``config.json`` and ``cirs.bin`` (file mode only).
 - ``--cir-zmq-num-taps``: Number of CIR taps (ZMQ mode only).
 
-A new CIR folder can be generated with the SionnaRT GUI, and then copied to the OAI `plugins/channel_emulation/` directory.
-
-By default, the pass-through CIR folder is used (``plugins/channel_emulation/data/pass_through_cir``), which applies no distortion to the signal and is useful for verifying the setup.
+Without one of these options, the channel emulator is disabled. The pass-through CIR folder (``plugins/channel_emulation/data/pass_through_cir``) applies no distortion to the signal and is useful for verifying the setup.
 
 
 .. _nvidia_mps:
@@ -120,27 +149,17 @@ By default, the pass-through CIR folder is used (``plugins/channel_emulation/dat
 NVIDIA MPS
 ----------
 
-When running the SionnaRT GUI alongside the gNB, `NVIDIA Multi-Process Service (MPS) <https://docs.nvidia.com/deploy/mps/index.html>`_ is recommended to share the GPU between the ray tracer and the gNB process. Without MPS, these processes are time-sliced, which introduces latency spikes incompatible with the strict real-time requirements of the gNB. Note that the primary reason for MPS is the co-existence of the ray tracing and the gNB process; the individual CUDA plugins within the gNB are less of a concern since they run within the same process.
-
-MPS must be started **before** launching the gNB. The ``./scripts/start_mps.sh`` script handles this automatically:
-
-.. code-block:: bash
-
-   # Start MPS
-   ./scripts/start_mps.sh
-
-   ...
-
-   # Stop MPS
-   ./scripts/stop_mps.sh
-
-The default active thread percentage is 40%, balancing GPU resources between the channel emulator and other CUDA plugins. It can be overridden via the ``MPS_ACTIVE_THREAD_PCT`` environment variable.
+The launcher manages `NVIDIA Multi-Process Service (MPS) <https://docs.nvidia.com/deploy/mps/index.html>`_
+for a local GUI. In ``rfsim`` it starts the gNB first, then MPS for the
+GUI only (40% active threads). The 106-PRB DGX Spark B210 profile starts
+MPS first so the gNB and GUI share one server. Set ``SRK_GUI_MPS_PERCENT``
+to override the GUI limit. ``stop_system.sh`` stops the managed services.
 
 
 File-Based CIR Source
 ---------------------
 
-CIR data can be exported directly from the `SionnaRT GUI <https://github.com/NVlabs/sionna-rt-gui>`_ and placed into the ``plugins/channel_emulation/`` directory for use with the file loader.
+CIR data can be exported directly from the `SionnaRT GUI <https://github.com/NVlabs/sionna-rt-gui>`_ into a folder below ``plugins/channel_emulation/`` for use with the file loader. The GUI currently names the two exported files ``cir_export.json`` and ``cir_export.bin``; rename them to ``config.json`` and ``cirs.bin``.
 
 The file loader (``plugins/channel_emulation/file_loader/``) reads pre-computed CIRs from a folder containing two files:
 
@@ -161,7 +180,7 @@ The file loader (``plugins/channel_emulation/file_loader/``) reads pre-computed 
    }
 
 - ``num_taps``: Number of taps per CIR.
-- ``num_cirs``: Total number of CIR entries in the binary file. Must be divisible by the number of OFDM symbols per slot.
+- ``num_cirs``: Total number of CIR entries in the binary file. At least one complete slot is required; trailing entries that do not form a complete slot are ignored.
 - ``sigma_scaling``: Scaling factor :math:`\sigma_{\text{scaling}}` for noise computation (see :eq:`eq:channel_emulation_noise_std`).
 - ``sigma_max``: Maximum noise standard deviation :math:`\sigma_{\max}` (see :eq:`eq:channel_emulation_noise_std`).
 
@@ -177,7 +196,7 @@ Each entry corresponds to one OFDM symbol and has the following packed layout:
        uint16_t tap_indices[num_taps];    // Tap delay indices
    };
 
-CIRs are organized into slots of ``num_symbols_per_slot`` entries each. When the end of the file is reached, playback wraps around to the beginning.
+CIRs are organized into slots of ``num_symbols_per_slot`` entries each. The scene is played at one slot of CIRs per slot of the gNB, for uplink and downlink alike. When the end of the file is reached, playback wraps around to the beginning.
 
 **Pass-through CIR.** A pass-through CIR is provided in ``plugins/channel_emulation/data/pass_through_cir/`` for testing and debugging. It applies no distortion (:math:`y[n] = x[n]`), configured with a single unity-gain tap and zero noise.
 
@@ -194,10 +213,10 @@ where ``-o`` specifies the output folder, ``-s`` the number of symbols per slot 
 ZMQ-Based CIR Source
 --------------------
 
-The ZMQ mode is activated by loading the ``cir_zmq`` library (see `Configuration`_). The number of CIR taps is set via the parameter ``--cir-zmq-num-taps``.
+The ZMQ mode is activated by setting the number of CIR taps via the parameter ``--cir-zmq-num-taps`` (see `Configuration`_).
 
-The ZMQ CIR source (``plugins/channel_emulation/zmq_loader/``) exposes a ZeroMQ REP socket on port 5555 that accepts JSON messages to update CIRs at runtime.
-In case the GUI is running on a different machine, you can forward the ports 5555 and 5556 to the DGX Spark via ssh port forwarding.
+The ZMQ CIR source (``plugins/channel_emulation/zmq_loader/``) exposes a ZeroMQ REP socket on container port 5555 that accepts JSON messages to update CIRs at runtime. The protocol is unauthenticated, so Docker publishes it only on host loopback as port 5556; do not expose it directly to an untrusted network.
+If the GUI runs on a different machine, use SSH port forwarding for host ports 5555 and 5556.
 
 Supported message types are:
 
@@ -210,16 +229,16 @@ This is the recommended mode for interactive use with the SionnaRT GUI, which st
 Technical Background
 --------------------
 
-The CUDA channel emulator applies channel impulse responses (CIRs) to data samples to simulate signal distortion caused by the channel as shown in :numref:`fig:chemu_overview`. It supports a different CIR and noise standard deviation for each OFDM symbol, enabling the modeling of time-varying channels. The channel emulator computes:
+The CUDA channel emulator applies channel impulse responses (CIRs) to IQ samples to simulate signal distortion caused by the channel as shown in :numref:`fig:chemu_overview`. It supports a different CIR and noise standard deviation for each OFDM symbol, enabling the modeling of time-varying channels. The channel emulator computes:
 
 .. math::
     :label: eq:channel_emulation
 
     y[n] = \sum_{\ell=0}^{L-1} h_s[\ell] x[n-\ell] + \sigma_s w[n]
 
-Here, :math:`y[n]` is the :math:`n`-th output sample, :math:`h_s[\ell]` is the tap coefficient at delay :math:`\ell` for OFDM symbol :math:`s`, :math:`x[n-\ell]` is the corresponding input sample, :math:`\sigma_s` is the noise standard deviation for OFDM symbol :math:`s`, :math:`w[n]` is a random normally distributed noise sample, and :math:`L` is the number of taps in the CIR.
+Here, :math:`y[n]` is the :math:`n`-th output sample, :math:`h_s[\ell]` is the tap coefficient at delay :math:`\ell` for OFDM symbol :math:`s`, :math:`x[n-\ell]` is the corresponding input sample, :math:`\sigma_s` is the noise standard deviation for OFDM symbol :math:`s`, :math:`w[n]` is a complex Gaussian noise sample with unit variance, and :math:`L` is the number of taps in the CIR.
 
-.. figure:: ../../../doc/source/figs/ofdm_symbols.png
+.. figure:: figs/ofdm_symbols.png
     :name: fig:ofdm_symbols
     :scale: 25 %
     :align: center
@@ -242,6 +261,8 @@ where :math:`\bar{h}_s[\ell] = h_s[\ell] / \lVert h_s \rVert` is the normalized 
 
 When :math:`\sigma_{\text{scaling}} / \lVert h_s \rVert \leq \sigma_{\max}`, this yields the same SNR as the original equation :eq:`eq:channel_emulation`.
 
+The noise standard deviation is given in units of the 16-bit IQ samples of the gNB, so the resulting SNR depends on the signal level. In the RF simulator, for example, the pass-through CIR with a ``sigma_scaling`` of 40 and 100 results in an uplink SNR of about 19 dB and 11 dB, respectively.
+
 **Tap reordering.** The taps can be applied in any order using explicit delay indices :math:`\tau_s[\ell]`, enabling processing by decreasing amplitude. This allows reducing the effective number of taps :math:`L` while still capturing most of the channel energy.
 
 
@@ -252,14 +273,14 @@ Like other plugins, the CUDA channel emulator is provided as a shared library, l
 
 The radio unit (RU) invokes the channel emulator to apply CIRs to data samples immediately after reading them from the RF frontend (uplink), and just before writing them to the RF frontend (downlink).
 
-.. figure:: ../../../doc/source/figs/oai_flow_ul.png
+.. figure:: figs/oai_flow_ul.png
     :name: fig:oai_flow_ul
     :scale: 25 %
     :align: center
 
     Uplink processing flow with CUDA channel emulator.
 
-.. figure:: ../../../doc/source/figs/oai_flow_dl.png
+.. figure:: figs/oai_flow_dl.png
     :name: fig:oai_flow_dl
     :scale: 25 %
     :align: center
@@ -269,6 +290,15 @@ The radio unit (RU) invokes the channel emulator to apply CIRs to data samples i
 In both directions, a slot of IQ samples is stored in a circular buffer. The channel emulator applies the CIRs in place before the samples are forwarded. This process is repeated for each slot sequentially.
 
 **CUDA implementation.** Each CUDA thread computes the convolution for a single output sample. On DGX Spark and Jetson platforms, the shared memory architecture avoids costly host-device memory transfers typical of split-memory systems.
+
+**Slot latency.** With channel emulation configured, start the gNB with
+``SRK_CHN_EMU_PROFILE=1 ./scripts/start_system.sh b200`` to enable timing.
+After the startup bypass, ``chn_emu_profile`` lines in the gNB log report
+p50, p99, p99.9 and maximum latency in microseconds for RX and TX separately.
+``gpu_us`` measures the CUDA event interval around the kernel. ``submit_wait_us``
+is the remaining host time from submission through synchronization, including
+queueing and wakeup. ``total_us`` also includes input staging and output copying.
+Profiling is off by default because CUDA events add overhead.
 
 
 Testing

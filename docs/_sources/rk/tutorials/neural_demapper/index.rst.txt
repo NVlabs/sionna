@@ -3,7 +3,7 @@
 Integration of a Neural Demapper
 ================================
 
-.. figure:: ../../../doc/source/figs/tutorial_nn_demapper_overview.png
+.. figure:: figs/tutorial_nn_demapper_overview.png
    :align: center
    :width: 600px
    :alt: Neural Demapper Overview
@@ -14,7 +14,7 @@ Note that the main purpose of this tutorial is to show the efficient integration
 
 In this tutorial, you will learn:
 
-* How to export the trained model from Sionna to TensorRT
+* How to export the trained model from PyTorch to TensorRT
 * How to integrate the TensorRT engine into the 5G stack
 * CUDA graphs for latency reductions
 

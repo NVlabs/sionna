@@ -9,7 +9,10 @@ By following this guide, you can set up your private software-defined 5G network
     Ensure compliance with local RF spectrum regulations before conducting over-the-air experiments.
 
 .. note::
-   If you have your DGX Spark (DGX OS 7.3 or later) or Jetson (Jetpack R36.3 or later) system ready and if you are experienced with OAI, the shortest path to get started is:
+   On a freshly flashed AGX Orin or Orin Nano Super, follow the
+   :ref:`JetPack 6.2.1 setup <orin_setup>` from installation through
+   the first RF simulation. For DGX Spark (DGX OS 7.3 or later) or
+   :ref:`jetson_thor`, the short path for experienced OAI users is:
 
    .. code-block:: bash
 
@@ -54,7 +57,8 @@ Hardware Requirements
 * `NVIDIA DGX Spark <https://www.nvidia.com/en-us/products/workstations/dgx-spark/>`_
 * `Ettus USRP B210/B206mini <https://www.ettus.com/product-categories/usrp-bus-series/>`_
 * `Quectel RM520N-GLAA module <https://www.quectel.com/product/5g-rm520n-series/>`_ connected to a host PC
-* `Programmable SIM cards <https://open-cells.com/index.php/sim-cards/>`_
+* `Programmable SIM, USIM, or ISIM card <https://sysmocom.de/products/sim/sysmoisim-sja5/index.html>`_
+* PC/SC-compatible smart-card reader
 * RF cables, splitters/combiners, attenuators, and/or antennas
 
 Connect the components as shown in :numref:`figure_system_setup`.
@@ -74,7 +78,7 @@ Install the prerequisites:
 .. code-block:: bash
 
    sudo apt update
-   sudo apt install -y git
+   sudo apt install -y git git-lfs
 
 Clone the repository:
 
@@ -84,14 +88,18 @@ Clone the repository:
    cd sionna-rk
 
 .. note::
-   The following steps can also be executed via:
+   The automated setup path is:
 
    .. code-block:: bash
 
       make prepare-system
 
+   This command performs the system configuration below, creates the Python
+   environment and installs UHD. On Jetson, it also installs the custom
+   kernel. After it completes, reboot and continue with the USRP
+   verification in Step 2.
 
-Configure the system:
+Alternatively, perform the setup manually:
 
 .. code-block:: bash
 
@@ -99,28 +107,27 @@ Configure the system:
    sudo reboot
 
 
-For testing and development, create a virtual environment and install Python packages:
+The installer creates a Python virtual environment in ``env`` with the
+packages for your platform. Activate it for testing and development:
 
 .. code-block:: bash
 
-   python3 -m venv env
    source env/bin/activate
-   pip install -r requirements.txt
-
-   # pip install -r requirements_thor.txt for Thor
-   # pip install -r requirements_orin.txt for Orin
 
 Step 2: USRP Setup
 ------------------
 
-Install UHD drivers and verify the USRP connection:
+If you used ``make prepare-system``, UHD is already installed. Otherwise,
+install it manually:
 
 .. code-block:: bash
 
-   # Run install script
    ./scripts/install-usrp.sh
 
-   # Verify connection
+Connect the USRP and verify that it is detected:
+
+.. code-block:: bash
+
    uhd_find_devices
    uhd_usrp_probe
 
@@ -133,16 +140,7 @@ Install UHD drivers and verify the USRP connection:
 Step 3: UE Setup
 ----------------
 
-The next step is the :ref:`sim`.
-Connect the SIM card programmer, download the ``program_uicc`` tool from `here <https://open-cells.com/index.php/sim-cards/>`_ and run the following commands:
-
-.. code-block:: bash
-
-   # Note that the IMSI must be registered in config/common/oai_db.sql
-   # numbers below are already pre-registered in the OAI database
-   sudo ./program_uicc --adm 12345678 --imsi 262990100016069 \
-       --key fec86ba6eb707ed08905757b1bb44b8f \
-       --opc C42449363BBAD02B66D16BC975D77CC1
+Program the SIM with pySim and a PC/SC-compatible reader by following :ref:`sim-pysim`. Ensure that the IMSI is registered in ``config/common/oai_db.sql`` and that the authentication parameters match the core-network configuration.
 
 Insert SIM card into the Quectel modem and configure the modem on the host machine (see :ref:`quectel`):
 
@@ -191,7 +189,13 @@ The system can be configured via environment variables. You can configure the sy
 Edit `config/b200/.env` and set the following parameters:
 
 * Set your USRP serial number
-* Select the configuration file for desired number of PRBs (default is 24, equals 8.64MHz bandwidth)
+
+The number of PRBs and the CPU assignments of each platform are set in
+``config/common/platforms/``: 24 PRBs on AGX Orin and Orin Nano Super, 51 on
+AGX Thor and 106 on DGX Spark. Set ``SRK_PRBS`` to 24, 51 or 106 to select
+another bandwidth. ``start_system.sh`` adjusts the soft-UE options and enables
+three-quarter sampling on the USRP at 106 PRBs. Add ``--dry-run`` to preview
+the settings.
 
 And finally, you can start the system:
 
@@ -276,4 +280,4 @@ We hope that you have enjoyed this quickstart guide! For inspiration and as blue
 
 Check the :ref:`tutorials` page for more info.
 
-For a detailed configuration and troubleshooting, see the :ref:`setup` guide or visit the `GitHub Discussions <https://github.com/NVLabs/sionna/discussions>`_.
+For detailed configuration and troubleshooting, see the :ref:`setup` guide, visit the `Sionna Discussions <https://github.com/NVLabs/sionna/discussions>`_, or report Sionna RK-specific problems in the `Sionna RK GitHub Issues <https://github.com/NVlabs/sionna-rk/issues>`_.

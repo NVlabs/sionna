@@ -65,10 +65,10 @@ EXAMPLES
 
 .. code-block:: bash
 
-    ./install-custom-kernel.sh
-    ./install-custom-kernel.sh --dry-run
-    ./install-custom-kernel.sh --verbose --source ./ext/l4t
-    ./install-custom-kernel.sh --backup-postfix backup
+    ./scripts/install-custom-kernel.sh
+    ./scripts/install-custom-kernel.sh --dry-run
+    ./scripts/install-custom-kernel.sh --verbose --source ./ext/l4t
+    ./scripts/install-custom-kernel.sh --backup-postfix backup
 
 SEE ALSO
 ========

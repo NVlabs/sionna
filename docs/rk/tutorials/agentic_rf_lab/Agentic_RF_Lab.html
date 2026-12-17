@@ -1,0 +1,1271 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Agentic RF Lab &#8212; Sionna 2.2.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=cffce40c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/leaderboard/styles.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+
+    <script src="../../../_static/documentation_options.js?v=16656018"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"chtml": {"matchFontHeight": false}, "tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'rk/tutorials/agentic_rf_lab/Agentic_RF_Lab';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/sionna/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.2.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/custom-icons.js?v=787b2cb3"></script>
+    <script type="module" src="../../../_static/leaderboard/app.js"></script>
+    <link rel="canonical" href="/sionna/rk/tutorials/agentic_rf_lab/Agentic_RF_Lab.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Debugging &amp; Troubleshooting" href="../debugging.html" />
+    <link rel="prev" title="Software-defined End-to-End 5G Network" href="../ue_emulator.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.2.1" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Sionna</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../rt/index.html">
+    Ray Tracing (RT)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../phy/index.html">
+    Physical Layer (PHY)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../sys/index.html">
+    System Level (SYS)
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Research Kit (RK)
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../bench/index.html">
+    Bench
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../made_with_sionna.html">
+    “Made with Sionna”
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../citation.html">
+    Citation
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVlabs/sionna" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/sionna/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../rt/index.html">
+    Ray Tracing (RT)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../phy/index.html">
+    Physical Layer (PHY)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../sys/index.html">
+    System Level (SYS)
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Research Kit (RK)
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../bench/index.html">
+    Bench
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../made_with_sionna.html">
+    “Made with Sionna”
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../citation.html">
+    Citation
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/NVlabs/sionna" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/sionna/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-lg" data-prefix="fa-custom" data-icon="pypi" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../setup.html">Setup</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../setup/platform_preparation.html">Platform Preparation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/bom.html">Bill of Materials</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/spark.html">DGX Spark Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/jetson_thor.html">Jetson AGX Thor Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/jetson_orin.html">Jetson AGX Orin Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/kernel.html">Custom Jetson Linux Kernel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/perf.html">Jetson Performance Tweaks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/UHD.html">USRP Driver Installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/x410.html">USRP X410 Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/sim.html">SIM Card Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/rfsimulator.html">Using RF Simulator Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/quectel.html">Quectel Modem Setup</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../setup/software_configuration.html">Software Configuration</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/OAI.html">OpenAirInterface Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/5g_config.html">5G System Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../setup/sionna.html">Sionna Installation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../setup/first_call.html">Your First Call</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../setup/scripts_reference.html">Documentation of Scripts</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/quickstart-oai.html">quickstart-oai.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/quickstart-cn5g.html">quickstart-cn5g.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/configure-system.html">configure-system.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/install-usrp.html">install-usrp.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/build-custom-kernel.html">build-custom-kernel.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/install-custom-kernel.html">install-custom-kernel.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/start-system.html">start_system.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/stop-system.html">stop_system.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/generate-configs.html">generate-configs.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/build-cn5g-images.html">build-cn5g-images.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/build-oai-images.html">build-oai-images.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/get-config-changes.html">get-config-changes.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/get-oai-changed-files.html">get-oai-changed-files.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/get-oai-cn5g-commit-versions.html">get-oai-cn5g-commit-versions.sh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../scripts/get-oai-commit-versions.html">get-oai-commit-versions.sh</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../setup/system_upgrade.html">System Upgrades</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../tutorials.html">Tutorials</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../run_tutorials.html">Running the Tutorials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data_acquisition/index.html">Plugins &amp; Data Acquisition</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ldpc_srk_cuda/index.html">GPU-Accelerated LDPC Decoding</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ldpc_srk_cuda/LDPC_background.html">Part 1: Background &amp; Python Reference Implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ldpc_srk_cuda/ldpc_cuda.html">Part 2: CUDA Implementation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../neural_demapper/index.html">Integration of a Neural Demapper</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../neural_demapper/Neural_demapper.html">Neural Demapper Training and TensorRT Export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../neural_demapper/accelerated_inference.html">Part 2: GPU-Accelerated inference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../neural_receiver/index.html">5G NR PUSCH Neural Receiver</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../link_adaptation/index.html">Link Adaptation Algorithms</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../link_adaptation/oai-la/oai-la.html">OAI’s Link Adaptation Algorithm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../link_adaptation/olla/olla.html">Inner &amp; Outer Loop Link Adaptation Algorithm (ILLA &amp; OLLA)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../link_adaptation/usage.html">Configuration and Usage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ric_xapps/index.html">RAN Intelligent Controller (RIC) &amp; xApps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../channel_emulation/channel_emulation.html">Real-time Channel Emulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ue_emulator.html">Software-defined End-to-End 5G Network</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Agentic RF Lab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../debugging.html">Debugging &amp; Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/NVlabs/sionna-rk">Get the Code</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Research Kit (RK)</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../tutorials.html" class="nav-link">Tutorials</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Agentic RF Lab</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="Agentic-RF-Lab">
+<h1>Agentic RF Lab<a class="headerlink" href="#Agentic-RF-Lab" title="Link to this heading">#</a></h1>
+<figure class="align-center" id="figure-agentic-rf-lab-overview">
+<a class="reference internal image-reference" href="../../../_images/agentic_rf_lab_overview.png"><img alt="../../../_images/agentic_rf_lab_overview.png" src="../../../_images/agentic_rf_lab_overview.png" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 55 </span><span class="caption-text">An AI agent deploys and evaluates code in the running gNB through an MCP server.</span><a class="headerlink" href="#figure-agentic-rf-lab-overview" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Future R&amp;D labs will place real radio hardware in the agentic AI optimization loop. This tutorial turns the Sionna Research Kit into a prototype of such a lab: a <a class="reference external" href="https://modelcontextprotocol.io">Model Context Protocol (MCP)</a> server exposes the hardware testbed, so that agents can autonomously deploy and evaluate wireless algorithms on live radio hardware. A key enabler is <em>hot-swapping</em>: a new algorithm is loaded into the running gNB while the UE stays connected. This reduces the overhead of
+an evaluation from minutes to seconds.</p>
+<p>As an example, we optimize the channel estimator of the uplink receiver (PUSCH). The <a class="reference external" href="https://nvlabs.github.io/sionna/rk/tutorials/channel_emulation/channel_emulation.html">channel emulator</a> provides challenging and reproducible channel conditions.</p>
+<p>In this tutorial, you will learn:</p>
+<ul class="simple">
+<li><p>How agentic AI can autonomously deploy and validate new algorithms</p></li>
+<li><p>How to expose the hardware-in-the-loop testbed as an MCP server</p></li>
+<li><p>How to hot-swap new algorithms into a running gNB, so that each evaluation takes seconds instead of minutes</p></li>
+</ul>
+<p>For an agentic framework built for autonomous algorithm discovery, see <a class="reference external" href="https://github.com/NVlabs/the-ai-telco-engineer">The AI Telco Engineer</a> [Aoudia2026].</p>
+<div class="admonition note">
+<p><strong>Note:</strong> This tutorial is a blueprint and a tech demo for educational purposes. We optimize the channel estimator as this is a common application. The same workflow can be applied to any other block of the stack, for example the <a class="reference external" href="https://nvlabs.github.io/sionna/rk/tutorials/link_adaptation/index.html">link adaptation</a> or the <a class="reference external" href="https://nvlabs.github.io/sionna/rk/tutorials/neural_receiver/index.html">neural receiver</a>.</p>
+</div>
+<section id="Background">
+<h2>Background<a class="headerlink" href="#Background" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://github.com/NVlabs/the-ai-telco-engineer">The AI Telco Engineer</a> autonomously discovers, implements and refines signal-processing algorithms via an evolutionary search. The output is explicit, human-readable code that researchers can inspect, analyze and verify.</p>
+<p>These agents rely on reproducible evaluation conditions. While this is simple in simulations, for example with <a class="reference external" href="https://nvlabs.github.io/sionna/bench/index.html">Sionna Bench</a>, ensuring reproducible yet challenging channel conditions with <em>hardware-in-the-loop</em> is not straightforward. We therefore show a setup in which candidates run in a live 5G stack; the real-time channel emulator applies ray-traced channel impulse responses from a digital twin, and each candidate is evaluated by its
+end-to-end throughput and compute latency.</p>
+<p>The MCP server hides the hardware testbed and its RF complexity behind a few simple functions that an agent can call. The radio equipment stays in the lab, while the agent only needs a network connection and can run on a laptop, a workstation or in the cloud. You do not need a full agentic framework to get started: a single local agent such as Claude Code or Cursor can connect to the same server and optimize an algorithm with the real hardware in the loop.</p>
+</section>
+<section id="Set-Up-the-Testbed-and-MCP-Server">
+<h2>Set Up the Testbed and MCP Server<a class="headerlink" href="#Set-Up-the-Testbed-and-MCP-Server" title="Link to this heading">#</a></h2>
+<p>We need a running 5G network with uplink traffic, the channel emulator and the MCP server.</p>
+<p><strong>1. Prepare a scene.</strong> Follow the <a class="reference external" href="https://nvlabs.github.io/sionna/rk/tutorials/channel_emulation/channel_emulation.html">channel emulation tutorial</a> to export the channel impulse responses (CIRs) of a trajectory from the <a class="reference external" href="https://github.com/NVlabs/sionna-rt-gui">SionnaRT GUI</a> into a folder below <code class="docutils literal notranslate"><span class="pre">plugins/</span></code>, e.g., <code class="docutils literal notranslate"><span class="pre">plugins/channel_emulation/data/my_scene</span></code>. The file-based emulator plays this trajectory in a loop. Alternatively, <code class="docutils literal notranslate"><span class="pre">plugins/rf_lab/tests/integration/make_tdl_cir.py</span></code>
+generates a scene from the standard 3GPP TDL channel models.</p>
+<p><strong>2. Start the network</strong> with the hot-swap plugin and the file-based channel emulator. As in the other tutorials, the plugin is a shared library that the gNB loads on request. As long as no candidate is active, it uses OAI’s own estimator. Add to the <code class="docutils literal notranslate"><span class="pre">.env</span></code> file of your configuration (e.g., <code class="docutils literal notranslate"><span class="pre">config/b200/.env</span></code>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">GNB_EXTRA_OPTIONS</span><span class="o">=</span><span class="s2">"--loader.chest.shlibversion _hotswap --cir-folder /opt/oai-gnb/plugins/channel_emulation/data/my_scene"</span>
+</pre></div>
+</div>
+<p>Then start the system, connect the UE and start an uplink iperf3 session as described in <a class="reference external" href="https://nvlabs.github.io/sionna/rk/tutorials/run_tutorials.html">Running the Tutorials</a>. The <code class="docutils literal notranslate"><span class="pre">monitor_xapp</span></code> must be running, as it provides the UE statistics. The gNB logs contain the following line:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[chest] following /opt/oai-gnb/plugins/rf_lab/hotswap/active
+</pre></div>
+</div>
+<p><strong>3. Start the MCP server</strong> on the machine that runs the gNB:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>plugins/rf_lab/hotswap
+<span class="nb">export</span><span class="w"> </span><span class="nv">RFLAB_CIR_FOLDER</span><span class="o">=</span>plugins/channel_emulation/data/my_scene
+python<span class="w"> </span>plugins/rf_lab/rflab/server.py<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</pre></div>
+</div>
+<p>The gNB container shares the <em>hot-swap folder</em> <code class="docutils literal notranslate"><span class="pre">plugins/rf_lab/hotswap</span></code> with the server.</p>
+<p>The rest of this notebook is a client and can run on any machine that can reach the server.</p>
+</section>
+<section id="Connect-the-MCP-Client">
+<h2>Connect the MCP Client<a class="headerlink" href="#Connect-the-MCP-Client" title="Link to this heading">#</a></h2>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Python imports</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mcp</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+
+<span class="n">SERVER</span> <span class="o">=</span> <span class="s2">"http://localhost:8000/mcp"</span> <span class="c1"># Address of the MCP server</span>
+
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="n">tool</span><span class="p">,</span> <span class="o">**</span><span class="n">arguments</span><span class="p">):</span>
+    <span class="c1"># Call one tool of the MCP server and return its result</span>
+    <span class="c1"># The MCP client is async only; Jupyter allows `await` directly in a cell</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">Client</span><span class="p">(</span><span class="n">SERVER</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">call_tool</span><span class="p">(</span><span class="n">tool</span><span class="p">,</span> <span class="n">arguments</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">content</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">text</span>
+</pre></div>
+</div>
+</div>
+<p>Let’s first list the tools of the testbed. This is what an agent sees when it connects.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">with</span> <span class="n">Client</span><span class="p">(</span><span class="n">SERVER</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+    <span class="n">tools</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">list_tools</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">tool</span> <span class="ow">in</span> <span class="n">tools</span><span class="o">.</span><span class="n">tools</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tool</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="se">\n</span><span class="s2">    </span><span class="si">{</span><span class="n">tool</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+get_template
+    Return the template: a least-squares estimator in C with the contract in its comments.
+
+submit_estimator
+    Register C code under a new name and run the checks: build, symbols, output and memory, latency.
+
+list_estimators
+    List the registered estimators, which one the gNB runs and its live latency.
+
+activate_estimator
+    Hot-swap an estimator into the running gNB; &#34;default&#34; returns to OAI&#39;s own estimator.
+
+evaluate_estimator
+    Run an estimator for one loop of the emulated scene, then restore the previous one.
+
+</pre></div></div>
+</div>
+<p>The testbed offers five tools. The server handles the radio and testbed operations behind them.</p>
+<p>Two estimators are registered when the server starts: <code class="docutils literal notranslate"><span class="pre">ls</span></code>, a textbook least-squares estimator, and <code class="docutils literal notranslate"><span class="pre">agentic-wiener</span></code>, which was found by a coding agent. The estimator named <code class="docutils literal notranslate"><span class="pre">default</span></code> is the one built into OpenAirInterface (OAI) and acts as the fallback.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">call</span><span class="p">(</span><span class="s2">"list_estimators"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;estimators&#39;: {&#39;agentic-wiener&#39;: {&#39;passed&#39;: True, &#39;p99_us&#39;: 60.64},
+  &#39;broken&#39;: {&#39;passed&#39;: False, &#39;p99_us&#39;: None},
+  &#39;ls&#39;: {&#39;passed&#39;: True, &#39;p99_us&#39;: 10.59},
+  &#39;smooth&#39;: {&#39;passed&#39;: True, &#39;p99_us&#39;: 7.46},
+  &#39;smooth-w1&#39;: {&#39;passed&#39;: True, &#39;p99_us&#39;: 18.34},
+  &#39;smooth-w4&#39;: {&#39;passed&#39;: True, &#39;p99_us&#39;: 18.88},
+  &#39;smooth-w8&#39;: {&#39;passed&#39;: True, &#39;p99_us&#39;: 18.8}},
+ &#39;active&#39;: &#39;default&#39;,
+ &#39;live&#39;: {&#39;active&#39;: &#39;default&#39;,
+  &#39;calls&#39;: 26657,
+  &#39;p50_us&#39;: 35.6,
+  &#39;p99_us&#39;: 51.4,
+  &#39;error&#39;: &#39;&#39;},
+ &#39;busy&#39;: None}
+</pre></div></div>
+</div>
+</section>
+<section id="Implement-Channel-Estimator">
+<h2>Implement Channel Estimator<a class="headerlink" href="#Implement-Channel-Estimator" title="Link to this heading">#</a></h2>
+<p>The template defines what the testbed expects from a channel estimator: it is the least-squares estimator with the contract in its comments.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">template</span> <span class="o">=</span> <span class="k">await</span> <span class="n">call</span><span class="p">(</span><span class="s2">"get_template"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">template</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+/*
+SPDX-FileCopyrightText: Copyright (c) 2024-2026 NVIDIA CORPORATION &amp; AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+*/
+// Least-squares channel estimate with linear interpolation.
+//
+// This is the template: copy it, keep the signature, change the body.
+//
+// The gNB calls channel_estimator() once per RX antenna and DMRS symbol of
+// every PUSCH transmission.
+//
+//   z      LS estimates on the DMRS pilots: 6 * n_prb complex values, stored
+//          as (re, im) pairs. Pilot m sits on subcarrier k = 2m and holds
+//          y * conj(x), the received pilot with the known symbol removed,
+//          i.e. the channel plus noise.
+//   h      Output: the channel on all 12 * n_prb subcarriers (pilots and
+//          data), stored as (re, im) pairs at the same scale as z.
+//   n_prb  Number of resource blocks of this transmission (1 to 273).
+//
+// Rules: plain C in a single file, no state between calls, no heap, no I/O,
+// only libm. The code is compiled with -Wall -Werror and must pass the output,
+// memory and latency checks before it may run in the live gNB.
+
+void channel_estimator(const float *z, float *h, int n_prb)
+{
+    const int n_pilots = 6 * n_prb;
+
+    for (int m = 0; m &lt; n_pilots; m++) {
+        // Even subcarrier k = 2m carries a pilot: keep its LS estimate.
+        h[4 * m] = z[2 * m];
+        h[4 * m + 1] = z[2 * m + 1];
+
+        // Odd subcarrier k = 2m + 1: the mean of the two neighboring pilots.
+        // The last one has no pilot above it and repeats the last pilot.
+        const int next = (m + 1 &lt; n_pilots) ? m + 1 : m;
+        h[4 * m + 2] = 0.5f * (z[2 * m] + z[2 * next]);
+        h[4 * m + 3] = 0.5f * (z[2 * m + 1] + z[2 * next + 1]);
+    }
+}
+
+</pre></div></div>
+</div>
+<p>An estimator is a single C function. The gNB calls it for every receive antenna and every DMRS symbol of an uplink transmission. We use plain C as it can be compiled and loaded into the CPU-based receiver of the gNB without further tooling. The same idea carries over to CUDA kernels for a GPU-accelerated physical layer.</p>
+<p>As an example, we implement a new channel estimator that smooths each pilot with its two neighbors before interpolating, and register it through the MCP server.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">smooth</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'''</span>
+<span class="s1">// Weighted average of each pilot with its two neighbors, then linear interpolation.</span>
+<span class="s1">#define CENTER_WEIGHT 2.0f  // weight of the pilot itself; the neighbors have weight 1</span>
+
+<span class="s1">void channel_estimator(const float *z, float *h, int n_prb)</span>
+<span class="s1">{</span>
+<span class="s1">    const int n_pilots = 6 * n_prb;</span>
+<span class="s1">    float s[2 * 6 * 273];  // smoothed pilots</span>
+
+<span class="s1">    for (int m = 0; m &lt; n_pilots; m++) {</span>
+<span class="s1">        float re = CENTER_WEIGHT * z[2 * m], im = CENTER_WEIGHT * z[2 * m + 1], weight = CENTER_WEIGHT;</span>
+<span class="s1">        if (m &gt; 0) {</span>
+<span class="s1">            re += z[2 * m - 2], im += z[2 * m - 1], weight += 1;</span>
+<span class="s1">        }</span>
+<span class="s1">        if (m + 1 &lt; n_pilots) {</span>
+<span class="s1">            re += z[2 * m + 2], im += z[2 * m + 3], weight += 1;</span>
+<span class="s1">        }</span>
+<span class="s1">        s[2 * m] = re / weight;</span>
+<span class="s1">        s[2 * m + 1] = im / weight;</span>
+<span class="s1">    }</span>
+
+<span class="s1">    for (int m = 0; m &lt; n_pilots; m++) {</span>
+<span class="s1">        const int next = (m + 1 &lt; n_pilots) ? m + 1 : m;</span>
+<span class="s1">        h[4 * m] = s[2 * m];</span>
+<span class="s1">        h[4 * m + 1] = s[2 * m + 1];</span>
+<span class="s1">        h[4 * m + 2] = 0.5f * (s[2 * m] + s[2 * next]);</span>
+<span class="s1">        h[4 * m + 3] = 0.5f * (s[2 * m + 1] + s[2 * next + 1]);</span>
+<span class="s1">    }</span>
+<span class="s1">}</span>
+<span class="s1">'''</span>
+
+<span class="c1"># Send the C code to the server for compilation and registration</span>
+<span class="n">report</span> <span class="o">=</span> <span class="k">await</span> <span class="n">call</span><span class="p">(</span><span class="s2">"submit_estimator"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"smooth"</span><span class="p">,</span> <span class="n">c_code</span><span class="o">=</span><span class="n">smooth</span><span class="p">)</span>
+<span class="n">report</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;name&#39;: &#39;smooth&#39;,
+ &#39;passed&#39;: True,
+ &#39;checks&#39;: {&#39;name&#39;: {&#39;ok&#39;: True},
+  &#39;build&#39;: {&#39;ok&#39;: True, &#39;log&#39;: &#39;&#39;},
+  &#39;symbols&#39;: {&#39;ok&#39;: True, &#39;forbidden&#39;: [], &#39;state&#39;: []},
+  &#39;output&#39;: {&#39;ok&#39;: True,
+   &#39;nmse_db&#39;: {&#39;1&#39;: -22.42,
+    &#39;4&#39;: -22.64,
+    &#39;24&#39;: -24.22,
+    &#39;51&#39;: -23.45,
+    &#39;106&#39;: -24.13,
+    &#39;273&#39;: -24.69},
+   &#39;reason&#39;: &#39;&#39;},
+  &#39;latency&#39;: {&#39;ok&#39;: True, &#39;p50_us&#39;: 5.06, &#39;p99_us&#39;: 7.46, &#39;n_prb&#39;: 273}}}
+</pre></div></div>
+</div>
+<p>The server automatically applies a sequence of checks:</p>
+<ul class="simple">
+<li><p><strong>build</strong>: the code compiles without warnings.</p></li>
+<li><p><strong>symbols</strong>: the library only imports math functions and keeps no state between calls. Calls to the heap, files or threads are rejected; depending on the use case, this enforcement can be removed.</p></li>
+<li><p><strong>output</strong>: the estimator runs on synthetic multipath channels for several allocation sizes. Its output must be finite and not much worse than least squares. This runs under the address sanitizer, which detects accesses beyond the ends of the input and output arrays.</p></li>
+<li><p><strong>latency</strong>: the 99th percentile of the execution time of 1000 calls must stay within the budget of 100 µs (<code class="docutils literal notranslate"><span class="pre">LATENCY_BUDGET_US</span></code> in <code class="docutils literal notranslate"><span class="pre">plugins/rf_lab/rflab/server.py</span></code>). The watchdog of the hot-swap uses the same budget.</p></li>
+</ul>
+<p>An estimator is accepted only if all checks pass. Names are unique; a modified version requires a new name.</p>
+<p>These checks prevent erroneous code snippets from crashing the running gNB or detaching the UE; a required restart could block the testbed for minutes.</p>
+<p>The following faulty estimator writes beyond the end of the output array.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">broken</span> <span class="o">=</span> <span class="n">smooth</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"m &lt; n_pilots; m++) {</span><span class="se">\n</span><span class="s2">        const int next"</span><span class="p">,</span> <span class="s2">"m &lt;= n_pilots; m++) {</span><span class="se">\n</span><span class="s2">        const int next"</span><span class="p">)</span>
+
+<span class="n">report</span> <span class="o">=</span> <span class="k">await</span> <span class="n">call</span><span class="p">(</span><span class="s2">"submit_estimator"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"broken"</span><span class="p">,</span> <span class="n">c_code</span><span class="o">=</span><span class="n">broken</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"passed:"</span><span class="p">,</span> <span class="n">report</span><span class="p">[</span><span class="s2">"passed"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">[</span><span class="s2">"checks"</span><span class="p">][</span><span class="s2">"output"</span><span class="p">][</span><span class="s2">"reason"</span><span class="p">][:</span><span class="mi">300</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+passed: False
+memory error: ================================================================= ==614752==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x508000000200 at pc 0xea9295dd0dcc bp 0xffffc84f2110 sp 0xffffc84f2100 WRITE of size 4 at 0x508000000200 thread T0 #0 0xea9295dd0dc8 in channel_estimato
+</pre></div></div>
+</div>
+<p>The memory check caught the bug before it could corrupt the gNB.</p>
+<p>Such protection is essential when a large number of agent-generated candidates is evaluated.</p>
+</section>
+<section id="Hot-Swap-Deployment">
+<h2>Hot-Swap Deployment<a class="headerlink" href="#Hot-Swap-Deployment" title="Link to this heading">#</a></h2>
+<p>Let’s deploy the estimator into the running network. The UE stays connected and the traffic keeps flowing.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">call</span><span class="p">(</span><span class="s2">"activate_estimator"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"smooth"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;active&#39;: &#39;smooth&#39;, &#39;watchdog&#39;: &#39;passed&#39;}
+</pre></div></div>
+</div>
+<p>The hot-swap consists of three steps:</p>
+<ol class="arabic simple">
+<li><p>The MCP server copies the compiled library (<code class="docutils literal notranslate"><span class="pre">.so</span></code> file) into the hot-swap folder and writes its name into the file <code class="docutils literal notranslate"><span class="pre">active</span></code>.</p></li>
+<li><p>A background thread in the gNB notices the change, loads the library and replaces a single function pointer. Within a fraction of a second, the uplink uses the new estimator.</p></li>
+<li><p>A watchdog observes the uplink for a few seconds. If the uplink is lost, the block error rate jumps or the estimator exceeds its latency budget, the server switches back automatically.</p></li>
+</ol>
+<p>Note that the example in this tutorial covers the most common uplink configuration (DMRS type 1, single layer). For other configurations, the gNB keeps its built-in estimator and the server reports that the candidate did not run.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">status</span> <span class="o">=</span> <span class="k">await</span> <span class="n">call</span><span class="p">(</span><span class="s2">"list_estimators"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"active:"</span><span class="p">,</span> <span class="n">status</span><span class="p">[</span><span class="s2">"active"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"live:  "</span><span class="p">,</span> <span class="n">status</span><span class="p">[</span><span class="s2">"live"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+active: smooth
+live:   {&#39;active&#39;: &#39;smooth&#39;, &#39;calls&#39;: 5091, &#39;p50_us&#39;: 22.5, &#39;p99_us&#39;: 41.6, &#39;error&#39;: &#39;&#39;}
+</pre></div></div>
+</div>
+<p>The live latency is measured in the gNB around the entire channel estimation step of one antenna and DMRS symbol. Besides the estimator itself, it includes the least-squares estimates on the pilots, the conversion to the fixed-point format of the gNB and the noise and delay estimation. It is therefore higher than in the offline check, which times the bare function. The built-in estimator is measured in the same way, so that all candidates can be compared.</p>
+<p>Finally, we switch back to the built-in estimator:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">call</span><span class="p">(</span><span class="s2">"activate_estimator"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;active&#39;: &#39;default&#39;, &#39;watchdog&#39;: &#39;passed&#39;}
+</pre></div></div>
+</div>
+</section>
+<section id="Evaluate-Performance">
+<h2>Evaluate Performance<a class="headerlink" href="#Evaluate-Performance" title="Link to this heading">#</a></h2>
+<p>One evaluation is one run of the user through the entire scene. The emulator plays the trajectory in a loop, so every evaluation covers the same channel conditions, which makes the results reproducible.</p>
+<p><code class="docutils literal notranslate"><span class="pre">evaluate_estimator</span></code> deploys an estimator, waits a few seconds until the link adaptation has settled, measures over one loop and restores the previous estimator. We compare all estimators.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"default"</span><span class="p">,</span> <span class="s2">"ls"</span><span class="p">,</span> <span class="s2">"agentic-wiener"</span><span class="p">,</span> <span class="s2">"smooth"</span><span class="p">]:</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">call</span><span class="p">(</span><span class="s2">"evaluate_estimator"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;name&#39;: &#39;default&#39;, &#39;seconds&#39;: 30.0, &#39;ul_mbps&#39;: 15.96, &#39;bler&#39;: 0.112, &#39;mcs&#39;: 11.7, &#39;live_p50_us&#39;: 35.6, &#39;live_p99_us&#39;: 47.9}
+{&#39;name&#39;: &#39;ls&#39;, &#39;seconds&#39;: 30.0, &#39;ul_mbps&#39;: 16.5, &#39;bler&#39;: 0.109, &#39;mcs&#39;: 12.0, &#39;live_p50_us&#39;: 21.6, &#39;live_p99_us&#39;: 26.6}
+{&#39;name&#39;: &#39;agentic-wiener&#39;, &#39;seconds&#39;: 30.0, &#39;ul_mbps&#39;: 18.43, &#39;bler&#39;: 0.115, &#39;mcs&#39;: 13.5, &#39;live_p50_us&#39;: 36.3, &#39;live_p99_us&#39;: 43.3}
+{&#39;name&#39;: &#39;smooth&#39;, &#39;seconds&#39;: 30.0, &#39;ul_mbps&#39;: 16.87, &#39;bler&#39;: 0.112, &#39;mcs&#39;: 12.4, &#39;live_p50_us&#39;: 22.6, &#39;live_p99_us&#39;: 36.7}
+</pre></div></div>
+</div>
+<p>Let’s plot the Pareto front: the candidates for which no other candidate is both faster and achieves a higher throughput.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># A candidate is on the Pareto front if no other one is at least as fast and at least as good</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dominated</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">o</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">r</span> <span class="ow">and</span> <span class="n">o</span><span class="p">[</span><span class="s2">"live_p50_us"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"live_p50_us"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">o</span><span class="p">[</span><span class="s2">"ul_mbps"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"ul_mbps"</span><span class="p">]</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">results</span><span class="p">)</span>
+
+<span class="n">front</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">((</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">dominated</span><span class="p">(</span><span class="n">r</span><span class="p">)),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"live_p50_us"</span><span class="p">])</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="s2">"live_p50_us"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="p">],</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"ul_mbps"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Dominated"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">step</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="s2">"live_p50_us"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">front</span><span class="p">],</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"ul_mbps"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">front</span><span class="p">],</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s2">"post"</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Pareto front"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"live_p50_us"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"ul_mbps"</span><span class="p">]),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Execution latency, median (µs)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Uplink throughput (Mbit/s)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Pareto front of the PUSCH channel estimator candidates"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">margins</span><span class="p">(</span><span class="mf">0.15</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../../ext/build/doctrees/nbsphinx/rk_tutorials_agentic_rf_lab_Agentic_RF_Lab_29_0.png" src="../../../_images/rk_tutorials_agentic_rf_lab_Agentic_RF_Lab_29_0.png" />
+</div>
+</div>
+<p>The evaluation combines the uplink throughput of the live network with the execution latency of the estimator. Better channel estimates allow the link adaptation to select a higher modulation and coding scheme (MCS), which increases the throughput, but typically cost more compute. The best candidates are in the upper left corner.</p>
+<p>Note that the uplink throughput also depends on the scheduled resources (PRBs) and the uplink traffic, which can be influenced by higher layers. The average MCS index may be a more stable PHY-layer metric. In the results above, <code class="docutils literal notranslate"><span class="pre">agentic-wiener</span></code> also achieves the highest MCS.</p>
+</section>
+<section id="Closing-the-Loop">
+<h2>Closing the Loop<a class="headerlink" href="#Closing-the-Loop" title="Link to this heading">#</a></h2>
+<p>An agent now has everything it needs: it can deploy code and gets a measurement as feedback. The simplest optimization loop takes only a few lines. In this toy example, we search over the weight of the center pilot of our estimator; an agent would write new code instead.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">best</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">for</span> <span class="n">weight</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">]:</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"smooth-w</span><span class="si">{</span><span class="n">weight</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">c_code</span> <span class="o">=</span> <span class="n">smooth</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"CENTER_WEIGHT 2.0f"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"CENTER_WEIGHT </span><span class="si">{</span><span class="n">weight</span><span class="si">}</span><span class="s2">.0f"</span><span class="p">)</span>              <span class="c1"># Propose</span>
+    <span class="n">report</span> <span class="o">=</span> <span class="k">await</span> <span class="n">call</span><span class="p">(</span><span class="s2">"submit_estimator"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">c_code</span><span class="o">=</span><span class="n">c_code</span><span class="p">)</span>                        <span class="c1"># Check</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">report</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"passed"</span><span class="p">):</span>
+        <span class="k">continue</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">call</span><span class="p">(</span><span class="s2">"evaluate_estimator"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>                                     <span class="c1"># Evaluate</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">best</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">result</span><span class="p">[</span><span class="s2">"ul_mbps"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">best</span><span class="p">[</span><span class="s2">"ul_mbps"</span><span class="p">]:</span>                                   <span class="c1"># Keep the best</span>
+        <span class="n">best</span> <span class="o">=</span> <span class="n">result</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Best candidate:"</span><span class="p">,</span> <span class="n">best</span><span class="p">[</span><span class="s2">"name"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;name&#39;: &#39;smooth-w1&#39;, &#39;seconds&#39;: 30.0, &#39;ul_mbps&#39;: 17.36, &#39;bler&#39;: 0.111, &#39;mcs&#39;: 12.6, &#39;live_p50_us&#39;: 22.3, &#39;live_p99_us&#39;: 39.0}
+{&#39;name&#39;: &#39;smooth-w4&#39;, &#39;seconds&#39;: 30.0, &#39;ul_mbps&#39;: 19.01, &#39;bler&#39;: 0.11, &#39;mcs&#39;: 13.8, &#39;live_p50_us&#39;: 22.5, &#39;live_p99_us&#39;: 31.6}
+{&#39;name&#39;: &#39;smooth-w8&#39;, &#39;seconds&#39;: 30.0, &#39;ul_mbps&#39;: 16.55, &#39;bler&#39;: 0.115, &#39;mcs&#39;: 12.2, &#39;live_p50_us&#39;: 22.5, &#39;live_p99_us&#39;: 35.0}
+
+Best candidate: smooth-w4
+</pre></div></div>
+</div>
+<p>A single evaluation varies by 1 to 2 Mbit/s, which exceeds the differences between these weights. A real optimization loop should thus average several evaluations per candidate. To let a coding agent do the same, point it to the server. For example, for Claude Code:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>--transport<span class="w"> </span>http<span class="w"> </span>rf-lab<span class="w"> </span>http://&lt;testbed-address&gt;:8000/mcp
+</pre></div>
+</div>
+<p>or in the <code class="docutils literal notranslate"><span class="pre">mcp.json</span></code> of Cursor:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"rf-lab"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://&lt;testbed-address&gt;:8000/mcp"</span><span class="p">}}}</span>
+</pre></div>
+</div>
+<p>Then ask the agent to <em>“find a channel estimator with a higher uplink throughput than agentic-wiener”</em>. It will discover the tools, read the template and start iterating with the real hardware in the loop.</p>
+<p>Note that the server has no authentication and that submitted code runs inside the gNB: use it in an isolated lab network only.</p>
+</section>
+<section id="Hardware-in-the-Loop-Results">
+<h2>Hardware-in-the-Loop Results<a class="headerlink" href="#Hardware-in-the-Loop-Results" title="Link to this heading">#</a></h2>
+<p>We connected a coding agent to this testbed, running on a DGX Spark with a USRP B210 and a commercial Quectel RM520N modem (106 PRBs, 256-QAM), and asked it for a better estimator. The agent prototyped candidates offline, submitted them through the checks, and evaluated the promising ones over the air. The result is <code class="docutils literal notranslate"><span class="pre">agentic-wiener</span></code> (<code class="docutils literal notranslate"><span class="pre">plugins/rf_lab/estimators/agentic-wiener.c</span></code>): it measures the frequency correlation of the channel from the pilots of the current slot and applies the matching
+Wiener filter, without any channel model or tuning tables.</p>
+<p>The following table shows the uplink throughput, averaged over five evaluations, for a 30 s scene of the 3GPP TDL models (TDL-A 30 ns, TDL-B 100 ns and TDL-C 300 ns, generated by <code class="docutils literal notranslate"><span class="pre">make_tdl_cir.py</span></code>).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Estimator</p></th>
+<th class="head"><p>TDL scene (Mbit/s)</p></th>
+<th class="head"><p>Compute latency in the gNB, median (µs)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">default</span></code> (OAI)</p></td>
+<td><p>15.6</p></td>
+<td><p>36</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span></code></p></td>
+<td><p>16.6</p></td>
+<td><p>22</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">agentic-wiener</span></code></p></td>
+<td><p>19.2</p></td>
+<td><p>36</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For this scenario, <code class="docutils literal notranslate"><span class="pre">agentic-wiener</span></code> gains about 20% in throughput over the built-in estimator at the same latency. These numbers are an illustration; the gains depend on the emulated scenario.</p>
+</section>
+<section id="Outlook">
+<h2>Outlook<a class="headerlink" href="#Outlook" title="Link to this heading">#</a></h2>
+<p>This tutorial is a proof of concept that can be extended in several directions:</p>
+<ul class="simple">
+<li><p><strong>Autonomous discovery.</strong> Connect <a class="reference external" href="https://github.com/NVlabs/the-ai-telco-engineer">The AI Telco Engineer</a> to this server and let its evolutionary search use over-the-air measurements as feedback.</p></li>
+<li><p><strong>GPU acceleration.</strong> We used C code on the CPU for simplicity. The same pipeline can translate candidates into CUDA kernels and hot-swap them into a GPU-accelerated physical layer.</p></li>
+</ul>
+</section>
+<section id="References">
+<h2>References<a class="headerlink" href="#References" title="Link to this heading">#</a></h2>
+<p>[Aoudia2026] F. Aït Aoudia, J. Hoydis, S. Cammerer, L. Maggi, G. Marti, and A. Keller, <a class="reference external" href="https://arxiv.org/abs/2604.19803">“The AI Telco Engineer: Toward Autonomous Discovery of Wireless Communications Algorithms”</a>, arXiv:2604.19803, 2026.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../ue_emulator.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Software-defined End-to-End 5G Network</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../debugging.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Debugging &amp; Troubleshooting</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Background">Background</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Set-Up-the-Testbed-and-MCP-Server">Set Up the Testbed and MCP Server</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Connect-the-MCP-Client">Connect the MCP Client</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Implement-Channel-Estimator">Implement Channel Estimator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Hot-Swap-Deployment">Hot-Swap Deployment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Evaluate-Performance">Evaluate Performance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Closing-the-Loop">Closing the Loop</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Hardware-in-the-Loop-Results">Hardware-in-the-Loop Results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Outlook">Outlook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#References">References</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../../_sources/rk/tutorials/agentic_rf_lab/Agentic_RF_Lab.ipynb.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2021-2026 NVIDIA CORPORATION.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
