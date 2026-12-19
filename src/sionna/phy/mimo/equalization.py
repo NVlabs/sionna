@@ -227,11 +227,13 @@ def lmmse_equalizer(
     # Compute G @ y
     gy = (g @ y.unsqueeze(-1)).squeeze(-1)
 
-    # Compute G @ H
-    gh = g @ h
-
-    # Compute diag(G @ H)
-    d = torch.diagonal(gh, dim1=-2, dim2=-1)
+    # Preserve the existing contraction and reduction order for reverse-mode
+    # gradients, which can be sensitive to rounding through the covariance.
+    if torch.is_grad_enabled() and (y.requires_grad or h.requires_grad or s.requires_grad):
+        d = torch.diagonal(g @ h, dim1=-2, dim2=-1)
+    else:
+        # Compute only the diagonal, avoiding unused off-diagonal entries.
+        d = (g * h.transpose(-2, -1)).sum(dim=-1)
 
     # Compute x_hat = diag(G @ H)^-1 @ G @ y
     x_hat = gy / d
