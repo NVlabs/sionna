@@ -15,8 +15,8 @@ Creating a pull request requires the following steps:
 2. Add new tests if needed in the ``test`` folder.
 3. Lint your code.
 4. Ensure that all tests pass.
-5. Include a license at the topf of new files.
-5. Make sure that all commits are "signed-off" as described below.
+5. Include a license at the top of new files.
+6. Make sure that all commits are "signed-off" as described below.
 
 ### Validation and warning contracts
 
