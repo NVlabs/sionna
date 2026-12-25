@@ -188,6 +188,63 @@ class TestHexagonalGrid:
                         "3D distance exceeds max_bs_ut_dist"
                     )
 
+    @pytest.mark.parametrize(
+        "min_dist,max_dist", [(0.0, None), (0.0, 270.0), (200.0, None)]
+    )
+    def test_drop_is_uniform_by_area(self, device, precision, min_dist, max_dist):
+        """The share of UTs in a subregion matches its share of the drop area."""
+        isd = 500.0
+        cell_height = 10.0
+        grid = HexGrid(
+            isd=isd,
+            num_rings=1,
+            cell_height=cell_height,
+            precision=precision,
+            device=device,
+        )
+        ut_loc, *_ = grid(
+            10,
+            1000,
+            min_dist,
+            max_bs_ut_dist=max_dist,
+            min_ut_height=cell_height,
+            max_ut_height=cell_height,
+        )
+        xy = ut_loc[..., :2] - grid.cell_loc[None, :, None, None, :2]
+
+        def shares(xy):
+            """Share of points near the middle of an edge and far from the BS."""
+            radius = torch.linalg.vector_norm(xy, dim=-1)
+            angle = torch.atan2(xy[..., 1], xy[..., 0]) % (math.pi / 3)
+            near_edge_middle = torch.abs(angle - math.pi / 6) < math.pi / 12
+            return torch.stack(
+                [
+                    near_edge_middle.double().mean(),
+                    (radius > 0.52 * isd).double().mean(),
+                ]
+            )
+
+        # Reference shares from a regular lattice covering the drop region
+        cell_radius = isd / math.sqrt(3.0)
+        axis = torch.linspace(
+            -cell_radius, cell_radius, 2000, dtype=torch.float64, device=device
+        )
+        lattice = torch.cartesian_prod(axis, axis)
+        radius = torch.linalg.vector_norm(lattice, dim=-1)
+        angle = torch.atan2(lattice[:, 1], lattice[:, 0]) % (math.pi / 3)
+        in_region = (
+            (radius * torch.cos(angle - math.pi / 6) <= isd / 2)
+            & (radius >= min_dist)
+            & (radius <= (cell_radius if max_dist is None else max_dist))
+        )
+
+        torch.testing.assert_close(
+            shares(xy.reshape(-1, 2)),
+            shares(lattice[in_region]),
+            rtol=0.0,
+            atol=0.006,
+        )
+
     def test_wraparound(self, device, precision):
         """Validate wraparound method against its non-PyTorch version."""
 
