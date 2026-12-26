@@ -65,8 +65,8 @@ class OFDMModulator(Block):
 
     @property
     def cyclic_prefix_length(self) -> torch.Tensor:
-        """Get/set the cyclic prefix length (scalar or per-symbol)"""
-        return self._cyclic_prefix_length
+        """CP snapshot (scalar or per-symbol). Assign a new value to update."""
+        return self._cyclic_prefix_length.clone()
 
     @cyclic_prefix_length.setter
     def cyclic_prefix_length(self, value: Union[int, np.ndarray, torch.Tensor]) -> None:
@@ -75,7 +75,8 @@ class OFDMModulator(Block):
         elif isinstance(value, np.ndarray):
             value = torch.tensor(value, dtype=torch.int32, device=self.device)
         else:
-            value = value.to(dtype=torch.int32, device=self.device)
+            # Own the schedule: external mutation must not bypass the setter.
+            value = value.to(dtype=torch.int32, device=self.device, copy=True)
 
         check_tensor_all(
             value >= 0,
@@ -94,6 +95,10 @@ class OFDMModulator(Block):
         else:
             self.register_buffer("_cyclic_prefix_length", value)
             self._cp_length_scalar = None
+
+        # Invalidate cached gather indices so the next call rebuilds them
+        self.register_buffer("_ind", None)
+        self._built = False
 
     def build(self, input_shape: tuple) -> None:
         """Build the modulator based on input shape.

@@ -155,6 +155,94 @@ class TestOFDMModulator:
         expected_length = num_ofdm_symbols * fft_size
         assert x_time.shape[-1] == expected_length
 
+    def test_dynamic_cyclic_prefix_update(self, device, precision):
+        """Test updating cyclic_prefix_length after first call invalidates cache."""
+        batch_size = 4
+        fft_size = 64
+        num_ofdm_symbols = 28
+        qam_source = QAMSource(4, precision=precision, device=device)
+        x = qam_source([batch_size, num_ofdm_symbols, fft_size])
+
+        cp_a = np.full(num_ofdm_symbols, 8)
+        cp_a[0] = 12
+        cp_b = np.full(num_ofdm_symbols, 8)
+        cp_b[14] = 12
+        cp_c = np.full(num_ofdm_symbols, 10)
+        cp_d = np.full(14, 8)
+        cp_d[0] = 12
+
+        # Initial build with schedule A
+        modulator = OFDMModulator(cp_a, precision=precision, device=device)
+        y_a = modulator(x)
+        assert modulator.built
+        assert torch.equal(
+            y_a, OFDMModulator(cp_a, precision=precision, device=device)(x)
+        )
+
+        # Array A -> Array B (same total length, shifted long CP)
+        modulator.cyclic_prefix_length = cp_b
+        assert not modulator.built
+        assert modulator._ind is None
+        y_b = modulator(x)
+        expected_b = OFDMModulator(cp_b, precision=precision, device=device)(x)
+        assert torch.equal(y_b, expected_b)
+        assert not torch.equal(y_b, y_a)
+
+        # Array B -> Array C (different total CP length)
+        modulator.cyclic_prefix_length = cp_c
+        assert not modulator.built
+        y_c = modulator(x)
+        assert torch.equal(
+            y_c, OFDMModulator(cp_c, precision=precision, device=device)(x)
+        )
+
+        # Array C -> Array D (different symbol count)
+        modulator.cyclic_prefix_length = cp_d
+        with pytest.raises(ValueError):
+            modulator(x)
+        assert not modulator.built
+        x_14 = x[:, :14, :]
+        y_d = modulator(x_14)
+        assert torch.equal(
+            y_d, OFDMModulator(cp_d, precision=precision, device=device)(x_14)
+        )
+
+        # Array -> Scalar clears cached index buffer
+        modulator.cyclic_prefix_length = 8
+        assert not modulator.built
+        assert modulator._ind is None
+        y_scalar = modulator(x)
+        assert modulator._ind is None
+        assert torch.equal(
+            y_scalar, OFDMModulator(8, precision=precision, device=device)(x)
+        )
+
+        # Scalar -> Array rebuilds index buffer
+        modulator.cyclic_prefix_length = cp_b
+        assert not modulator.built
+        y_sa = modulator(x)
+        assert torch.equal(y_sa, expected_b)
+
+        # Scalar -> Scalar (valid) and invalid scalar (> fft_size) re-validation
+        modulator.cyclic_prefix_length = 12
+        y_s12 = modulator(x)
+        assert torch.equal(
+            y_s12, OFDMModulator(12, precision=precision, device=device)(x)
+        )
+
+        # Invalid negative assignment must not corrupt valid built state
+        with pytest.raises(ValueError):
+            modulator.cyclic_prefix_length = -1
+        assert modulator.built
+        assert torch.equal(modulator(x), y_s12)
+
+        # Scalar larger than fft_size must be rejected on next build
+        modulator.cyclic_prefix_length = fft_size + 1
+        assert not modulator.built
+        with pytest.raises(ValueError):
+            modulator(x)
+        assert not modulator.built
+
 
 class TestOFDMModulatorCompile:
     """Tests for torch.compile compatibility"""
@@ -211,3 +299,44 @@ class TestOFDMModulatorCompile:
         )(x)
         torch.testing.assert_close(actual, expected)
 
+    def test_dynamic_cyclic_prefix_compile(self, device, precision):
+        """Updating cyclic_prefix_length works under torch.compile."""
+        fft_size = 64
+        num_ofdm_symbols = 14
+        x = QAMSource(4, precision=precision, device=device)(
+            [4, num_ofdm_symbols, fft_size]
+        )
+
+        # Scalar -> scalar remains fullgraph-compatible
+        torch._dynamo.reset()
+        mod_scalar = OFDMModulator(16, precision=precision, device=device)
+        compiled_scalar = torch.compile(
+            mod_scalar, backend="eager", fullgraph=True
+        )
+        y1 = compiled_scalar(x)
+        torch.testing.assert_close(
+            y1, OFDMModulator(16, precision=precision, device=device)(x)
+        )
+        mod_scalar.cyclic_prefix_length = 8
+        y2 = compiled_scalar(x)
+        torch.testing.assert_close(
+            y2, OFDMModulator(8, precision=precision, device=device)(x)
+        )
+
+        # Variable CP schedule A -> B rebuilds gather indices under compile
+        torch._dynamo.reset()
+        cp_a = np.full(num_ofdm_symbols, 8)
+        cp_a[0] = 12
+        cp_b = np.full(num_ofdm_symbols, 8)
+        cp_b[7] = 12
+        mod_var = OFDMModulator(cp_a, precision=precision, device=device)
+        compiled_var = torch.compile(mod_var, backend="eager")
+        ya = compiled_var(x)
+        assert torch.equal(
+            ya, OFDMModulator(cp_a, precision=precision, device=device)(x)
+        )
+        mod_var.cyclic_prefix_length = cp_b
+        yb = compiled_var(x)
+        assert torch.equal(
+            yb, OFDMModulator(cp_b, precision=precision, device=device)(x)
+        )
