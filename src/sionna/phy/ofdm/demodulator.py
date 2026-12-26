@@ -114,9 +114,6 @@ class OFDMDemodulator(Block):
         self.l_min = l_min
         self.cyclic_prefix_length = cyclic_prefix_length
 
-        # Compute phase compensation at init time to avoid CUDA graph issues
-        self._init_phase_compensation()
-
     def _init_phase_compensation(self) -> None:
         """Compute and register phase compensation buffer."""
         tmp = (
@@ -126,9 +123,10 @@ class OFDMDemodulator(Block):
             / float(self.fft_size)
             * torch.arange(self.fft_size, dtype=self.dtype, device=self.device)
         )
-        self.register_buffer(
-            "_phase_compensation", torch.exp(torch.complex(torch.zeros_like(tmp), tmp))
-        )
+        # Replace the registered buffer instead of modifying it in-place:
+        # earlier forwards can still need the old phase for backward, including
+        # when torch.compile saves the buffer itself for the backward graph.
+        self._phase_compensation = torch.exp(torch.complex(torch.zeros_like(tmp), tmp))
 
     @property
     def fft_size(self) -> int:
@@ -139,7 +137,14 @@ class OFDMDemodulator(Block):
     def fft_size(self, value: int) -> None:
         if not (value > 0):
             raise ValueError("`fft_size` must be positive.")
+        if self._fft_size == int(value):
+            return
         self._fft_size = int(value)
+        if self._l_min is not None:
+            self._init_phase_compensation()
+        # Invalidate cached gather indices so the next call rebuilds them
+        self.register_buffer("_ind", None)
+        self._built = False
 
     @property
     def l_min(self) -> int:
@@ -150,12 +155,16 @@ class OFDMDemodulator(Block):
     def l_min(self, value: int) -> None:
         if not (value <= 0):
             raise ValueError("`l_min` must be nonpositive.")
+        if self._l_min == int(value):
+            return
         self._l_min = int(value)
+        if self._fft_size is not None:
+            self._init_phase_compensation()
 
     @property
     def cyclic_prefix_length(self) -> torch.Tensor:
-        """Cyclic prefix length (scalar or per-symbol)"""
-        return self._cyclic_prefix_length
+        """CP snapshot (scalar or per-symbol). Assign a new value to update."""
+        return self._cyclic_prefix_length.clone()
 
     @cyclic_prefix_length.setter
     def cyclic_prefix_length(self, value: Union[int, np.ndarray, torch.Tensor]) -> None:
@@ -164,7 +173,8 @@ class OFDMDemodulator(Block):
         elif isinstance(value, np.ndarray):
             value = torch.tensor(value, dtype=torch.int32, device=self.device)
         else:
-            value = value.to(dtype=torch.int32, device=self.device)
+            # Own the schedule: external mutation must not bypass the setter.
+            value = value.to(dtype=torch.int32, device=self.device, copy=True)
 
         check_tensor_all(
             value >= 0,
@@ -183,6 +193,10 @@ class OFDMDemodulator(Block):
         else:
             self.register_buffer("_cyclic_prefix_length", value)
             self._cp_length_scalar = None
+
+        # Invalidate cached gather indices so the next call rebuilds them
+        self.register_buffer("_ind", None)
+        self._built = False
 
     def build(self, input_shape: tuple) -> None:
         """Build the demodulator based on input shape."""
