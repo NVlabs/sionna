@@ -442,6 +442,52 @@ class Hexagon(Object):
         }
 
 
+def _sample_half_sector_angle(
+    v: torch.Tensor,
+    half_isd: torch.Tensor,
+    r_min2: torch.Tensor,
+    r_max2: torch.Tensor,
+) -> torch.Tensor:
+    r"""Maps uniform samples ``v`` in [0, 1) to angles in [-pi/6, pi/6] that are
+    distributed as the angle of a point drawn uniformly from the drop region.
+
+    The angle is measured from the perpendicular to the cell edge. Along
+    direction ``a``, the region spans radii from ``sqrt(r_min2)`` to
+    ``r(a) = min(half_isd / cos(a), sqrt(r_max2))``. Its angular density is
+    therefore proportional to ``r(a)**2 - r_min2``, whose integral from 0 to
+    ``a`` is inverted here by bisection.
+    """
+    # Angle at which the circle of radius sqrt(r_max2) crosses the cell edge
+    a_cross = torch.acos(
+        torch.clamp(half_isd / torch.sqrt(r_max2), min=math.cos(PI / 6), max=1.0)
+    )
+
+    def area(a: torch.Tensor) -> torch.Tensor:
+        a_edge = torch.minimum(a, a_cross)
+        return (
+            half_isd**2 * torch.tan(a_edge)
+            - r_min2 * a_edge
+            + (r_max2 - r_min2) * (a - a_edge)
+        )
+
+    u = 2.0 * v - 1.0
+    total = area(torch.full_like(v, PI / 6))
+    target = torch.abs(u) * total
+
+    low = torch.zeros_like(v)
+    high = torch.full_like(v, PI / 6)
+    # 20 halvings of [0, pi/6] locate the angle to within 1e-6 rad
+    for _ in range(20):
+        mid = 0.5 * (low + high)
+        below = area(mid) < target
+        low = torch.where(below, mid, low)
+        high = torch.where(below, high, mid)
+
+    # An empty region (r_min2 == r_max2) has no area to invert
+    angle = torch.where(total > 0, 0.5 * (low + high), torch.abs(u) * (PI / 6))
+    return torch.where(u < 0, -angle, angle)
+
+
 class HexGrid(Block):
     r"""Creates a hexagonal spiral grid of cells, drops users uniformly at
     random and computes wraparound distances and base station positions.
@@ -805,21 +851,27 @@ class HexGrid(Block):
         # Get generator for random numbers
         generator = None if torch.compiler.is_compiling() else self.torch_rng
 
-        # Random angles within half a sector, between [-pi/6; pi/6]
+        # Random angles within half a sector, between [-pi/6; pi/6]. To drop
+        # UTs uniformly over the area, directions toward the corners, which
+        # extend farther from the BS, must be drawn more often.
         # [batch_size, num_cells, 3, num_ut_per_sector]
-        alpha_half = rand(
-            [batch_size, self.num_cells, 3, num_ut_per_sector],
-            dtype=self.dtype, device=self.device, generator=generator,
-        ) * (PI / 3) - PI / 6
+        alpha_half = _sample_half_sector_angle(
+            rand(
+                [batch_size, self.num_cells, 3, num_ut_per_sector],
+                dtype=self.dtype, device=self.device, generator=generator,
+            ),
+            self._isd.to(self.dtype) / 2,
+            r_min2,
+            r_max2,
+        )
 
         # Maximum distance (on the X-Y plane) from BS to a point in
         # the sector, at each angle in alpha_half
         r_max = self._isd.to(self.dtype) / (2 * torch.cos(alpha_half))
         r_max = torch.minimum(r_max, torch.sqrt(r_max2))
 
-        # To ensure the UT distribution to be uniformly distributed across the
-        # sector, we sample positions such that their *squared* distance from
-        # the BS is uniformly distributed within (r_min**2, r_max**2)
+        # Given the angle, the squared distance from the BS is uniformly
+        # distributed within (r_min**2, r_max**2)
         distance2 = rand(
             [batch_size, self.num_cells, 3, num_ut_per_sector],
             dtype=self.dtype, device=self.device, generator=generator,
