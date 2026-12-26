@@ -272,6 +272,25 @@ def ifft(
     return scale * output
 
 
+def _is_finite(value: float) -> bool:
+    """Return True iff ``value`` is finite without breaking TorchDynamo."""
+    return (value - value) == 0.0
+
+
+def _to_float32(value: float) -> float:
+    """Round a Python float to IEEE-754 float32 precision as a Python float."""
+    if value == 0.0 or not _is_finite(value):
+        return float(value)
+    sign = -1.0 if value < 0.0 else 1.0
+    av = abs(value)
+    if av >= math.ldexp((1 << 25) - 1, 103):
+        return sign * math.inf
+    mantissa, exp = math.frexp(av)
+    if exp <= -126:
+        return sign * math.ldexp(round(math.ldexp(av, 149)), -149)
+    return sign * math.ldexp(round(math.ldexp(mantissa, 24)), exp - 24)
+
+
 def empirical_psd(
     x: torch.Tensor,
     show: bool = True,
@@ -294,7 +313,8 @@ def empirical_psd(
         If set to `None`, :attr:`~sionna.phy.config.Config.precision` is used.
 
     :output freqs: [N], `torch.float`.
-        Normalized frequencies.
+        Normalized centered DFT frequencies corresponding to
+        ``fftshift(fftfreq(N, d=1/oversampling))``.
 
     :output psd: [N], `torch.float`.
         PSD.
@@ -311,6 +331,17 @@ def empirical_psd(
         print(freqs.shape, psd.shape)
         # torch.Size([256]) torch.Size([256])
     """
+    if not _is_finite(oversampling) or oversampling <= 0:
+        raise ValueError(
+            f"oversampling must be positive and finite, got {oversampling}"
+        )
+
+    if x.shape[-1] == 0:
+        raise ValueError(
+            "Input tensor x must have at least one sample along the last "
+            "dimension"
+        )
+
     if precision is None:
         rdtype = config.dtype
         cdtype = config.cdtype
@@ -325,9 +356,14 @@ def empirical_psd(
         psd = psd.mean(dim=tuple(range(psd.dim() - 1)))
     psd = torch.fft.fftshift(psd, dim=-1)
 
-    f_min = -0.5 * oversampling
-    f_max = -f_min
-    freqs = torch.linspace(f_min, f_max, psd.shape[0], dtype=rdtype, device=x.device)
+    freqs = torch.fft.fftshift(
+        torch.fft.fftfreq(
+            psd.shape[0],
+            d=1.0 / oversampling,
+            dtype=rdtype,
+            device=x.device,
+        )
+    )
 
     if show:
         plt.figure()
@@ -358,8 +394,10 @@ def empirical_aclr(
     which is computed along the last dimension by averaging over
     all other dimensions.
 
-    It is assumed that the in-band ranges from [``f_min``, ``f_max``] in
-    normalized frequency. The ACLR is then defined as
+    The in-band is the closed interval [``f_min``, ``f_max``] in normalized
+    frequency. Bins on either boundary count toward the in-band power.
+    All remaining bins count toward the out-of-band power. The ACLR is
+    defined as
 
     .. math::
 
@@ -390,49 +428,80 @@ def empirical_aclr(
         print(aclr.shape)
         # torch.Size([])
     """
-    if oversampling <= 0:
-        raise ValueError(f"oversampling must be positive, got {oversampling}")
+    if not _is_finite(oversampling) or oversampling <= 0:
+        raise ValueError(
+            f"oversampling must be positive and finite, got {oversampling}"
+        )
+
+    if not (_is_finite(f_min) and _is_finite(f_max)):
+        raise ValueError(
+            f"f_min ({f_min}) and f_max ({f_max}) must be finite"
+        )
 
     if f_min >= f_max:
         raise ValueError(
             f"f_min ({f_min}) must be smaller than f_max ({f_max})"
         )
 
-    # The spectrum returned by `empirical_psd()` spans this range.
-    spectrum_min = -0.5 * oversampling
-    spectrum_max = -spectrum_min
-    if f_min >= spectrum_max or f_max <= spectrum_min:
+    num_bins = x.shape[-1]
+    if num_bins == 0:
         raise ValueError(
-            f"The in-band ({f_min}, {f_max}) lies outside the spectrum "
+            "Input tensor x must have at least one sample along the last "
+            "dimension"
+        )
+
+    if precision is None:
+        rdtype = config.dtype
+    else:
+        rdtype = dtypes[precision]["torch"]["dtype"]
+
+    # Match the exact `rdtype` arithmetic used by `torch.fft.fftfreq` and the
+    # tensor comparisons `(freqs >= f_min) & (freqs <= f_max)`.
+    quantize = _to_float32 if rdtype == torch.float32 else float
+    spacing = quantize(1.0 / (num_bins * (1.0 / oversampling)))
+    if not _is_finite(spacing):
+        raise ValueError(
+            f"oversampling ({oversampling}) overflows {rdtype} frequency "
+            f"resolution for a {num_bins}-point spectrum"
+        )
+
+    f_min_q = quantize(f_min)
+    f_max_q = quantize(f_max)
+
+    def _bin_freq(k: int) -> float:
+        return quantize(quantize(float(k)) * spacing)
+
+    # The centered DFT grid returned by `empirical_psd()` has bins
+    # k * spacing for k in [k_min, k_max].
+    k_min = -(num_bins // 2)
+    k_max = (num_bins - 1) // 2
+    spectrum_min = _bin_freq(k_min)
+    spectrum_max = _bin_freq(k_max)
+    if f_min_q > spectrum_max or f_max_q < spectrum_min:
+        raise ValueError(
+            f"The in-band [{f_min}, {f_max}] lies outside the spectrum "
             f"[{spectrum_min}, {spectrum_max}] produced with "
             f"oversampling={oversampling}"
         )
 
-    # Determine from the scalar grid parameters whether the open interval
-    # (f_min, f_max) contains a frequency bin. Doing this before creating the
+    # Determine from the scalar grid parameters whether the closed interval
+    # [f_min, f_max] contains a frequency bin. Doing this before creating the
     # tensor mask avoids synchronizing a CUDA result back to Python and keeps
     # the valid path compatible with `torch.compile(fullgraph=True)`.
-    num_bins = x.shape[-1]
-    if num_bins == 1:
-        has_in_band_bin = f_min < spectrum_min < f_max
+    if f_min_q <= spectrum_min:
+        first_k = k_min
     else:
-        if f_min < spectrum_min:
-            first_in_band_bin = 0
-        else:
-            frequency_spacing = oversampling / (num_bins - 1)
-            first_in_band_bin = (
-                math.floor((f_min - spectrum_min) / frequency_spacing) + 1
-            )
-        has_in_band_bin = (
-            first_in_band_bin < num_bins
-            and spectrum_min
-            + first_in_band_bin * oversampling / (num_bins - 1)
-            < f_max
-        )
+        # Correct the estimate for rounding in the requested precision.
+        first_k = max(k_min, min(k_max, math.ceil(f_min_q / spacing)))
+        while first_k > k_min and _bin_freq(first_k - 1) >= f_min_q:
+            first_k -= 1
+        while first_k <= k_max and _bin_freq(first_k) < f_min_q:
+            first_k += 1
+    has_in_band_bin = first_k <= k_max and _bin_freq(first_k) <= f_max_q
 
     if not has_in_band_bin:
         raise ValueError(
-            f"The in-band ({f_min}, {f_max}) contains no frequency bin of "
+            f"The in-band [{f_min}, {f_max}] contains no frequency bin of "
             f"the {num_bins}-point spectrum; it is narrower than the "
             "resolution of the frequency grid"
         )
@@ -440,12 +509,11 @@ def empirical_aclr(
     freqs, psd = empirical_psd(
         x, oversampling=oversampling, precision=precision, show=False
     )
-    ind_out = (freqs < f_min) | (freqs > f_max)
-    ind_in = (freqs > f_min) & (freqs < f_max)
+    ind_in = (freqs >= f_min) & (freqs <= f_max)
 
     # Keep reductions static-shaped for torch.compile(fullgraph=True)
     zero = torch.zeros((), dtype=psd.dtype, device=psd.device)
-    p_out = torch.where(ind_out, psd, zero).sum()
+    p_out = torch.where(ind_in, zero, psd).sum()
     p_in = torch.where(ind_in, psd, zero).sum()
     aclr = p_out / p_in
     return aclr
