@@ -4,16 +4,19 @@
 #
 """Tests for PUSCHConfig and related configuration classes."""
 
-import pytest
 import numpy as np
+import pytest
+import torch
 
+from sionna.phy import nr
 from sionna.phy.nr import (
-    PUSCHConfig,
     CarrierConfig,
+    PUSCHConfig,
     PUSCHDMRSConfig,
     TBConfig,
     check_pusch_configs,
 )
+from sionna.phy.ofdm import OFDMDemodulator, OFDMModulator
 
 
 class TestPUSCHConfig:
@@ -396,6 +399,76 @@ class TestCarrierConfig:
 
         config.cyclic_prefix = "extended"
         assert config.num_symbols_per_slot == 12
+
+    @pytest.mark.parametrize(
+        "scs,fft_size,short_cp,long_cp,half_symbols",
+        [
+            (15, 2048, 144, 160, 7),
+            (30, 1024, 72, 88, 14),
+            (60, 512, 36, 52, 28),
+            (120, 256, 18, 34, 56),
+            (240, 128, 9, 25, 112),
+            (480, 128, 9, 41, 224),
+            (960, 128, 9, 73, 448),
+        ],
+    )
+    def test_cyclic_prefix_lengths_frame(
+        self, scs, fft_size, short_cp, long_cp, half_symbols
+    ):
+        """One longer CP per half subframe, including across slot boundaries."""
+        carrier = CarrierConfig(subcarrier_spacing=scs)
+        slots = []
+        for slot in range(carrier.num_slots_per_frame):
+            carrier.slot_number = slot
+            cp = nr.cyclic_prefix_lengths(carrier, fft_size)
+            assert cp.shape == (14,)
+            assert np.issubdtype(cp.dtype, np.integer)
+            slots.append(cp)
+
+        frame = np.concatenate(slots).reshape(20, half_symbols)
+        np.testing.assert_array_equal(frame[:, 0], long_cp)
+        np.testing.assert_array_equal(frame[:, 1:], short_cp)
+        half_lengths = (frame + fft_size).sum(axis=1)
+        np.testing.assert_array_equal(half_lengths, fft_size * scs // 2)
+
+    def test_cyclic_prefix_lengths_extended(self):
+        carrier = CarrierConfig(subcarrier_spacing=60, cyclic_prefix="extended")
+        np.testing.assert_array_equal(nr.cyclic_prefix_lengths(carrier, 300), [75] * 12)
+        with pytest.raises(ValueError, match="fft_size"):
+            nr.cyclic_prefix_lengths(carrier, 301)
+
+    def test_cyclic_prefix_lengths_validation(self):
+        carrier = CarrierConfig()
+        with pytest.raises(TypeError, match="carrier"):
+            nr.cyclic_prefix_lengths(None, 512)
+        for size in (0, -128, 1248):
+            with pytest.raises(ValueError, match="fft_size"):
+                nr.cyclic_prefix_lengths(carrier, size)
+        for size in (128.0, True):
+            with pytest.raises(TypeError, match="fft_size"):
+                nr.cyclic_prefix_lengths(carrier, size)
+        with pytest.raises(TypeError, match="slot_number"):
+            carrier.slot_number = 0.5
+            nr.cyclic_prefix_lengths(carrier, 128)
+
+    def test_cyclic_prefix_lengths_ofdm(self, device):
+        """Check each OFDM direction against an analytic tone, not a loopback."""
+        carrier = CarrierConfig(subcarrier_spacing=30, slot_number=1)
+        cp = nr.cyclic_prefix_lengths(carrier, 384)
+        # At 11.52 MS/s the first CP has 33 samples, the rest have 27.
+        grid = np.zeros((14, 384), dtype=complex)
+        grid[:, 192 + 1] = np.arange(1, 15)
+        symbols = [
+            amplitude * np.exp(2j * np.pi * np.arange(-length, 384) / 384)
+            for amplitude, length in enumerate([33] + [27] * 13, start=1)
+        ]
+        wave = np.concatenate(symbols) / np.sqrt(384)
+        grid = torch.as_tensor(grid, device=device)
+        wave = torch.as_tensor(wave, device=device)
+        mod = OFDMModulator(cp, precision="double", device=device)
+        demod = OFDMDemodulator(384, 0, cp, precision="double", device=device)
+        torch.testing.assert_close(mod(grid), wave)
+        torch.testing.assert_close(demod(wave), grid)
 
     def test_cyclic_prefix_length_scalar_simplification(self):
         """Pin the deliberate scalar CP model (not per-symbol NR CP)."""

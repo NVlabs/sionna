@@ -5,7 +5,7 @@
 """5G NR Physical Layer Module."""
 
 from .config import Config
-from .carrier_config import CarrierConfig
+from .carrier_config import CarrierConfig, cyclic_prefix_lengths
 from .pusch_dmrs_config import PUSCHDMRSConfig
 from .tb_config import TBConfig
 from .utils import (
@@ -32,6 +32,7 @@ from .pusch_receiver import PUSCHReceiver
 __all__ = [
     "Config",
     "CarrierConfig",
+    "cyclic_prefix_lengths",
     "PUSCHDMRSConfig",
     "TBConfig",
     "generate_prng_seq",
