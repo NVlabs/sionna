@@ -296,6 +296,42 @@ class TestCirToTimeChannel:
         assert h_t.shape == (batch_size, 1, 1, 1, 1, num_time_steps, expected_taps)
 
 
+class TestCirNormalization:
+    """Tests shared by the time and frequency domain converters."""
+
+    @pytest.mark.parametrize("domain", ["ofdm", "time"])
+    @pytest.mark.parametrize("tau_rank", [4, 6])
+    def test_zero_energy_link_gradients(self, device, precision, domain, tau_rank):
+        """A silent link must not produce NaNs when only the other link is used."""
+        dtype = dtypes[precision]["torch"]["cdtype"]
+        a = torch.tensor([0j, 1 + 1j], dtype=dtype, device=device)
+        a = a.reshape(1, 2, 1, 1, 1, 1, 1).requires_grad_()
+        tau = torch.tensor([0.0, 3e-7], dtype=a.real.dtype, device=device)
+        tau = tau.reshape(1, 2, 1, 1)
+        if tau_rank == 6:
+            tau = tau.unsqueeze(2).unsqueeze(4)
+        tau.requires_grad_()
+
+        if domain == "ofdm":
+            f = torch.tensor([0.0, 15e3], dtype=tau.dtype, device=device)
+            h = cir_to_ofdm_channel(f, a, tau, normalize=True)
+            energy = h[:, 1].abs().square().mean()
+        else:
+            h = cir_to_time_channel(1e6, a, tau, 0, 3, normalize=True)
+            energy = h[:, 1].abs().square().sum()
+
+        assert torch.count_nonzero(h[:, 0]) == 0
+        torch.testing.assert_close(energy, torch.ones_like(energy))
+        grads = torch.autograd.grad(h[:, 1].real.sum(), (a, tau), retain_graph=True)
+        for grad in grads:
+            assert torch.isfinite(grad).all()
+            assert torch.count_nonzero(grad[:, 0]) == 0
+
+        # At zero delay the first tone or tap equals the unscaled coefficient.
+        (da,) = torch.autograd.grad(h[:, 0, ..., 0].real.sum(), a)
+        torch.testing.assert_close(da[:, 0], torch.ones_like(da[:, 0]))
+
+
 class TestDropUtsInSector:
     """Tests for drop_uts_in_sector function"""
 

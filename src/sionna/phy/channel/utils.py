@@ -222,6 +222,14 @@ def time_lag_discrete_time_channel(
     return l_min, l_max
 
 
+def _normalize_channel(h: torch.Tensor, energy: torch.Tensor) -> torch.Tensor:
+    """Divide ``h`` by the square root of the per-link ``energy`` where positive."""
+    # Mask before sqrt and division so zero-energy links keep the identity
+    # gradient without differentiating through sqrt(0) or division by zero.
+    energy = torch.where(energy > 0, energy, 1.0)
+    return h / torch.complex(energy.sqrt(), torch.zeros_like(energy))
+
+
 def cir_to_ofdm_channel(
     frequencies: torch.Tensor,
     a: torch.Tensor,
@@ -304,8 +312,7 @@ def cir_to_ofdm_channel(
         # link the energy per resource grid is one.
         # Average over TX antennas, RX antennas, OFDM symbols and subcarriers.
         c = h_f.abs().square().mean(dim=(2, 4, 5, 6), keepdim=True)
-        c = torch.complex(c.sqrt(), torch.zeros_like(c))
-        h_f = torch.where(c.abs() > 0, h_f / c, h_f)
+        h_f = _normalize_channel(h_f, c)
 
     return h_f
 
@@ -403,8 +410,7 @@ def cir_to_time_channel(
         # norm over the channel taps.
         # Average over block size, RX antennas, and TX antennas
         c = hm.abs().square().sum(dim=6, keepdim=True).mean(dim=(2, 4, 5), keepdim=True)
-        c = torch.complex(c.sqrt(), torch.zeros_like(c))
-        hm = torch.where(c.abs() > 0, hm / c, hm)
+        hm = _normalize_channel(hm, c)
 
     return hm
 
