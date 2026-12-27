@@ -4,12 +4,13 @@
 #
 """Carrier configuration for the NR (5G) module of Sionna PHY."""
 
-from sionna._validation import check_one_of, check_scalar_range
+import numpy as np
+
+from sionna._validation import check_instance, check_one_of, check_scalar_range
 
 from .config import Config
 
-
-__all__ = ["CarrierConfig"]
+__all__ = ["CarrierConfig", "cyclic_prefix_lengths"]
 
 
 class CarrierConfig(Config):
@@ -248,7 +249,9 @@ class CarrierConfig(Config):
             extra :math:`16\kappa` samples are included when
             ``slot_number`` is in :math:`\{0, 7\cdot 2^{\mu}\}`, and that
             one value is then used for every symbol. This is a deliberate
-            waveform simplification, not a per-symbol CP model.
+            waveform simplification, not a per-symbol CP model. For exact
+            per-symbol sample counts, use
+            :func:`~sionna.phy.nr.cyclic_prefix_lengths`.
         """
         if self.cyclic_prefix == "extended":
             cp = 512 * self.kappa * 2 ** (-self.mu)
@@ -282,3 +285,57 @@ class CarrierConfig(Config):
             value = getattr(self, attr)
             setattr(self, attr, value)
 
+
+def cyclic_prefix_lengths(carrier: CarrierConfig, fft_size: int) -> np.ndarray:
+    r"""Return the CP lengths in samples for every symbol of the current
+    slot (Section 5.3.1 :cite:p:`3GPPTS38211`).
+
+    For normal CP the first symbol of each half subframe has a longer
+    prefix. This can occur twice, once or not at all in a given slot.
+    The sample rate is ``fft_size`` times the subcarrier spacing in Hz.
+
+    :param carrier: Carrier configuration including the slot number.
+    :param fft_size: Actual width of the OFDM input grid, including any
+        guard carriers. Must be a positive multiple of 128 for normal CP
+        or 4 for extended CP so that no rounding is needed.
+
+    :output lengths: [num_symbols_per_slot], integer NumPy array.
+
+    Use the result with :class:`~sionna.phy.ofdm.OFDMModulator` and
+    :class:`~sionna.phy.ofdm.OFDMDemodulator`. For a partial allocation,
+    slice the array to the allocated symbols. This does not change the
+    scalar CP used by the resource grid or the PUSCH time-domain blocks.
+
+    .. rubric:: Examples
+
+    >>> from sionna.phy.nr import CarrierConfig, cyclic_prefix_lengths
+    >>> carrier = CarrierConfig(subcarrier_spacing=60)
+    >>> cyclic_prefix_lengths(carrier, 512).tolist()
+    [52, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36]
+    >>> carrier.slot_number = 1
+    >>> cyclic_prefix_lengths(carrier, 512)[0].item()
+    36
+    """
+    check_instance(carrier, CarrierConfig, name="carrier")
+    carrier.check_config()
+    for name, value in (("fft_size", fft_size), ("slot_number", carrier.slot_number)):
+        if isinstance(value, bool) or not isinstance(value, (int, np.integer)):
+            raise TypeError(f"{name} must be an integer")
+
+    fft_size = int(fft_size)
+    divisor = 4 if carrier.cyclic_prefix == "extended" else 128
+    if fft_size <= 0 or fft_size % divisor:
+        raise ValueError(f"fft_size must be a positive multiple of {divisor}")
+
+    n = carrier.num_symbols_per_slot
+    if carrier.cyclic_prefix == "extended":
+        return np.full(n, fft_size // 4)
+
+    # In units of the useful symbol, normal CP is 144/2048 plus
+    # 16 * 2**mu / 2048 at the start of each half subframe.
+    unit = fft_size // 128
+    symbols = int(carrier.slot_number) * n + np.arange(n)
+    slots = carrier.num_slots_per_subframe
+    lengths = np.full(n, 9 * unit)
+    lengths[symbols % (7 * slots) == 0] += slots * unit
+    return lengths

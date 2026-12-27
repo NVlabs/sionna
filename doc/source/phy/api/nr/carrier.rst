@@ -7,3 +7,4 @@ Carrier
    :toctree: .
 
    CarrierConfig
+   cyclic_prefix_lengths
