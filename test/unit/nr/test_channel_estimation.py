@@ -77,6 +77,27 @@ def check_channel_estimation(pusch_configs, add_awgn=False):
 class TestPUSCHLSChannelEstimator:
     """Tests for PUSCHLSChannelEstimator."""
 
+    @pytest.mark.parametrize("dmrs_length", [1, 2])
+    def test_cancelling_dmrs_ports(self, dmrs_length):
+        """A zero received pilot can carry a valid despread estimate."""
+        cfg = PUSCHConfig(n_size_bwp=4, num_layers=2, num_antenna_ports=2)
+        cfg.dmrs.dmrs_port_set = [0, 1]
+        cfg.dmrs.length = dmrs_length
+        cfg.dmrs.num_cdm_groups_without_data = 2
+        tx = PUSCHTransmitter(cfg)
+        estimator = PUSCHLSChannelEstimator(
+            tx.resource_grid, dmrs_length, 0, 2, interpolation_type="nn"
+        )
+
+        # Both channel gains are one. The two cover codes add on the
+        # first tone of each pair and cancel exactly on the second.
+        x, _ = tx(1)
+        y = x.sum(dim=2, keepdim=True)
+        no = torch.zeros((), dtype=y.real.dtype, device=y.device)
+        h_hat, err_var = estimator(y, no)
+        torch.testing.assert_close(h_hat, torch.ones_like(h_hat))
+        torch.testing.assert_close(err_var, torch.zeros_like(err_var))
+
     def test_01(self):
         """Test many configurations for a single transmitter without precoding."""
         pusch_config = PUSCHConfig()

@@ -342,11 +342,11 @@ def _estimate_cdm_aware_ls_at_pilot_locations(
 
     # Reshape last dimension to [k, n]
     h_hat = split_dim(h_hat, [k, n], 5)
-    cond = h_hat.abs() > 0  # Mask for irrelevant estimates
     h_hat_sum = h_hat.sum(dim=-1, keepdim=True) / 2.0
     h_hat = h_hat_sum.repeat_interleave(n, dim=-1)
-    h_hat = torch.where(cond, h_hat, torch.zeros_like(h_hat))
     h_hat = h_hat.reshape(h_ls_shape)
+    # Active pilots can cancel at the receiver before despreading.
+    h_hat = torch.where(pilot_mask_expanded, h_hat, torch.zeros_like(h_hat))
 
     # Error variance reduced by factor of 2
     err_var = err_var / 2.0
