@@ -185,6 +185,18 @@ class TestPUSCHConfig:
         assert grid.shape[1] == 10 * 12  # num_subcarriers
         assert grid.dtype == complex
 
+    @pytest.mark.parametrize("config_type", [1, 2])
+    def test_dmrs_grid_uses_common_resource_block_offset(self, config_type):
+        """The same physical PRBs must carry the same DMRS sequence."""
+        start, size = 3, 2
+        config = PUSCHConfig(n_size_bwp=start + size)
+        config.dmrs.config_type = config_type
+        expected = config.dmrs_grid[:, 12 * start:, :]
+
+        config.n_start_bwp = start
+        config.n_size_bwp = size
+        np.testing.assert_array_equal(config.dmrs_grid, expected)
+
     def test_mapping_type_b_dmrs_uses_absolute_symbol_index(self):
         """Test mapping-B DMRS against an independent TS 38.211 golden."""
         config = PUSCHConfig(
