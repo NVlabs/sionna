@@ -449,7 +449,14 @@ class TB5GScrambler(Block):
             if not isinstance(binary, bool):
                 raise TypeError("binary must be bool.")
 
-        if self._input_shape is None or x.shape[-1] != self._input_shape[-1]:
+        # The cached sequence depends on the codeword length and the rank of
+        # ``x`` and, for multiple streams, on the size of the stream dimension
+        if (
+            self._input_shape is None
+            or x.dim() != len(self._input_shape)
+            or x.shape[-1] != self._input_shape[-1]
+            or (self._multi_stream and x.shape[-2] != self._input_shape[-2])
+        ):
             self.build(x.shape)
 
         input_dtype = x.dtype
