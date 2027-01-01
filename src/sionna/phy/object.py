@@ -105,8 +105,14 @@ class Object(torch.nn.Module):
         if isinstance(v, (str, int)):
             return v
 
-        # Convert floats and complex to tensors (data values)
-        # Also convert numpy arrays and other array-like objects
+        # Infer Python scalars at the requested precision. Going through
+        # the default dtype first can irreversibly round double inputs.
+        if isinstance(v, float):
+            return torch.as_tensor(v, dtype=self.dtype, device=self._device_str)
+        if isinstance(v, complex):
+            return torch.as_tensor(v, dtype=self.cdtype, device=self._device_str)
+
+        # Convert numpy arrays and other array-like objects
         if not isinstance(v, torch.Tensor):
             v = torch.as_tensor(v, device=self._device_str)
 
