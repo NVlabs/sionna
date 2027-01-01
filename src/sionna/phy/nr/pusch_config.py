@@ -491,11 +491,17 @@ class PUSCHConfig(Config):
              self.carrier.num_symbols_per_slot],
             dtype=complex)
 
+        # Without transform precoding, k is relative to CRB 0
+        # (TS 38.211, Section 6.4.1.1.3). Each DMRS symbol uses two bits.
+        bits_per_rb = 12 if self.dmrs.config_type == 1 else 8
+        start = self.n_start_bwp * bits_per_rb
+        stop = start + self.num_resource_blocks * bits_per_rb
+
         for l_bar in self.l_bar:
             for l_prime in self.l_prime:
                 sym = self.l_ref + l_bar + l_prime
                 c_init = self.c_init(sym)
-                c = generate_prng_seq(2 * self.num_subcarriers, c_init=c_init)
+                c = generate_prng_seq(stop, c_init=c_init)[start:]
                 r = 1 / np.sqrt(2) * ((1 - 2 * c[::2]) + 1j * (1 - 2 * c[1::2]))
 
                 for j_ind, _ in enumerate(self.dmrs.dmrs_port_set):
