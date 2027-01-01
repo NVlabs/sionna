@@ -98,6 +98,30 @@ class TestPUSCHLSChannelEstimator:
         torch.testing.assert_close(h_hat, torch.ones_like(h_hat))
         torch.testing.assert_close(err_var, torch.zeros_like(err_var))
 
+    @pytest.mark.parametrize(("config_type", "port"), [(1, 4), (2, 6)])
+    def test_short_allocation(self, config_type, port):
+        """Additional position 1 still gives one DMRS pair in eight symbols."""
+        cfg = PUSCHConfig(n_size_bwp=4, num_layers=2, num_antenna_ports=2)
+        cfg.symbol_allocation = [0, 8]
+        cfg.dmrs.config_type = config_type
+        cfg.dmrs.dmrs_port_set = [0, port]
+        cfg.dmrs.length = 2
+        cfg.dmrs.additional_position = 1
+        cfg.dmrs.num_cdm_groups_without_data = 2
+        assert cfg.dmrs_symbol_indices == [2, 3]
+        tx = PUSCHTransmitter(cfg)
+        estimator = PUSCHLSChannelEstimator(
+            tx.resource_grid, 2, 1, 2, interpolation_type="nn"
+        )
+
+        # The ports share a frequency code and differ only in time.
+        x, _ = tx(1)
+        y = x[:, :, :1] + 0.75 * x[:, :, 1:]
+        no = torch.zeros((), dtype=y.real.dtype, device=y.device)
+        h_hat, _ = estimator(y, no)
+        expected = x.new_tensor([1, 0.75]).reshape(1, 1, 1, 1, 2, 1, 1)
+        torch.testing.assert_close(h_hat, expected.expand_as(h_hat))
+
     def test_01(self):
         """Test many configurations for a single transmitter without precoding."""
         pusch_config = PUSCHConfig()

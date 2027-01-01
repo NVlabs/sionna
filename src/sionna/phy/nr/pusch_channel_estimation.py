@@ -14,6 +14,12 @@ from sionna.phy.utils import expand_to_rank, split_dim
 __all__ = ["PUSCHLSChannelEstimator", "PUSCHLMMSEChannelEstimator"]
 
 
+def _num_dmrs_symbols(pilot_pattern) -> int:
+    # Short allocations can omit additional DMRS positions. All PUSCH
+    # streams reserve the same OFDM symbols in the resource grid.
+    return pilot_pattern.mask[0, 0].any(dim=-1).sum().item()
+
+
 class PUSCHLSChannelEstimator(LSChannelEstimator):
     r"""Least-squares (LS) channel estimation for NR PUSCH transmissions.
 
@@ -109,8 +115,7 @@ class PUSCHLSChannelEstimator(LSChannelEstimator):
         self._dmrs_additional_position = dmrs_additional_position
         self._num_cdm_groups_without_data = num_cdm_groups_without_data
 
-        # Number of DMRS OFDM symbols
-        self._num_dmrs_syms = self._dmrs_length * (self._dmrs_additional_position + 1)
+        self._num_dmrs_syms = _num_dmrs_symbols(self._pilot_pattern)
 
         # Number of pilot symbols per DMRS OFDM symbol
         self._num_pilots_per_dmrs_sym = int(
@@ -227,8 +232,7 @@ class PUSCHLMMSEChannelEstimator(LMMSEChannelEstimator):
         self._dmrs_additional_position = dmrs_additional_position
         self._num_cdm_groups_without_data = num_cdm_groups_without_data
 
-        # Number of DMRS OFDM symbols
-        self._num_dmrs_syms = self._dmrs_length * (self._dmrs_additional_position + 1)
+        self._num_dmrs_syms = _num_dmrs_symbols(self._pilot_pattern)
 
         # Number of pilot symbols per DMRS OFDM symbol
         self._num_pilots_per_dmrs_sym = int(
