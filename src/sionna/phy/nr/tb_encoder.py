@@ -12,6 +12,7 @@ from sionna.phy import Block
 from sionna.phy.fec.crc import CRCEncoder
 from sionna.phy.fec.scrambling import TB5GScrambler
 from sionna.phy.fec.ldpc import LDPC5GEncoder
+from sionna.phy.fec.ldpc.encoding import _select_base_graph
 from sionna.phy.nr.utils import calculate_tb_size
 
 
@@ -263,10 +264,12 @@ class TBEncoder(Block):
         else:
             self._scrambler = None
 
-        # Initialize LDPC encoder
+        # All code blocks use the graph selected from the transport size
+        # before CRC attachment and the scheduled rate.
         self._encoder = LDPC5GEncoder(
             self._cb_size,
             self._cw_lengths_max,
+            bg=_select_base_graph(self._tb_size, self._target_coderate),
             num_bits_per_symbol=1,  # Disable interleaver
             precision=precision,
             device=device,

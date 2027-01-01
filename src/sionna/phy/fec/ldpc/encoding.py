@@ -22,6 +22,13 @@ from . import codes
 __all__ = ["LDPC5GEncoder"]
 
 
+def _select_base_graph(size: int, rate: float) -> str:
+    """LDPC base graph per TS 38.212, sections 6.2.2 and 7.2.2."""
+    if size <= 292 or (size <= 3824 and rate <= 0.67) or rate <= 0.25:
+        return "bg2"
+    return "bg1"
+
+
 class LDPC5GEncoder(Block):
     # pylint: disable=line-too-long
     r"""5G NR LDPC Encoder following the 3GPP 38.212 including rate-matching.
@@ -370,14 +377,7 @@ class LDPC5GEncoder(Block):
         """
         # If bg is explicitly provided, we only check for consistency
         if bg_ is None:
-            if k <= 292:
-                bg = "bg2"
-            elif k <= 3824 and r <= 0.67:
-                bg = "bg2"
-            elif r <= 0.25:
-                bg = "bg2"
-            else:
-                bg = "bg1"
+            bg = _select_base_graph(k, r)
         elif bg_ in ("bg1", "bg2"):
             bg = bg_
         else:
