@@ -377,13 +377,12 @@ def _num_coded_bits_from_grid(
         raise ValueError("tb_scaling must be 0.25, 0.5, or 1.0")
 
     n_re_per_prb = 12 * num_ofdm_symbols - num_dmrs_per_prb - num_ov
-    # TS 38.214 caps N_RE at 156 only for transport-block size derivation
+    # TS 38.214 Sec. 5.1.3.2 applies the RE cap and TB scaling to N_info.
     if apply_tbs_re_limit:
-        n_re_per_prb = min(156, n_re_per_prb)
+        return int(tb_scaling * min(156, n_re_per_prb) * num_prbs
+                   * modulation_order * num_layers)
 
-    return int(
-        tb_scaling * n_re_per_prb * num_prbs * modulation_order * num_layers
-    )
+    return int(n_re_per_prb * num_prbs * modulation_order * num_layers)
 
 
 def calculate_num_coded_bits(
@@ -471,8 +470,10 @@ def calculate_codeword_bits(
     :param num_layers: Number of MIMO layers.
     :param num_ov: Number of unused resource elements due to additional
         overhead as specified by higher layer.
-    :param tb_scaling: TB scaling factor for PDSCH as defined in TS 38.214
-        Tab. 5.1.3.2-2. Must contain values in {0.25, 0.5, 1.0}.
+    :param tb_scaling: Accepted for compatibility with
+        :func:`~sionna.phy.nr.utils.calculate_num_coded_bits`. This factor
+        scales the transport block size calculation only. The number of
+        physical data positions is unchanged.
 
     :output num_coded_bits: `int`.
         Uncapped number of coded bits available for rate matching.
@@ -621,6 +622,7 @@ def calculate_tb_size(
                 num_coded_bits = num_coded_bits.expand(shape)
         else:
             num_coded_bits = num_coded_bits.to(dtype=torch.int32, device=device)
+        tbs_budget = num_coded_bits
     else:
         if (
             num_prbs is None
@@ -663,15 +665,11 @@ def calculate_tb_size(
         )
 
         n_re_per_prb = 12 * num_ofdm_symbols_t - num_dmrs_per_prb_t - num_ov_t
-        n_re_cap = torch.tensor(156, dtype=n_re_per_prb.dtype, device=device)
-        n_re_per_prb = torch.minimum(n_re_per_prb, n_re_cap)
-        num_coded_bits = (
-            tb_scaling
-            * n_re_per_prb.to(torch.float32)
-            * num_prbs_t.to(torch.float32)
-            * modulation_order.to(torch.float32)
-            * num_layers.to(torch.float32)
-        ).to(torch.int32)
+        # Rate matching uses all available coded bits G (TS 38.212,
+        # Sec. 5.4.2.1). Only the TBS estimate uses the cap and scaling.
+        factor = num_prbs_t * modulation_order * num_layers
+        num_coded_bits = n_re_per_prb * factor
+        tbs_budget = tb_scaling * torch.clamp(n_re_per_prb, max=156) * factor
 
     # --------------#
     # Target TB size #
@@ -684,7 +682,7 @@ def calculate_tb_size(
         else:
             target_tb_size = target_tb_size.to(dtype=torch.float32, device=device)
     else:
-        target_tb_size = target_coderate * num_coded_bits.to(torch.float32)
+        target_tb_size = target_coderate * tbs_budget.to(torch.float32)
 
     # -----------------------------#
     # Quantized n. information bits #

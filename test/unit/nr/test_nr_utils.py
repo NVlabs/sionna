@@ -467,6 +467,42 @@ class TestCalculateTbSizeVectorized:
 class TestCodedBitHelpers:
     """TBS-capped vs uncapped rate-matching bit budgets."""
 
+    @pytest.mark.parametrize(
+        ("grid", "scale", "expected_tbs"),
+        [((41, 14, 6), 1.0, 4736), ((12, 12, 6), 0.25, 304)],
+    )
+    def test_grid_codeword_capacity(self, grid, scale, expected_tbs):
+        """The TBS cap and scaling do not remove physical data positions."""
+        prbs, symbols, dmrs = grid
+        args = {
+            "modulation_order": 2, "num_prbs": prbs, "num_ofdm_symbols": symbols,
+            "num_dmrs_per_prb": dmrs, "tb_scaling": scale,
+        }
+        tbs, *_, lengths = calculate_tb_size(target_coderate=379 / 1024, **args)
+        assert int(tbs) == expected_tbs
+        capacity = 2 * prbs * (12 * symbols - dmrs)
+        assert int(lengths.sum()) == capacity
+        assert calculate_codeword_bits(**args) == capacity
+
+    def test_grid_codewords_match_explicit_budget(self):
+        """Cover multiple blocks, padding and both sides of the RE cap."""
+        order = torch.tensor([4, 6, 2])
+        rate = torch.tensor([0.5, 0.75, 0.5])
+        dmrs = torch.tensor([6, 12, 24])
+        layers = torch.tensor([2, 1, 1])
+        sizes = torch.tensor([156, 156, 144]) * 41 * order * layers
+        capacity = (168 - dmrs) * 41 * order * layers
+        grid = calculate_tb_size(
+            order, rate, num_prbs=41, num_ofdm_symbols=14,
+            num_dmrs_per_prb=dmrs, num_layers=layers,
+        )
+        explicit = calculate_tb_size(
+            order, rate, target_tb_size=rate * sizes, num_coded_bits=capacity,
+            num_layers=layers,
+        )
+        for actual, expected in zip(grid, explicit):
+            torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+
     def test_cap_distinguishes_tbs_and_codeword(self):
         # 14 symbols, 0 DMRS, 0 overhead -> 168 REs/PRB (> 156)
         capped = calculate_num_coded_bits(4, 1, 14, 0, 1)
