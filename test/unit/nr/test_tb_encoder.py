@@ -22,6 +22,20 @@ REF_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tb_refs")
 class TestTBEncoder:
     """Tests for TBEncoder."""
 
+    @pytest.mark.parametrize("allocation, columns", [
+        ((288, 384, 772, 6), 52),     # CRC takes K above 292
+        ((3824, 7392, 526, 2), 52),  # CRC takes K above 3824
+        ((304, 468, 666, 6), 52),    # K / E exceeds 0.67
+        ((304, 408, 772, 6), 68),    # BG1
+        ((3824, 15200, 256, 2), 52),
+    ])
+    def test_transport_base_graph(self, allocation, columns):
+        """TS 38.212 uses the transport size before CRC and the MCS rate."""
+        size, coded, rate, qm = allocation
+        encoder = TBEncoder(size, coded, rate / 1024, qm)
+        ldpc = encoder.ldpc_encoder
+        assert ldpc.n_ldpc == columns * ldpc.z
+
     def test_reference(self):
         """Test against reference implementation."""
         if not os.path.isdir(REF_PATH):
