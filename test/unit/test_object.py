@@ -116,6 +116,13 @@ def test_convert(precision, device):
     assert output["c"].dtype == obj.cdtype
 
 
+@pytest.mark.parametrize("value", [0.02, 1e-50, 0.02 + 0.1j])
+def test_convert_double_scalar(value, device):
+    """Python scalars retain their precision even with a float32 default."""
+    obj = Object(precision="double", device=device)
+    assert obj._convert(value).item() == value
+
+
 def test_convert_invalid_precision():
     """Test that invalid precision raises ValueError."""
     with pytest.raises(ValueError, match="Invalid precision"):
