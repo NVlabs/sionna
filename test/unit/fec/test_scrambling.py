@@ -571,6 +571,25 @@ class TestTB5GScrambler:
         u_hat = Descrambler(scrambler, device=device)(s)
         assert torch.equal(u_hat, torch.zeros_like(u_hat))
 
+    @pytest.mark.parametrize("binary", [True, False])
+    def test_input_rank_change(self, device, binary):
+        """Test that a reused instance preserves the shape if the rank changes."""
+        scrambler = TB5GScrambler(binary=binary, device=device)
+        for shape in ([2, 3, 100], [5, 100], [100], [4, 100]):
+            x = torch.ones(shape, device=device)
+            y = scrambler(x)
+            y_ref = TB5GScrambler(binary=binary, device=device)(x)
+            assert y.shape == x.shape
+            assert torch.equal(y, y_ref)
+
+    @pytest.mark.parametrize("num_streams", [1, 3])
+    def test_multi_stream_dimension_change(self, device, num_streams):
+        """Test that the number of streams is validated after the first call."""
+        scrambler = TB5GScrambler(n_rnti=[1, 2], n_id=[3, 4], device=device)
+        scrambler(torch.zeros([4, 2, 100], device=device))
+        with pytest.raises(ValueError):
+            scrambler(torch.zeros([4, num_streams, 100], device=device))
+
 
 class TestDescrambler:
     """Tests for the Descrambler class."""
